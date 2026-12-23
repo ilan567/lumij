@@ -1,15 +1,68 @@
 # LumiJ
 
-Un chemin personnel pour comprendre, vivre et aimer le judaïsme, à son rythme.
+Un chemin personnel pour comprendre, vivre et aimer le judaïsme.
 
-Application web installable (PWA) : parcours personnalisé, 22 leçons en 7 parcours, pratiques pas à pas, calendrier de Chabbat, journal, lexique et questions fréquentes. Fonctionne hors connexion une fois installée. La progression est enregistrée sur l'appareil, sans compte.
+En ligne : https://ilan567.github.io/lumij/
 
-## Structure
+LumiJ est une application web installable. Elle fonctionne sans compte, sans serveur et sans connexion une fois ouverte. Tout ce qui arrive sur la branche `main` est mis en ligne automatiquement en une à deux minutes.
 
-- `index.html` : la page
-- `css/app.css` : le style
-- `js/content.js` : tout le contenu (leçons, pratiques, questions fréquentes, lexique, fêtes, villes)
-- `js/app.js` : l'application
-- `sw.js` et `manifest.webmanifest` : installation et mode hors ligne
+## Où se trouve quoi
 
-Pour ajouter une leçon, ajouter un objet dans `LESSONS` (`js/content.js`). Après une modification, changer la version `V` dans `sw.js` pour que les appareils déjà installés récupèrent la mise à jour.
+| Dossier | Contenu |
+| --- | --- |
+| `content/` | **Tous les textes.** C'est ici qu'on ajoute ou corrige du contenu |
+| `css/base.css` | Couleurs, polices, tailles. Une valeur changée ici change partout |
+| `css/app.css` | Mise en page des écrans |
+| `js/art.js` | Illustrations : couvertures, ciel d'accueil, ménorah, emblèmes des fêtes |
+| `js/vues/` | Un fichier par espace : accueil, apprendre, alphabet, vivre, questions, moi |
+| `js/store.js` | Ce qui est enregistré sur l'appareil |
+| `js/main.js` | Navigation |
+| `fonts/` | Polices, incluses pour fonctionner hors ligne |
+| `tools/` | Contrôle du contenu et calcul du calendrier |
+
+## Ajouter du contenu
+
+**Une leçon** : copier un bloc de `content/lecons.js`, lui donner un identifiant unique (`id`) et le parcours (`p`). Elle apparaît partout toute seule : parcours, recherche, révision, ménorah.
+
+| Champ | Rôle |
+| --- | --- |
+| `t`, `d`, `k` | titre, durée en minutes, idée clé |
+| `e` | paragraphes de la leçon |
+| `a.r`, `a.c`, `a.p` | les trois angles : Comprendre, Ressentir, Pratiquer |
+| `loin` | pour aller plus loin |
+| `src` | citation et référence |
+| `defi`, `q` | défi concret, question à méditer |
+| `quiz` | question, choix (`o`), numéro de la bonne réponse en partant de 0 (`r`), explication (`x`) |
+
+**Une lumière du jour** : une ligne `['Citation', 'Source']` dans `content/lumieres.js`.
+
+**Un mot du lexique** : une ligne `['Mot', 'Définition']` dans `content/lexique.js`. Il sera expliqué d'un toucher dans les leçons.
+
+**Une question fréquente, un geste, une bénédiction, une ville** : même principe dans le fichier du même nom.
+
+**Un parcours** : une ligne dans `content/parcours.js`, au moins une leçon, et une illustration du même nom dans `SCENES` (`js/art.js`). Sans illustration, une image par défaut est utilisée.
+
+**Une page** : un fichier dans `js/vues/` qui exporte `vues` et `actions`, ajouté à `MODULES` dans `js/main.js`.
+
+## Avant de mettre en ligne
+
+```bash
+node tools/verifier.mjs
+```
+
+Le script signale un identifiant en double, un lien cassé, un champ oublié ou un fichier absent du mode hors ligne.
+
+Pour voir le site sur son ordinateur :
+
+```bash
+python3 -m http.server 8080
+```
+
+## Deux règles à garder
+
+1. **Ne jamais renommer un identifiant** de leçon, de parcours ou de geste : la progression des personnes y est attachée. Le titre, lui, peut changer librement.
+2. **Faire relire les textes par un rav** avant une large diffusion.
+
+## Calendrier
+
+Les dates des fêtes et des parachiot vont jusqu'à fin 2032. Elles sont calculées par Hebcal avec `tools/calendrier.mjs` (mode d'emploi en tête du fichier).

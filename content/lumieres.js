@@ -1,0 +1,22 @@
+export const LUMIERES = [
+  ['Si je ne suis pas pour moi, qui le sera ? Et si je ne suis que pour moi, que suis-je ? Et si pas maintenant, quand ?', 'Hillel, Pirké Avot 1:14'],
+  ['Ce qui t’est détestable, ne le fais pas à ton prochain. C’est toute la Torah ; le reste est commentaire. Va et étudie.', 'Hillel, Chabbat 31a'],
+  ['Ce n’est pas à toi d’achever l’œuvre, mais tu n’es pas libre de t’y soustraire.', 'Rabbi Tarfon, Pirké Avot 2:16'],
+  ['Qui est riche ? Celui qui se réjouit de sa part.', 'Ben Zoma, Pirké Avot 4:1'],
+  ['Fais-toi un maître, acquiers-toi un ami, et juge tout homme favorablement.', 'Yehochoua ben Pera’hya, Pirké Avot 1:6'],
+  ['Celui qui sauve une vie, c’est comme s’il avait sauvé un monde entier.', 'Michna Sanhédrin 4:5'],
+  ['Le monde entier est un pont très étroit, et l’essentiel est de ne pas avoir peur.', 'Rabbi Nahman de Breslev'],
+  ['C’est une grande mitsva d’être toujours dans la joie.', 'Rabbi Nahman de Breslev, Likouté Moharan II, 24'],
+  ['Ne dis pas : quand j’aurai le temps, j’étudierai. Peut-être n’en auras-tu pas le temps.', 'Hillel, Pirké Avot 2:4'],
+  ['Reçois tout homme avec un visage avenant.', 'Chamaï, Pirké Avot 1:15'],
+  ['Le jour est court, la tâche est grande, et le Maître de maison presse.', 'Rabbi Tarfon, Pirké Avot 2:15'],
+  ['Choisis la vie.', 'Devarim 30:19'],
+  ['Nous ferons et nous comprendrons.', 'Chemot 24:7'],
+  ['Aime ton prochain comme toi-même.', 'Vayikra 19:18'],
+  ['Là où se tiennent ceux qui reviennent, même les justes parfaits ne peuvent se tenir.', 'Berakhot 34b'],
+  ['Retourne-la et retourne-la encore, car tout est en elle.', 'Ben Bag Bag, Pirké Avot 5:22'],
+  ['Qui est fort ? Celui qui maîtrise ses penchants.', 'Ben Zoma, Pirké Avot 4:1'],
+  ['La lumière d’une seule bougie suffit à repousser beaucoup d’obscurité.', 'Enseignement hassidique'],
+  ['L’Éternel est proche de tous ceux qui l’invoquent en vérité.', 'Tehilim 145:18'],
+  ['Le monde repose sur trois choses : la Torah, le service et les actes de bonté.', 'Chimon le Juste, Pirké Avot 1:2']
+];

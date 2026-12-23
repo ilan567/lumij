@@ -1,0 +1,45 @@
+/* Fondations visuelles : couleurs, typographie, espacements. Changer une valeur ici la change partout. */
+@font-face{font-family:Literata;src:url(../fonts/literata-latin-opsz-normal.woff2) format('woff2');font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:Literata;src:url(../fonts/literata-latin-opsz-italic.woff2) format('woff2');font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:'Frank Ruhl Libre';src:url(../fonts/frank-ruhl-libre-hebrew-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{
+  color-scheme:light dark;
+  --bg:#fbf6ec;--paper:#fffdf8;--soft:#f4ebd9;--ink:#2a2018;--muted:#695a48;--line:#e7dbc4;
+  --segon:#fffdf8;--gold:#80570f;--gold2:#d9a441;--goldbg:#f8e8c4;--ok:#446a2c;--no:#a33a28;--shade:rgba(84,58,20,.13);
+  --serif:Literata,Georgia,'Times New Roman',serif;
+  --sans:Figtree,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --he:'Frank Ruhl Libre','Times New Roman',serif;
+  --r:22px;--zoom:1;
+}
+@supports (color:light-dark(#000,#fff)){:root{
+  --bg:light-dark(#fbf6ec,#191420);--paper:light-dark(#fffdf8,#241d2d);--soft:light-dark(#f4ebd9,#2e2539);--ink:light-dark(#2a2018,#f5ecdc);--muted:light-dark(#695a48,#bdb0bd);--line:light-dark(#e7dbc4,#3e334b);
+  --segon:light-dark(#fffdf8,#5a4766);--gold:light-dark(#80570f,#f0c670);--goldbg:light-dark(#f8e8c4,#43344a);--ok:light-dark(#446a2c,#a9cd83);--no:light-dark(#a33a28,#ff9c86);--shade:light-dark(rgba(84,58,20,.13),rgba(0,0,0,.35))
+}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=clair]{color-scheme:light}:root[data-mode=nuit]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(17px*var(--zoom));scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--sans);overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
+svg{max-width:100%}
+a{color:var(--gold);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:8px}
+h1:focus{outline:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;margin:0 0 .45em;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(2.05rem,4.6vw,3rem)}h2{font-size:clamp(1.5rem,3vw,2.05rem)}h3{font-size:1.24rem;letter-spacing:-.01em}
+p{margin:0 0 1em;text-wrap:pretty}
+ul,ol{padding-left:1.3em}
+.he{font-family:var(--he);direction:rtl;unicode-bidi:isolate;line-height:1.75;font-weight:500}
+.muted{color:var(--muted)}.small{font-size:.88rem}.big{font-size:1.12rem;line-height:1.6}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(4.5vw,18px,env(safe-area-inset-left,0px));padding-right:max(4.5vw,18px,env(safe-area-inset-right,0px))}
+.narrow{max-width:760px}
+.band{padding-block:clamp(26px,4.4vw,56px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+.ic{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@keyframes flick{0%,100%{transform:scaleY(1) skewX(0)}30%{transform:scaleY(1.06) skewX(-2deg)}60%{transform:scaleY(.95) skewX(2.4deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.9s ease-in-out infinite}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}}
+main.enter{animation:enter .28s ease-out}
+@media(prefers-reduced-motion:reduce){.flame,main.enter,.pop-in{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}

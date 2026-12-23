@@ -1,0 +1,103 @@
+/* Démarrage, navigation et événements.
+   Pour ajouter une page : créer un fichier dans js/vues/ qui exporte { vues, actions }, puis l’ajouter à MODULES. */
+import { $, $$, typo } from './lib.js';
+import { S, load, save, ville } from './store.js';
+import { ic, applyUi, actionsUi, setInstall, toast, confort, close, inFrame } from './ui.js';
+import { flamme } from './art.js';
+import { recherche } from './recherche.js';
+import { partager } from './partage.js';
+import * as accueil from './vues/accueil.js';
+import * as apprendre from './vues/apprendre.js';
+import * as alphabet from './vues/alphabet.js';
+import * as vivre from './vues/vivre.js';
+import * as questions from './vues/questions.js';
+import * as moi from './vues/moi.js';
+import * as pas from './vues/premier-pas.js';
+
+const MODULES = [accueil, apprendre, alphabet, vivre, questions, moi];
+const VUES = Object.assign({}, ...MODULES.map(m => m.vues));
+const ACTIONS = Object.assign({ rechercher: recherche, partager }, actionsUi, pas.actions, ...MODULES.map(m => m.actions));
+/* Anciennes adresses, gardées pour les liens déjà partagés. */
+const ALIAS = { parcours: 'apprendre', pratique: 'vivre', plus: 'moi', profil: 'moi', guides: 'guide' };
+const NAV = [['accueil', 'Accueil', 'home'], ['apprendre', 'Apprendre', 'book'], ['vivre', 'Vivre', 'vivre'], ['guide', 'Questions', 'chat'], ['moi', 'Moi', 'user']];
+const SOUS = { apprendre: ['apprendre', 'paracha', 'alphabet', 'reviser', 'lexique'], vivre: ['vivre', 'benedictions', 'calendrier'], guide: ['guide', 'faq'], moi: ['moi', 'journal', 'favoris', 'reglages'] };
+const NOMS = { apprendre: 'Parcours', vivre: 'Gestes' };
+
+const racine = $('#app');
+let route = null, vue = null, arg = '', neuf = false;
+const scrolls = new Map();
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+
+function trouver(h) {
+  h = ALIAS[h] || h; if (VUES[h]) return [h, VUES[h], ''];
+  const p = Object.keys(VUES).filter(k => k.endsWith('-') && h.startsWith(k)).sort((a, b) => b.length - a.length)[0];
+  return p ? [h, VUES[p], h.slice(p.length)] : ['accueil', VUES.accueil, ''];
+}
+function coque() {
+  racine.innerHTML = `<a class="sr" href="#contenu" data-a="contenu">Aller au contenu</a><header class="top"><div class="wrap"><a class="logo" href="#accueil" aria-label="LumiJ, accueil">${flamme()}<span>Lumi<b>J</b></span></a>
+    <nav class="main" aria-label="Navigation principale">${NAV.map(([r, t]) => `<a href="#${r}" data-s="${r}">${t}</a>`).join('')}</nav>
+    <button class="round" data-a="rechercher" aria-label="Rechercher" title="Rechercher (Ctrl K)">${ic('search')}</button><button class="round" data-a="confort" aria-label="Confort de lecture" title="Confort de lecture" style="font-family:var(--serif);font-size:1.15rem;font-weight:600">Aa</button>${inFrame ? '<claude-share></claude-share>' : ''}</div></header>
+    <nav class="sub" id="sub" aria-label="Dans cette section"></nav><main id="contenu" tabindex="-1" style="outline:none"></main>
+    <footer class="foot"><div class="wrap"><span>LumiJ, un chemin personnel dans le judaïsme</span><span>Pour une question de halakha personnelle, parle à un rav de confiance.</span></div></footer>
+    <nav class="tabs" aria-label="Navigation">${NAV.map(([r, t, i]) => `<a href="#${r}" data-s="${r}"><span>${ic(i)}</span>${t}</a>`).join('')}</nav>`;
+}
+/* Redessine la page en gardant le texte en cours de saisie, le focus et les volets ouverts. */
+function render() {
+  const m = $('#contenu'); if (!m) return;
+  const champs = $$('input[id],textarea[id]', m).map(e => [e.id, e.value]), f = document.activeElement, cle = m.contains(f) && (f.id ? '#' + CSS.escape(f.id) : f.dataset.a && `[data-a="${f.dataset.a}"]${f.dataset.id ? `[data-id="${CSS.escape(f.dataset.id)}"]` : ''}${f.dataset.k ? `[data-k="${f.dataset.k}"]` : ''}`);
+  const ouverts = $$('details', m).map(d => d.open), y = scrollY;
+  dessiner(m);
+  $$('details', m).forEach((d, i) => { if (i in ouverts) d.open = ouverts[i]; });
+  champs.forEach(([id, v]) => { const e = document.getElementById(id); if (e && v && !e.value) e.value = v; });
+  if (cle) try { $(cle, m)?.focus({ preventScroll: true }); } catch (e) {}
+  if (scrollY !== y) scrollTo(0, y);
+}
+function dessiner(m) { m.innerHTML = typo(vue.v(arg)); vue.apres?.(app); }
+function naviguer() {
+  if (pas.ob || !S.profile) return;
+  close(); $('.tip')?.remove();
+  const [r, v, a] = trouver(location.hash.slice(1) || 'accueil');
+  if (route) { scrolls.set(route, dernierY); if (vue !== v) vue.quitter?.(); }
+  const meme = route === r; route = r; vue = v; arg = a;
+  $$('[data-s]').forEach(x => x.dataset.s === v.s ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+  const sub = $('#sub'); sub.hidden = !v.sub || (v.s === 'guide' && questions.guideAbsent()); if (v.sub) { sub.innerHTML = `<div class="wrap">${SOUS[v.s].map(k => `<a href="#${k}"${k === r ? ' aria-current="page"' : ''}>${NOMS[k] || VUES[k].t}</a>`).join('')}</div>`; const c = $('[aria-current]', sub); if (c) c.parentElement.scrollLeft = c.offsetLeft - 40; }
+  const m = $('#contenu'); dessiner(m); m.classList.remove('enter'); void m.offsetWidth; m.classList.add('enter');
+  const t = typeof v.t === 'function' ? v.t(a) : v.t; document.title = r === 'accueil' || !t ? 'LumiJ' : `${t} · LumiJ`;
+  scrollTo(0, neuf || meme ? 0 : scrolls.get(r) || 0); if (neuf) m.focus({ preventScroll: true });
+  neuf = false; dernierY = scrollY;
+  if (cible) { const d = document.getElementById(cible); cible = null; if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
+}
+let dernierY = 0, cible = null; addEventListener('scroll', () => { dernierY = scrollY; }, { passive: true });
+export const app = {
+  render, go(h) { neuf = true; if (location.hash === '#' + h) naviguer(); else location.hash = h; },
+  refreshConfort(el) { const d = el.closest('dialog'); if (d) { $$('.seg', d).forEach(s => s.remove()); $$('.lab', d).forEach(s => s.remove()); $('.in', d).insertAdjacentHTML('beforeend', confort()); $(`[data-a="${el.dataset.a}"][data-id="${el.dataset.id}"]`, d)?.focus(); } else render(); },
+  /* Affiche le questionnaire ou l’application, selon l’état. */
+  demarrer() { applyUi(); if (pas.ob || !S.profile) { route = null; document.title = 'LumiJ'; const f = document.activeElement, k = f?.dataset?.id; racine.innerHTML = typo(pas.premierPas()); if (k && f.dataset.a === 'ob-choix') $(`[data-id="${k}"]`)?.focus({ preventScroll: true }); return; } coque(); route = null; naviguer(); }
+};
+addEventListener('hashchange', naviguer);
+document.addEventListener('click', e => {
+  if (!e.target.closest('.term,.tip')) $('.tip')?.remove();
+  const a = e.target.closest('a[href^="#"]'), el = e.target.closest('[data-a]');
+  if (a && !e.ctrlKey && !e.metaKey) { if (a.dataset.a === 'contenu') { e.preventDefault(); return $('#contenu').focus(); } neuf = true; cible = a.dataset.cible || null; if (a.getAttribute('href') === (location.hash || '#accueil')) { e.preventDefault(); naviguer(); } }
+  if (el && !el.disabled) ACTIONS[el.dataset.a]?.(el, e, app);
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('.br')) { e.preventDefault(); app.go('p-' + e.target.closest('.br').dataset.id); }
+  if (S.profile && ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !e.target.closest('input,textarea,select')))) { e.preventDefault(); recherche(); }
+  if (e.key === 'Escape') $('.tip')?.remove();
+});
+document.addEventListener('change', e => { if (e.target.id === 'ville') { S.city = e.target.value; save(); render(); } });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); setInstall(e); if (['accueil', 'moi'].includes(route)) render(); });
+addEventListener('appinstalled', () => { setInstall(null); toast('LumiJ est installée. Tu la retrouves sur ton écran d’accueil.'); render(); });
+/* Une app restée ouverte se met à jour toute seule au retour, si rien n’est en cours d’écriture. */
+let parti = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { parti = Date.now(); return; } if (parti && Date.now() - parti > 9e5 && !pas.ob && S.profile) { if ($$('textarea').some(t => t.value.trim()) || $('dialog')) return; if (Date.now() - parti > 216e5 && !inFrame) location.reload(); else render(); } });
+
+function start(d) {
+  load(d); if (d?.ob) pas.reprendre(d.ob); app.demarrer(); questions.sonder(app);
+  d?.t?.forEach(([i, v]) => { const e = document.getElementById(i); if (e && !e.value) e.value = v; });
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ S, ob: pas.ob, t: $$('textarea[id],input[type=text][id]').filter(e => e.value).map(e => [e.id, e.value]) }));
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+try { if ('serviceWorker' in navigator && !inFrame && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); } catch (e) {}
