@@ -1,25 +1,34 @@
 /* État de la personne : un seul objet S, enregistré sur l’appareil.
    Règle d’or pour les mises à jour : ne jamais renommer une clé ni un identifiant de leçon, seulement en ajouter. */
-import { PARCOURS, LECONS, GESTES, VILLES } from '../content/index.js';
+import { PARCOURS, LECONS, GESTES, VILLES, PROGRAMMES } from '../content/index.js';
+import { fusion, pareil } from './fusion.js';
 import { today, keyOf, addDays, weekKey } from './lib.js';
 
 const KEY = 'lumij.v1';
-const blank = () => ({ v: 1, profile: null, done: {}, quiz: {}, prac: {}, journal: [], chat: [], city: 'paris', days: {}, created: today(), fav: {}, defis: {}, alpha: {}, ui: {} });
+const blank = () => ({ v: 1, profile: null, done: {}, quiz: {}, prac: {}, journal: [], chat: [], city: 'paris', days: {}, created: today(), fav: {}, defis: {}, alpha: {}, ui: {}, prog: {}, bilans: [] });
 export let S = blank();
 export let canStore = true;
-const fill = d => { const b = blank(), o = Object.assign(b, d); for (const k of ['done', 'quiz', 'prac', 'days', 'fav', 'defis', 'alpha', 'ui']) if (!o[k] || typeof o[k] !== 'object') o[k] = {}; for (const k of ['journal', 'chat']) if (!Array.isArray(o[k])) o[k] = []; if (!o.profile && o._redo) o.profile = o._redo; delete o._redo; return o; };
+let vu = null; /* dernière version commune avec les autres onglets ouverts */
+const fill = d => { const b = blank(), o = Object.assign(b, d); for (const k of ['done', 'quiz', 'prac', 'days', 'fav', 'defis', 'alpha', 'ui', 'prog']) if (!o[k] || typeof o[k] !== 'object') o[k] = {}; for (const k of ['journal', 'chat', 'bilans']) if (!Array.isArray(o[k])) o[k] = []; if (!o.profile && o._redo) o.profile = o._redo; delete o._redo; return o; };
 export function load(seed) {
   let raw = null;
   try { raw = localStorage.getItem(KEY); } catch (e) { canStore = false; }
-  try { S = raw ? fill(JSON.parse(raw)) : seed?.S ? fill(seed.S) : blank(); } catch (e) { S = blank(); }
+  vu = raw; try { S = raw ? fill(JSON.parse(raw)) : seed?.S ? fill(seed.S) : blank(); } catch (e) { S = blank(); }
 }
-export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { canStore = false; } }
+/* js/compte.js s’abonne ici pour envoyer les changements vers le compte. */
+let suivi = null; export const surSave = f => { suivi = f; };
+const ecrire = () => { const t = JSON.stringify(S); try { localStorage.setItem(KEY, t); vu = t; } catch (e) { canStore = false; } };
+/* Un autre onglet a écrit : on réunit au lieu d’écraser. Renvoie vrai si l’affichage doit changer. */
+export function reunir(t) { try { const o = JSON.parse(t), r = fusion(vu && JSON.parse(vu), S, o), change = !pareil(r, S); vu = t; if (change) S = fill(r); if (!pareil(r, o)) ecrire(); return change; } catch (e) { return false; } }
+export function save() { ecrire(); suivi?.(); }
+/* Remplace l’état par celui du compte, sans relancer d’envoi. */
+export function adopterEtat(d) { S = fill(JSON.parse(JSON.stringify(d))); ecrire(); } /* copie : S ne doit jamais partager d’objets avec la version commune */
 export const touch = () => { S.days[today()] = 1; };
 export function setProfile(p) { S.profile = p; touch(); save(); }
-export function wipe() { try { localStorage.removeItem(KEY); } catch (e) {} S = blank(); }
+export function wipe() { try { localStorage.removeItem(KEY); } catch (e) {} vu = null; S = blank(); }
 export const backupCode = () => btoa(unescape(encodeURIComponent(JSON.stringify(S))));
 export function restoreCode(code) {
-  try { const d = JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if (d?.v !== 1) return false; S = fill(d); save(); return true; } catch (e) { return false; }
+  try { const d = JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if (d?.v !== 1) return false; S = fill(S.profile ? fusion(null, d, S) : d); save(); return true; } catch (e) { return false; }
 }
 
 /* ── Progression ── */
@@ -35,6 +44,9 @@ export const faites = pid => leconsDe(pid).filter(l => S.done[l.id]).length;
 export const part = pid => faites(pid) / leconsDe(pid).length;
 export const genre = () => S.profile?.g || 'm';
 export const ville = () => VILLES.find(v => v.id === S.city) || VILLES[0];
+/* Une personne qui visite sans profil lit les pages avec ces réglages. */
+const VISITE = { name: '', g: 'n', goals: [], mode: 'r', lvl: '1', time: '5' };
+export const profil = () => S.profile || VISITE;
 export const jours = () => Object.keys(S.days).length;
 
 /* ── Gestes ── */
@@ -44,6 +56,15 @@ export const fait = p => !!S.prac[p.id]?.log?.[cleGeste(p)];
 export const total = p => Object.keys(S.prac[p.id]?.log || {}).length;
 export const mesGestes = () => GESTES.filter(p => S.prac[p.id] && visible(p));
 export const semaine = () => { const d = addDays(new Date(), -new Date().getDay()); return Array.from({ length: 7 }, (_, i) => { const k = keyOf(addDays(d, i)); return { i, k, on: !!S.days[k], now: k === today() }; }); };
+
+/* ── Programmes et bilans ── */
+export const PROG = Object.fromEntries(PROGRAMMES.map(p => [p.id, p]));
+export const etapesFaites = id => Object.keys(S.prog[id]?.f || {}).length;
+export const etapeCourante = id => { const f = S.prog[id]?.f || {}, i = PROG[id].e.findIndex((_, k) => !f[k]); return i; };
+export const progsEnCours = () => PROGRAMMES.filter(p => S.prog[p.id] && !S.prog[p.id].pause && etapeCourante(p.id) >= 0);
+export const progDuJour = id => Object.values(S.prog[id]?.f || {}).includes(today());
+export const bilans = () => [...S.bilans].sort((a, b) => a.id - b.id);
+export const bilanConseille = () => { const b = bilans().at(-1); return b ? (Date.now() - b.id) / 864e5 >= 30 : Object.keys(S.done).length >= 2; };
 
 /* ── Profil ── */
 export const SIT = [

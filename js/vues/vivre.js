@@ -23,7 +23,7 @@ function geste(id) {
   return `<section class="band"><div class="wrap"><article class="read"><a class="link" href="#vivre">${ic('back')}Tous les gestes</a><h1>${esc(p.t)}</h1><p class="key" style="margin-bottom:20px">${esc(p.why)}</p>
     <p class="muted">${p.cat}, ${freq(p)}, ${esc(p.min)}</p>
     <div class="row" style="margin-bottom:34px">${mien ? `<button class="btn ${on ? 'ghost' : 'gold'}" data-a="tick" data-id="${id}" aria-pressed="${on}">${ic('check')}${on ? 'Fait, annuler' : p.f === 'd' ? 'Fait aujourd’hui' : p.f === 'w' ? 'Fait cette semaine' : 'C’est fait'}</button><button class="link" data-a="poser" data-id="${id}">Mettre en pause</button>` : `<button class="btn gold" data-a="adopter" data-id="${id}">J’adopte ce geste</button>`}${favBtn('g-' + id)}</div>
-    <h2>Comment faire</h2><ol class="how prose" style="font-size:1.08rem;line-height:1.6">${p.how.map(h => `<li><span>${esc(h)}</span></li>`).join('')}</ol>
+    ${p.plus ? `<div class="prose" style="margin-bottom:34px"><p>${p.plus}</p></div>` : ''}<h2>Comment faire</h2><ol class="how prose" style="font-size:1.08rem;line-height:1.6">${p.how.map(h => `<li><span>${esc(h)}</span></li>`).join('')}</ol>
     ${p.txt ? `<div class="sect ${clsHebreu()}"><div class="row between" style="margin-bottom:14px"><h2 style="margin:0">Le texte</h2>${optHebreu()}</div>${hebreu(texteGeste(p.txt))}<p class="small muted" style="margin-top:12px">Le Nom divin est abrégé ici en ה׳. En priant, on le prononce Ado-naï.</p></div>` : ''}
     ${p.l && LECON[p.l] ? `<div class="sect card tint"><p class="kick">Pour comprendre</p><h3>${esc(LECON[p.l].t)}</h3><p>${esc(LECON[p.l].k)}</p><a class="link" href="#l-${p.l}">Lire la leçon</a></div>` : ''}
   </article></div></section>`;
@@ -64,7 +64,7 @@ function fete(id) {
   const quand = n ? n.encours ? 'En ce moment' : f.aube ? `${fmtDay(n.dt)}, dès l’aube` : `À partir du ${fmtDay(addDays(n.dt, -1))} au soir` : '';
   return `<section class="fhead" style="background:${emblemeCouleur(id)}"><div class="wrap">${embleme(id)}<div><p class="he" lang="he">${esc(f.he)}</p><h1>${esc(f.n)}</h1><p class="big">${quand}</p></div></div></section>
     <section class="band"><div class="wrap"><article class="read"><a class="link" href="#calendrier">${ic('back')}Calendrier</a><p class="key" style="margin:10px 0 18px;color:var(--ink)">${esc(f.k)}</p><p class="muted">${esc(f.quand[0].toUpperCase() + f.quand.slice(1))}, ${esc(f.duree)}</p><p style="margin-bottom:30px">${favBtn('f-' + id)}</p>
-      <div class="prose">${f.s.map(x => `<p>${esc(x)}</p>`).join('')}</div>
+      <div class="prose">${f.s.map(x => `<p>${x}</p>`).join('')}</div>
       <div class="sect"><h2>Ce que l’on fait</h2><ol class="how prose" style="font-size:1.08rem;line-height:1.6">${f.g.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ol></div>
       <div class="sect"><h2>À table</h2><p class="prose">${esc(f.t)}</p></div>
       <div class="sect card tint"><h2 style="font-size:1.35rem">Si c’est ta première fois</h2><p class="big" style="margin:0">${esc(f.d)}</p></div>

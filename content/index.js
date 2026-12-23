@@ -11,3 +11,4 @@ export { PARACHIOT } from './parachiot.js';
 export { OUVERTURE, MITSVA, BENEDICTIONS } from './benedictions.js';
 export { LETTRES, VOYELLES, MOTS } from './alphabet.js';
 export { DATES_FETES, PARACHA_DATES, PARACHA_ISRAEL, FIN } from './calendrier.js';
+export { PROGRAMMES, REPERES } from './programmes.js';

@@ -1,6 +1,6 @@
 /* LumiJ hors ligne. Réseau d’abord, copie locale si la connexion manque : les mises à jour arrivent sans rien changer ici.
    Si tu ajoutes un fichier, ajoute-le à FICHIERS (tools/verifier.mjs le rappelle). */
-const CACHE = 'lumij-v3';
+const CACHE = 'lumij-v4';
 const FICHIERS = [
   './',
   'manifest.webmanifest',
@@ -14,6 +14,9 @@ const FICHIERS = [
   'fonts/literata-latin-opsz-italic.woff2',
   'fonts/literata-latin-opsz-normal.woff2',
   'js/art.js',
+  'js/compte.js',
+  'js/config.js',
+  'js/fusion.js',
   'js/lib.js',
   'js/main.js',
   'js/partage.js',
@@ -23,8 +26,10 @@ const FICHIERS = [
   'js/vues/accueil.js',
   'js/vues/alphabet.js',
   'js/vues/apprendre.js',
+  'js/vues/compte.js',
   'js/vues/moi.js',
   'js/vues/premier-pas.js',
+  'js/vues/programmes.js',
   'js/vues/questions.js',
   'js/vues/vivre.js',
   'content/alphabet.js',
@@ -39,6 +44,7 @@ const FICHIERS = [
   'content/lumieres.js',
   'content/parachiot.js',
   'content/parcours.js',
+  'content/programmes.js',
   'content/villes.js'
 ];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));

@@ -1,10 +1,12 @@
 import { LECONS, PARCOURS, PARACHIOT, LEXIQUE } from '../../content/index.js';
 import { $, $$, esc, norm, pl, fmtDay, parseKey, paracha, today } from '../lib.js';
-import { S, save, touch, LECON, PARC, ordre, toutes, prochaine, faites, leconsDe, part, ville } from '../store.js';
+import { S, save, touch, profil, LECON, PARC, ordre, toutes, prochaine, faites, leconsDe, part, ville } from '../store.js';
 import { ic, favBtn, open, close, toast, titres, barre } from '../ui.js';
 import { scene, menorah } from '../art.js';
 import { guideAbsent } from './questions.js';
+import { lieuJournal } from '../compte.js';
 import { couverture, bandeParacha } from './accueil.js';
+import { rangeeProgs } from './programmes.js';
 
 titres(r => r.startsWith('l-') && LECON[r.slice(2)] && [LECON[r.slice(2)].t, 'Leçon']);
 titres(r => r.startsWith('par-') && PARACHIOT[r.slice(4) - 1] && [PARACHIOT[r.slice(4) - 1].n, 'Paracha']);
@@ -17,14 +19,14 @@ function apprendre() {
     <h1>Apprendre</h1><p class="big muted" style="max-width:36em">Sept parcours, dans l’ordre qui te correspond. Rien n’est verrouillé : suis le chemin, ou ta curiosité.</p>
     ${n ? `<a class="feat" href="#l-${n.id}" style="text-decoration:none;color:inherit;margin:26px 0 34px">${scene(n.p)}<div class="b"><p class="kick">${esc(PARC[n.p].t)}, ${n.d} min</p><h2>${esc(n.t)}</h2><p class="muted">${esc(n.k)}</p><span class="btn gold">${Object.keys(S.done).length ? 'Continuer' : 'Commencer'} ${ic('arrow')}</span></div></a>` : ''}
     <div class="shelf" style="margin-bottom:34px">${etag.map(([r, i, t, s]) => `<a href="#${r}"><span class="ico">${i}</span><span><b>${t}</b><small>${esc(s)}</small></span></a>`).join('')}</div>
-    <h2>Les parcours</h2><div class="covers">${ids.map(couverture).join('')}</div>
+    ${rangeeProgs()}<h2>Les parcours</h2><div class="covers">${ids.map(couverture).join('')}</div>
   </div></section>`;
 }
 function parcours(id) {
   const p = PARC[id]; if (!p) return apprendre();
   const ls = leconsDe(id), cur = ls.find(l => !S.done[l.id]), d = faites(id);
   return `<div class="top-art large">${scene(id)}</div><section class="sheet"><div class="wrap narrow" style="padding-bottom:50px">
-    <a class="link" href="#apprendre">${ic('back')}Tous les parcours</a><h1>${esc(p.t)}</h1><p class="big muted">${esc(p.s)}</p>
+    <a class="link" href="#apprendre">${ic('back')}Tous les parcours</a><h1>${esc(p.t)}</h1><p class="big muted">${esc(p.s)}</p>${p.i ? `<p class="prose" style="font-size:1.1rem">${p.i}</p>` : ''}
     <p class="small muted" style="margin-bottom:6px">${d === ls.length ? 'Parcours terminé. La branche est allumée.' : d ? `${d} sur ${pl(ls.length, 'leçon')}` : `${pl(ls.length, 'leçon')}, environ ${ls.reduce((a, l) => a + l.d, 0)} minutes en tout`}</p>${barre(part(id))}
     <ol class="steps">${ls.map((l, i) => `<li class="${S.done[l.id] ? 'done' : l === cur ? 'cur' : ''}"><a href="#l-${l.id}"><span class="n">${S.done[l.id] ? ic('check') : i + 1}</span><span><b>${esc(l.t)}</b><small>${esc(l.k)}</small></span><span class="m">${l.d} min</span></a></li>`).join('')}</ol>
     ${cur ? `<p style="margin-top:28px"><a class="btn gold" href="#l-${cur.id}">${d ? 'Continuer' : 'Commencer'} ${ic('arrow')}</a></p>` : ''}
@@ -37,7 +39,7 @@ const ANGLES = { r: 'Comprendre', c: 'Ressentir', p: 'Pratiquer' };
 let angle = null;
 function lecon(id) {
   const l = LECON[id]; if (!l) return apprendre();
-  const a = angle?.id === id ? angle.k : S.profile.mode || 'r', qa = S.quiz[id], nx = suivante(l), df = S.defis[id];
+  const a = angle?.id === id ? angle.k : profil().mode || 'r', qa = S.quiz[id], nx = suivante(l), df = S.defis[id];
   return `<div class="prog" id="prog"></div><div class="top-art">${scene(l.p)}</div><section class="sheet"><div class="wrap" style="padding-bottom:60px"><article class="read">
     <a class="link" href="#p-${l.p}">${ic('back')}${esc(PARC[l.p].t)}</a>
     <h1>${esc(l.t)}</h1><p class="key">${esc(l.k)}</p>
@@ -45,12 +47,13 @@ function lecon(id) {
     <div class="prose gloss">${l.e.map(x => `<p>${x}</p>`).join('')}</div>
     <div class="sect"><h2>Trois façons d’entrer</h2>
       <div class="seg" role="tablist" aria-label="Angle de lecture">${Object.keys(ANGLES).map(k => `<button role="tab" id="ong-${k}" aria-controls="angle" aria-selected="${k === a}" data-a="angle" data-id="${id}" data-k="${k}">${ANGLES[k]}</button>`).join('')}</div>
-      <div class="prose gloss" id="angle" role="tabpanel" aria-labelledby="ong-${a}"><p>${l.a[a]}</p></div></div>
+      <div class="prose gloss" id="angle" role="tabpanel" aria-labelledby="ong-${a}">${[l.a[a]].flat().map(x => `<p>${x}</p>`).join('')}</div></div>
+    ${l.h ? `<section class="recit"><h2>${esc(l.h.t)}</h2><p>${l.h.x}</p><cite>${esc(l.h.s)}</cite></section>` : ''}
     <figure class="src" style="margin-inline:0"><p>${esc(l.src.txt)}</p><cite>${esc(l.src.ref)}</cite><br><button class="link" data-a="partager" data-id="${id}">${ic('share')}Partager en image</button></figure>
-    <div class="sect"><details class="more"${S.profile.lvl === '3' ? ' open' : ''}><summary>Pour aller plus loin</summary><div class="prose">${l.loin}</div></details></div>
+    <div class="sect"><details class="more"${profil().lvl === '3' ? ' open' : ''}><summary>Pour aller plus loin</summary><div class="prose">${l.loin}</div></details></div>
     <div class="sect card tint"><h2 style="font-size:1.35rem">Ton défi</h2><p class="big">${esc(l.defi)}</p>${df?.ok ? `<b class="row" style="gap:8px">${ic('check')}Défi relevé</b>` : df ? `<div class="row"><button class="btn sm" data-a="defi" data-id="${id}">C’est fait</button><span class="small muted">Il t’attend aussi sur l’accueil.</span></div>` : `<button class="btn sm" data-a="defi-pris" data-id="${id}">Je le relève</button>`}</div>
     <div class="sect" id="quiz"><h2>As-tu bien compris ?</h2><p class="big">${esc(l.quiz.q)}</p>${choix(l.quiz, qa, 'quiz', id)}</div>
-    <div class="sect"><h2>À méditer</h2><p class="prose">${esc(l.q)}</p><label class="sr" for="j-${id}">Ta réflexion</label><textarea id="j-${id}" placeholder="Écris librement. Cela reste sur ton appareil."></textarea>
+    <div class="sect"><h2>À méditer</h2><p class="prose">${esc(l.q)}</p><label class="sr" for="j-${id}">Ta réflexion</label><textarea id="j-${id}" placeholder="${lieuJournal()}"></textarea>
       <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-a="noter" data-id="${id}">Garder dans mon journal</button>${guideAbsent() ? '' : `<button class="link" data-a="demander" data-id="${id}">Poser une question au guide</button>`}</div></div>
     <div class="endbar">${S.done[id] ? `<p class="muted">Leçon terminée ${fmtDay(parseKey(S.done[id]))}.</p>${nx ? `<a class="btn gold" href="#l-${nx.id}">Suivante : ${esc(nx.t)} ${ic('arrow')}</a>` : '<a class="btn gold" href="#reviser">Réviser</a>'}` : `<button class="btn gold" data-a="fini" data-id="${id}" style="min-width:min(100%,280px)">${ic('check')}J’ai terminé cette leçon</button>`}</div>
   </article></div></section>`;
@@ -58,9 +61,9 @@ function lecon(id) {
 export const choix = (q, rep, act, id) => q.o.map((o, k) => `<button class="opt${rep != null ? (k === q.r ? ' ok' : k === rep ? ' no' : '') : ''}" data-a="${act}" data-id="${id}" data-k="${k}"${rep != null ? ' disabled' : ''}><span>${esc(o)}</span>${rep != null && k === q.r ? ic('check') : rep === k ? ic('x') : ''}</button>`).join('') + (rep != null ? `<p class="after" role="status"><b>${rep === q.r ? 'Exact.' : 'Pas tout à fait.'}</b> ${esc(q.x)}</p>` : '');
 
 /* Mots du lexique soulignés dans le texte, avec leur explication (niveaux 1 et 2). */
-const MOTS = LEXIQUE.map(([m, d]) => [m, d, norm(m.split(/[ (,/]/)[0])]).filter(x => x[2].length > 3);
+const MOTS = LEXIQUE.map(([m, d]) => [m, d, norm(m.split(/[ (,/]/)[0])]).filter(x => x[2].length > 3 && x[2] !== 'brit');
 function gloser() {
-  if (S.profile.lvl === '3') return;
+  if (profil().lvl === '3') return;
   const vus = new Set();
   $$('.gloss').forEach(box => {
     const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), nodes = []; while (w.nextNode()) if (!w.currentNode.parentElement.closest('a,button')) nodes.push(w.currentNode);
@@ -92,10 +95,10 @@ function uneParacha(n) {
   const c = paracha(ville()), ici = c?.n.includes(n), r = 'par-' + n;
   return `<div class="prog" id="prog"></div><section class="par"><div class="wrap"><div class="txt"><a class="link" href="#paracha">${ic('back')}Toutes les parachiot</a><h1 style="margin-top:8px">${esc(p.n)}</h1><p class="he" style="text-align:left">${esc(p.he)}</p><p style="margin:0">${esc(p.li)} ${esc(p.r)}${ici ? (c.fete ? `. Lue le ${fmtDay(c.sat)}` : '. Lue ce Chabbat') : ''}</p></div><div class="art">${scene('torah')}</div></div></section>
     <section class="band"><div class="wrap"><article class="read"><div class="row" style="margin-bottom:26px">${favBtn(r)}<a class="btn ghost sm" href="${refSef(p)}" target="_blank" rel="noopener">Lire le texte sur Sefaria</a></div>
-    <h2>Ce qui s’y passe</h2><div class="prose gloss"><p>${esc(p.s)}</p></div>
-    <div class="sect"><h2>Une idée pour la table</h2><div class="prose gloss"><p>${esc(p.i)}</p></div></div>
+    <h2>Ce qui s’y passe</h2><div class="prose gloss"><p>${esc(p.s)}</p>${p.s2 ? `<p>${p.s2}</p>` : ''}</div>
+    <div class="sect"><h2>Une idée pour la table</h2><div class="prose gloss"><p>${esc(p.i)}</p>${p.i2 ? `<p>${p.i2}</p>` : ''}</div></div>
     <div class="src"><p>${esc(p.q)}</p><cite>La question à poser autour de toi</cite></div>
-    <div class="sect"><label class="lab" for="j-${r}">Ta réflexion</label><textarea id="j-${r}" placeholder="Écris librement. Cela reste sur ton appareil."></textarea><button class="btn ghost sm" style="margin-top:12px" data-a="noter" data-id="${r}">Garder dans mon journal</button></div>
+    <div class="sect"><label class="lab" for="j-${r}">Ta réflexion</label><textarea id="j-${r}" placeholder="${lieuJournal()}"></textarea><button class="btn ghost sm" style="margin-top:12px" data-a="noter" data-id="${r}">Garder dans mon journal</button></div>
     <div class="endbar row between">${n > 1 ? `<a class="btn ghost" href="#par-${n - 1}">${ic('back')}${esc(PARACHIOT[n - 2].n)}</a>` : '<span></span>'}${n < 54 ? `<a class="btn ghost" href="#par-${n + 1}">${esc(PARACHIOT[n].n)}${ic('arrow')}</a>` : ''}</div>
   </article></div></section>`;
 }

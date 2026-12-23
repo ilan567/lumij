@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{base}/documents {
+    // Chaque personne ne peut lire, écrire et effacer que sa propre fiche.
+    match /utilisateurs/{uid} {
+      function moi() { return request.auth != null && request.auth.uid == uid; }
+      function valide() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['etat', 'n', 'v', 'maj']) && d.etat is string && d.etat.size() < 900000
+          && d.n is int && d.v is int && d.maj == request.time;
+      }
+      allow read, delete: if moi();
+      allow create: if moi() && valide() && request.resource.data.n == 1;
+      allow update: if moi() && valide() && request.resource.data.n == resource.data.n + 1;
+    }
+  }
+}

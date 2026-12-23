@@ -1,8 +1,9 @@
 /* Démarrage, navigation et événements.
    Pour ajouter une page : créer un fichier dans js/vues/ qui exporte { vues, actions }, puis l’ajouter à MODULES. */
 import { $, $$, typo } from './lib.js';
-import { S, load, save, ville } from './store.js';
-import { ic, applyUi, actionsUi, setInstall, toast, confort, close, inFrame } from './ui.js';
+import { S, load, save, ville, reunir } from './store.js';
+import { demarrerCompte, ouvert, actif } from './compte.js';
+import { ic, applyUi, actionsUi, setInstall, toast, confort, open, close, closeBtn, inFrame } from './ui.js';
 import { flamme } from './art.js';
 import { recherche } from './recherche.js';
 import { partager } from './partage.js';
@@ -12,19 +13,25 @@ import * as alphabet from './vues/alphabet.js';
 import * as vivre from './vues/vivre.js';
 import * as questions from './vues/questions.js';
 import * as moi from './vues/moi.js';
+import * as programmes from './vues/programmes.js';
+import * as cpt from './vues/compte.js';
 import * as pas from './vues/premier-pas.js';
 
-const MODULES = [accueil, apprendre, alphabet, vivre, questions, moi];
+const MODULES = [accueil, apprendre, alphabet, vivre, questions, moi, programmes, cpt];
 const VUES = Object.assign({}, ...MODULES.map(m => m.vues));
 const ACTIONS = Object.assign({ rechercher: recherche, partager }, actionsUi, pas.actions, ...MODULES.map(m => m.actions));
 /* Anciennes adresses, gardées pour les liens déjà partagés. */
 const ALIAS = { parcours: 'apprendre', pratique: 'vivre', plus: 'moi', profil: 'moi', guides: 'guide' };
 const NAV = [['accueil', 'Accueil', 'home'], ['apprendre', 'Apprendre', 'book'], ['vivre', 'Vivre', 'vivre'], ['guide', 'Questions', 'chat'], ['moi', 'Moi', 'user']];
 const SOUS = { apprendre: ['apprendre', 'paracha', 'alphabet', 'reviser', 'lexique'], vivre: ['vivre', 'benedictions', 'calendrier'], guide: ['guide', 'faq'], moi: ['moi', 'journal', 'favoris', 'reglages'] };
+/* Sans profil ni compte, on peut lire ce qu’on a reçu par lien. Ces pages et ces actions, elles, sont personnelles. */
+const PERSO = new Set(['accueil', 'moi', 'journal', 'favoris', 'reglages', 'reviser', 'bilan']);
+const PERSO_ACTES = new Set(['fini', 'defi-pris', 'defi', 'noter', 'fav', 'adopter', 'tick', 'quitter-geste', 'pg-go', 'pg-fait', 'ecrire']);
+const perso = r => PERSO.has(r) || (r === 'guide' && !questions.guideAbsent());
 const NOMS = { apprendre: 'Parcours', vivre: 'Gestes' };
 
 const racine = $('#app');
-let route = null, vue = null, arg = '', neuf = false;
+let visite = false, route = null, vue = null, arg = '', neuf = false;
 const scrolls = new Map();
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 
@@ -34,16 +41,17 @@ function trouver(h) {
   return p ? [h, VUES[p], h.slice(p.length)] : ['accueil', VUES.accueil, ''];
 }
 function coque() {
+  visite = !ouvert();
   racine.innerHTML = `<a class="sr" href="#contenu" data-a="contenu">Aller au contenu</a><header class="top"><div class="wrap"><a class="logo" href="#accueil" aria-label="LumiJ, accueil">${flamme()}<span>Lumi<b>J</b></span></a>
     <nav class="main" aria-label="Navigation principale">${NAV.map(([r, t]) => `<a href="#${r}" data-s="${r}">${t}</a>`).join('')}</nav>
-    <button class="round" data-a="rechercher" aria-label="Rechercher" title="Rechercher (Ctrl K)">${ic('search')}</button><button class="round" data-a="confort" aria-label="Confort de lecture" title="Confort de lecture" style="font-family:var(--serif);font-size:1.15rem;font-weight:600">Aa</button>${inFrame ? '<claude-share></claude-share>' : ''}</div></header>
-    <nav class="sub" id="sub" aria-label="Dans cette section"></nav><main id="contenu" tabindex="-1" style="outline:none"></main>
-    <footer class="foot"><div class="wrap"><span>LumiJ, un chemin personnel dans le judaïsme</span><span>Pour une question de halakha personnelle, parle à un rav de confiance.</span></div></footer>
+    <button class="round" data-a="rechercher" aria-label="Rechercher" title="Rechercher (Ctrl K)">${ic('search')}</button><button class="round" data-a="confort" aria-label="Confort de lecture" title="Confort de lecture" style="font-family:var(--serif);font-size:1.15rem;font-weight:600">Aa</button>${inFrame ? '<claude-share></claude-share>' : ''}${visite ? '<a class="btn gold sm" href="#accueil">Commencer</a>' : ''}</div></header>
+    <nav class="sub" id="sub" aria-label="Dans cette section"></nav><main id="contenu" tabindex="-1" style="outline:none"></main>${visite ? `<section class="band" style="background:var(--goldbg)"><div class="wrap narrow" style="text-align:center"><h2>LumiJ peut t’accompagner pas à pas</h2><p class="big">Réponds à quelques questions : tu recevras un chemin adapté à ton histoire, à ton niveau et à ta façon d’apprendre.</p><a class="btn" href="#accueil">Créer mon chemin ${ic('arrow')}</a></div></section>` : ''}
+    <footer class="foot"><div class="wrap"><span>LumiJ, un chemin personnel dans le judaïsme</span><span>Pour une question de halakha personnelle, parle à un rav de confiance.</span><a href="#confidentialite">Confidentialité</a></div></footer>
     <nav class="tabs" aria-label="Navigation">${NAV.map(([r, t, i]) => `<a href="#${r}" data-s="${r}"><span>${ic(i)}</span>${t}</a>`).join('')}</nav>`;
 }
 /* Redessine la page en gardant le texte en cours de saisie, le focus et les volets ouverts. */
 function render() {
-  const m = $('#contenu'); if (!m) return;
+  const m = $('#contenu'); if (!m || !vue) return;
   const champs = $$('input[id],textarea[id]', m).map(e => [e.id, e.value]), f = document.activeElement, cle = m.contains(f) && (f.id ? '#' + CSS.escape(f.id) : f.dataset.a && `[data-a="${f.dataset.a}"]${f.dataset.id ? `[data-id="${CSS.escape(f.dataset.id)}"]` : ''}${f.dataset.k ? `[data-k="${f.dataset.k}"]` : ''}`);
   const ouverts = $$('details', m).map(d => d.open), y = scrollY;
   dessiner(m);
@@ -54,9 +62,11 @@ function render() {
 }
 function dessiner(m) { m.innerHTML = typo(vue.v(arg)); vue.apres?.(app); }
 function naviguer() {
-  if (pas.ob || !S.profile) return;
+  if (pas.ob?.step) return;
   close(); $('.tip')?.remove();
   const [r, v, a] = trouver(location.hash.slice(1) || 'accueil');
+  if (!ouvert() && perso(r)) { route = null; return porte(); }
+  if (!$('#sub') || visite === ouvert()) { cpt.fermerEcran(); coque(); route = null; }
   if (route) { scrolls.set(route, dernierY); if (vue !== v) vue.quitter?.(); }
   const meme = route === r; route = r; vue = v; arg = a;
   $$('[data-s]').forEach(x => x.dataset.s === v.s ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
@@ -72,18 +82,22 @@ export const app = {
   render, go(h) { neuf = true; if (location.hash === '#' + h) naviguer(); else location.hash = h; },
   refreshConfort(el) { const d = el.closest('dialog'); if (d) { $$('.seg', d).forEach(s => s.remove()); $$('.lab', d).forEach(s => s.remove()); $('.in', d).insertAdjacentHTML('beforeend', confort()); $(`[data-a="${el.dataset.a}"][data-id="${el.dataset.id}"]`, d)?.focus(); } else render(); },
   /* Affiche le questionnaire ou l’application, selon l’état. */
-  demarrer() { applyUi(); if (pas.ob || !S.profile) { route = null; document.title = 'LumiJ'; const f = document.activeElement, k = f?.dataset?.id; racine.innerHTML = typo(pas.premierPas()); if (k && f.dataset.a === 'ob-choix') $(`[data-id="${k}"]`)?.focus({ preventScroll: true }); return; } coque(); route = null; naviguer(); }
+  demarrer() { applyUi(); if (pas.ob?.step || cpt.enCours() && (cpt.ecranOuvert() || perso(trouver(location.hash.slice(1) || 'accueil')[0]))) return porte(); coque(); route = null; naviguer(); },
+  questionnaire() { pas.commencer(); porte(); scrollTo(0, 0); }
 };
+/* Avant l’application : accueil, questionnaire ou compte. */
+function porte() { route = null; document.title = 'LumiJ'; const f = document.activeElement, k = f?.dataset?.id; const c = !pas.ob?.step && cpt.enCours(); racine.innerHTML = typo(c ? cpt.ecranCompte() : pas.premierPas()); if (c) cpt.apresEcran(); if (k && f.dataset.a === 'ob-choix') $(`[data-id="${k}"]`)?.focus({ preventScroll: true }); }
 addEventListener('hashchange', naviguer);
 document.addEventListener('click', e => {
   if (!e.target.closest('.term,.tip')) $('.tip')?.remove();
   const a = e.target.closest('a[href^="#"]'), el = e.target.closest('[data-a]');
   if (a && !e.ctrlKey && !e.metaKey) { if (a.dataset.a === 'contenu') { e.preventDefault(); return $('#contenu').focus(); } neuf = true; cible = a.dataset.cible || null; if (a.getAttribute('href') === (location.hash || '#accueil')) { e.preventDefault(); naviguer(); } }
+  if (el && visite && $('#sub') && PERSO_ACTES.has(el.dataset.a)) { e.preventDefault(); return void open(`<div class="in">${closeBtn}<h2>Garde ce que tu commences</h2><p>${S.profile ? 'Crée ton compte' : 'Crée ton chemin en deux minutes'} pour retrouver ta progression, tes gestes et tes notes.</p><a class="btn gold" href="#accueil">${S.profile ? 'Créer mon compte' : 'Créer mon chemin'}</a></div>`, 'low'); }
   if (el && !el.disabled) ACTIONS[el.dataset.a]?.(el, e, app);
 });
 document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('.br')) { e.preventDefault(); app.go('p-' + e.target.closest('.br').dataset.id); }
-  if (S.profile && ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !e.target.closest('input,textarea,select')))) { e.preventDefault(); recherche(); }
+  if ($('#sub') && ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !e.target.closest('input,textarea,select')))) { e.preventDefault(); recherche(); }
   if (e.key === 'Escape') $('.tip')?.remove();
 });
 document.addEventListener('change', e => { if (e.target.id === 'ville') { S.city = e.target.value; save(); render(); } });
@@ -91,10 +105,13 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); setInstall(e)
 addEventListener('appinstalled', () => { setInstall(null); toast('LumiJ est installée. Tu la retrouves sur ton écran d’accueil.'); render(); });
 /* Une app restée ouverte se met à jour toute seule au retour, si rien n’est en cours d’écriture. */
 let parti = 0;
-document.addEventListener('visibilitychange', () => { if (document.hidden) { parti = Date.now(); return; } if (parti && Date.now() - parti > 9e5 && !pas.ob && S.profile) { if ($$('textarea').some(t => t.value.trim()) || $('dialog')) return; if (Date.now() - parti > 216e5 && !inFrame) location.reload(); else render(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { parti = Date.now(); return; } if (parti && Date.now() - parti > 9e5 && !pas.ob?.step && $('#sub')) { if ($$('textarea').some(t => t.value.trim()) || $('dialog')) return; if (Date.now() - parti > 216e5 && !inFrame) location.reload(); else render(); } });
+
+/* Deux onglets ouverts : ils partagent la même progression. */
+addEventListener('storage', e => { if (e.key !== 'lumij.v1') return; if (e.newValue === null) return location.reload(); if (reunir(e.newValue) && !pas.ob?.step && !cpt.ecranOuvert()) $('#sub') ? render() : app.demarrer(); });
 
 function start(d) {
-  load(d); if (d?.ob) pas.reprendre(d.ob); app.demarrer(); questions.sonder(app);
+  load(d); if (d?.ob) pas.reprendre(d.ob); cpt.brancher(app); app.demarrer(); questions.sonder(app); demarrerCompte(app);
   d?.t?.forEach(([i, v]) => { const e = document.getElementById(i); if (e && !e.value) e.value = v; });
 }
 const hot = window.claude?.hot;

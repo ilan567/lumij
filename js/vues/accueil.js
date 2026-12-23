@@ -3,6 +3,7 @@ import { esc, pl, fmtDay, fmtTime, dans, chabbat, moment, hebrewNow, omer, parac
 import { S, save, PARC, LECON, ordre, prochaine, part, faites, leconsDe, mesGestes, semaine, jours, ville, visible } from '../store.js';
 import { ic, tickRow, carteInstall, barre } from '../ui.js';
 import { sky, cielClair, menorah, scene, embleme, flamme } from '../art.js';
+import { progAccueil, invitationBilan } from './programmes.js';
 
 export const lumiere = () => LUMIERES[Math.floor(Date.UTC(...today().split('-').map((x, i) => x - (i === 1))) / 864e5) % LUMIERES.length];
 export const carteChabbat = (c, sh, lien = true) => `<div class="shab"><p class="kick">Chabbat à ${esc(c.n)}</p><p class="time">${fmtTime(sh.light, c.tz)}</p><p style="margin:8px 0 14px">Allumage des bougies, ${fmtDay(sh.fri)}.<br>Fin de Chabbat ${fmtDay(sh.sat)} vers ${fmtTime(sh.end, c.tz)}.</p>${lien ? '<a class="link" href="#calendrier">Préparer Chabbat</a>' : ''}</div>`;
@@ -29,10 +30,10 @@ function accueil() {
       <div class="lampe">${menorah(branches)}<p class="cap" id="cap">Chaque parcours allume une branche. Touche-la pour l’ouvrir.</p></div>
     </div></section>
     ${sh.now ? '' : `<section class="band"><div class="wrap day">
-      <div><h2>Ta journée</h2>${mine.length || df.length ? `<ul class="todo">${mine.map(tickRow).join('')}${df.map(id => `<li><button class="tick" data-a="defi" data-id="${id}" aria-pressed="false" aria-label="Défi relevé">${ic('check')}</button><div class="t">${esc(LECON[id].defi)}<small>Défi de la leçon <a href="#l-${id}">${esc(LECON[id].t)}</a></small></div></li>`).join('')}</ul>${mine.length < 3 ? `<a class="link" href="#vivre">Ajouter un geste</a>` : ''}`
+      <div><h2>Ta journée</h2>${progAccueil()}${mine.length || df.length ? `<ul class="todo">${mine.map(tickRow).join('')}${df.map(id => `<li><button class="tick" data-a="defi" data-id="${id}" aria-pressed="false" aria-label="Défi relevé">${ic('check')}</button><div class="t">${esc(LECON[id].defi)}<small>Défi de la leçon <a href="#l-${id}">${esc(LECON[id].t)}</a></small></div></li>`).join('')}</ul>${mine.length < 3 ? `<a class="link" href="#vivre">Ajouter un geste</a>` : ''}`
         : `<p class="muted">Un seul geste, simple et régulier, change déjà une journée. Lequel t’attire ?</p><ul class="todo">${GESTES.filter(x => x.lvl === 1 && x.f !== 'o' && visible(x)).slice(0, 3).map(x => `<li><div class="t"><a href="#g-${x.id}">${esc(x.t)}</a><small>${esc(x.why)}</small></div><button class="btn ghost sm" data-a="adopter" data-id="${x.id}">Adopter</button></li>`).join('')}</ul><a class="link" href="#vivre">Voir tous les gestes</a>`}</div>
       <div><h2>Ta semaine</h2><div class="week">${semaine().map(d => `<div class="${d.on ? 'on' : ''} ${d.now ? 'now' : ''} ${d.i === 6 && !d.on ? 'repos' : ''}"><i>${d.on ? flamme(.72) : d.i === 6 ? ic('wine') : ''}</i>${['D', 'L', 'M', 'M', 'J', 'V', 'S'][d.i]}</div>`).join('')}</div>
-        <p class="muted small" style="margin:0">${jours() ? `${pl(jours(), 'jour')} de lumière depuis le début. Une pause n’efface rien : ce qui est allumé reste allumé.` : 'Chaque jour où tu lis, pratiques ou écris allume une flamme. Rien ne s’éteint si tu fais une pause.'}</p></div>
+        <p class="muted small" style="margin:0">${jours() ? `${pl(jours(), 'jour')} de lumière depuis le début. Une pause n’efface rien : ce qui est allumé reste allumé.` : 'Chaque jour où tu lis, pratiques ou écris allume une flamme. Rien ne s’éteint si tu fais une pause.'}</p>${invitationBilan()}</div>
     </div></section>`}
     ${p ? bandeParacha(p) : ''}
     <section class="band"><div class="wrap duo">${carteChabbat(c, sh)}

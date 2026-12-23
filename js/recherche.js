@@ -1,5 +1,5 @@
 /* Recherche dans tout LumiJ. */
-import { LECONS, GESTES, FETES, PARACHIOT, BENEDICTIONS, LEXIQUE, FAQ, PARCOURS } from '../content/index.js';
+import { LECONS, GESTES, FETES, PARACHIOT, BENEDICTIONS, LEXIQUE, FAQ, PARCOURS, PROGRAMMES } from '../content/index.js';
 import { $, esc, norm } from './lib.js';
 import { PARC, visible } from './store.js';
 import { open, closeBtn } from './ui.js';
@@ -7,9 +7,9 @@ import { open, closeBtn } from './ui.js';
 let index;
 const strip = h => h.replace(/<[^>]+>/g, ' ');
 const build = () => index = [
-  ...LECONS.map(l => ['l-' + l.id, l.t, 'Leçon, ' + PARC[l.p].t, strip([l.k, ...l.e, l.a.r, l.a.c, l.a.p, l.loin].join(' '))]),
-  ...PARCOURS.map(p => ['p-' + p.id, p.t, 'Parcours', p.s]), ...GESTES.filter(visible).map(g => ['g-' + g.id, g.t, 'Geste', g.why + ' ' + g.how.join(' ')]),
-  ...FETES.map(f => ['f-' + f.id, f.n, 'Fête', [f.k, ...f.s, ...f.g, f.t].join(' ')]), ...PARACHIOT.map((p, i) => ['par-' + (i + 1), p.n, 'Paracha, ' + p.li, p.s + ' ' + p.i]),
+  ...LECONS.map(l => ['l-' + l.id, l.t, 'Leçon, ' + PARC[l.p].t, strip([l.k, ...l.e, l.a.r, l.a.c, l.a.p, l.h?.t, l.h?.x, l.loin].flat().join(' '))]),
+  ...PARCOURS.map(p => ['p-' + p.id, p.t, 'Parcours', p.s]), ...PROGRAMMES.map(p => ['pg-' + p.id, p.t, 'Programme', p.s + ' ' + p.e.map(e => e[0]).join(' ')]), ...GESTES.filter(visible).map(g => ['g-' + g.id, g.t, 'Geste', g.why + ' ' + g.plus + ' ' + g.how.join(' ')]),
+  ...FETES.map(f => ['f-' + f.id, f.n, 'Fête', [f.k, ...f.s, ...f.g, f.t].join(' ')]), ...PARACHIOT.map((p, i) => ['par-' + (i + 1), p.n, 'Paracha, ' + p.li, [p.s, p.s2, p.i, p.i2].join(' ')]),
   ...BENEDICTIONS.filter(b => !b.geste).map(b => ['benedictions', b.t, 'Bénédiction', (b.ph || '') + ' ' + (b.n || ''), 'b-' + b.id]), ...FAQ.map(f => ['faq', f.q, 'Question', strip(f.a.join(' '))]), ...LEXIQUE.map(([m, d]) => ['lexique', m, d, ''])
 ].map(x => ({ r: x[0], t: x[1], s: x[2], el: x[4], nt: norm(x[1]), nb: norm(x[2] + ' ' + x[3]) }));
 function chercher(q) {

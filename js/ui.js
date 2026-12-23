@@ -13,7 +13,7 @@ const IC = {
   heart: '<path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.8C20 15 12 20 12 20z"/>',
   share: '<path d="M12 15V4M8 7.5L12 3.5l4 4M6 11.5H5V20h14v-8.5h-1"/>', cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
-  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.5 2"/>', dl: '<path d="M12 4v11M8 11.5l4 4 4-4M5 20h14"/>', redo: '<path d="M5 12a7 7 0 1 0 2.3-5.2M5 4v4h4"/>', wine: '<path d="M7 3h10c.5 5-1 9-5 9S6.5 8 7 3zM12 12v8M8.5 20.5h7M7 7h10"/>'
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.5 2"/>', dl: '<path d="M12 4v11M8 11.5l4 4 4-4M5 20h14"/>', redo: '<path d="M5 12a7 7 0 1 0 2.3-5.2M5 4v4h4"/>', cible: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', oeil: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', drapeau: '<path d="M6 21V4M6 4.5h11.5l-2.5 4 2.5 4H6"/>', nuage: '<path d="M7 18.5a4 4 0 0 1-.6-7.9 5.6 5.6 0 0 1 10.8-.8A4.4 4.4 0 0 1 17 18.5z"/>', wine: '<path d="M7 3h10c.5 5-1 9-5 9S6.5 8 7 3zM12 12v8M8.5 20.5h7M7 7h10"/>'
 };
 export const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 

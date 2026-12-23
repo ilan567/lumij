@@ -34,7 +34,7 @@ footer.foot .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:6px 28px;ju
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:0;background:var(--soft);border-radius:99px;padding:9px 16px;font-size:.94rem;min-height:44px;text-align:left}
 .chip:hover{background:var(--goldbg)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-textarea,input[type=text],input[type=search],input[type=date],select{width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:16px;padding:13px 16px;font-size:1rem;min-height:50px}
+textarea,input[type=text],input[type=email],input[type=password],.mdp input,input[type=search],input[type=date],select{width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:16px;padding:13px 16px;font-size:1rem;min-height:50px}
 textarea{min-height:120px;resize:vertical;line-height:1.6;font-family:var(--serif)}
 textarea:focus,input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--gold2) 45%,transparent);outline-offset:0;border-color:var(--gold2)}
 ::placeholder{color:var(--muted);opacity:.85}
@@ -135,6 +135,9 @@ details.more .prose{font-size:1.06rem;padding-bottom:10px}
 .after{padding:4px 2px 0;line-height:1.6}
 .endbar{margin-top:52px;text-align:center;padding-top:36px;border-top:1px solid var(--line)}
 
+.recit{margin-top:46px;background:var(--goldbg);border-radius:26px;padding:clamp(24px,4.5vw,40px)}
+.recit h2{font-size:1.4rem;margin-bottom:.5em}.recit p{font-family:var(--serif);font-size:1.12rem;line-height:1.72;margin:0 0 12px}.recit cite{font-style:normal;color:var(--muted);font-size:.94rem}
+
 /* ── Gestes, bénédictions ── */
 .ges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .gest{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:var(--r);padding:20px 22px;box-shadow:0 1px 2px var(--shade),0 8px 26px -16px var(--shade)}
@@ -143,6 +146,30 @@ details.more .prose{font-size:1.06rem;padding-bottom:10px}
 .hebrew .he{font-size:clamp(1.6rem,4.4vw,2.1rem);line-height:1.8;margin:0 0 12px;text-align:right}.hebrew .ph{font-style:italic;font-family:var(--serif);font-size:1.12rem;margin-bottom:10px}.hebrew .tr{color:var(--muted);margin:0}
 .nph .ph,.ntr .tr{display:none}
 ol.how{padding-left:0;list-style:none;counter-reset:h;margin:0}ol.how li{counter-increment:h;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin-bottom:13px}ol.how li::before{content:counter(h);width:34px;height:34px;border-radius:50%;background:var(--goldbg);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:.95rem}
+
+/* ── Programmes et bilan ── */
+.jour{display:grid;grid-template-columns:52px minmax(0,1fr) 24px;gap:16px;align-items:center;background:var(--paper);border-radius:var(--r);padding:18px 20px;margin-bottom:18px;color:var(--ink);text-decoration:none;box-shadow:0 1px 2px var(--shade),0 8px 26px -16px var(--shade)}
+.jour:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.jour b{display:block;font-family:var(--serif);font-weight:600;font-size:1.2rem;line-height:1.3}.jour small{display:block;color:var(--muted);font-size:.92rem;line-height:1.45}.jour>.ic{color:var(--gold)}
+.jour .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--goldbg);color:var(--gold);font-family:var(--serif);font-weight:600;font-size:1.3rem}.jour .n.ok{background:#e2ae4c;color:#2a1c0a}
+.jour.mince{margin:22px 0 0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);padding:14px 16px}
+.etape{margin-top:28px}.etape .prose p{margin-bottom:14px}
+.faire{border-radius:18px;background:var(--goldbg);padding:16px 20px}.faire p{margin:0}.faire .kick{margin:0 0 4px}.faire .btn.ghost{background:var(--paper);text-align:left}
+.rep{border:0;border-top:1px solid var(--line);margin:26px 0 0;padding:22px 0 0}.rep legend{float:left;width:100%;padding:0;margin-bottom:14px;font-family:var(--serif);font-size:1.22rem;line-height:1.4;font-weight:500}.rep legend .kick{font-family:var(--sans);margin-bottom:2px}.rep .ech{clear:both}
+.ech{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px}.ech button{min-height:54px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--ink)}.ech button:hover{border-color:var(--gold2)}.ech button[aria-pressed=true]{background:#e2ae4c;border-color:#e2ae4c;color:#2a1c0a}
+.mes{display:grid;gap:22px;margin:26px 0 18px}.mes p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 6px}.mes b{font-family:var(--serif);font-size:1.2rem;font-weight:600}.mes small{display:block;margin-top:6px}
+.pts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.pts i{height:14px;border-radius:9px;background:var(--soft)}.pts i.on{background:var(--gold2)}.pts i.dep,.cle{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}.cle{display:inline-block;width:18px;height:10px;border-radius:9px;margin:0 12px 0 5px}
+
+/* ── Compte ── */
+.cpt{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.cpt-art{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}.cpt-art .scene{width:100%;height:100%;display:block}
+.cpt-in{display:grid;align-items:center;padding:clamp(24px,5vw,60px) max(4.5vw,18px)}.cpt-in>div{max-width:480px;width:100%;margin:0 auto}.cpt-in h1{font-size:clamp(2rem,4.6vw,2.7rem)}
+@media(max-width:820px){.cpt{grid-template-columns:minmax(0,1fr);grid-template-rows:170px auto}.cpt-art{position:relative;height:170px}.cpt-in{align-items:start;background:var(--bg);border-radius:30px 30px 0 0;margin-top:-30px;position:relative;padding-bottom:50px}}
+.btn.large{width:100%;min-height:54px}#c-form .btn.large{margin:22px 0 6px}.btn.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #d5cdbf}
+.ou{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.93rem;margin:20px 0 14px}.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
+.coche{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;font-size:.97rem;line-height:1.5;margin:0 0 20px;cursor:pointer}.coche input{width:24px;height:24px;margin:1px 0 0;accent-color:#a8741a}.coche small{display:block;color:var(--muted);margin-top:3px}
+.mdp{position:relative}.mdp input{padding-right:56px}.mdp .round{position:absolute;right:5px;top:3px}.mdp .round[aria-pressed=true]{color:var(--gold)}
+.err{color:var(--no);font-weight:600;margin:14px 0 0;line-height:1.45}.btn.danger{background:var(--no);color:#fff}
+.conf h2{margin:34px 0 .4em;font-size:1.4rem}
 
 /* ── Calendrier et fêtes ── */
 .feasts{display:grid;gap:4px}
@@ -171,7 +198,7 @@ dialog{border:0;border-radius:28px;padding:0;background:var(--bg);color:var(--in
 dialog::backdrop{background:rgba(24,12,28,.55)}dialog .in{padding:clamp(20px,4vw,32px)}
 @media(max-width:600px){dialog.low{margin:auto auto 0;width:100vw;max-width:100vw;border-radius:28px 28px 0 0}dialog.low .in{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
 .pop-in{animation:enter .3s ease-out}
-.party{background:#2d2553;color:#fff6e4;text-align:center}.party h2{color:#fff6e4}.party .menorah{max-width:290px}.party .btn.ghost{color:#fff6e4;box-shadow:inset 0 0 0 1.5px rgba(255,246,228,.4)}.party .btn.ghost:hover{background:rgba(255,255,255,.08)}
+.party{background:#2d2553;color:#fff6e4;text-align:center}.party h2,.party .x{color:#fff6e4}.party .menorah{max-width:290px}.party .btn.ghost{color:#fff6e4;box-shadow:inset 0 0 0 1.5px rgba(255,246,228,.4)}.party .btn.ghost:hover{background:rgba(255,255,255,.08)}
 .res{list-style:none;margin:10px 0 0;padding:0}.res a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.res small{display:block;color:var(--muted);font-size:.88rem}.res a:hover b,.res a:focus b{text-decoration:underline}
 .x{position:absolute;right:12px;top:12px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:99px;font-weight:600;z-index:60;box-shadow:0 10px 34px rgba(0,0,0,.28);width:max-content;max-width:calc(100vw - 32px);text-align:center}.toast button{color:inherit;margin-left:12px;min-height:0;padding:0}

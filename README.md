@@ -4,7 +4,7 @@ Un chemin personnel pour comprendre, vivre et aimer le judaïsme.
 
 En ligne : https://ilan567.github.io/lumij/
 
-LumiJ est une application web installable. Elle fonctionne sans compte, sans serveur et sans connexion une fois ouverte. Tout ce qui arrive sur la branche `main` est mis en ligne automatiquement en une à deux minutes.
+LumiJ est une application web installable. Elle fonctionne sans connexion une fois ouverte. Les comptes sont prêts et s'activent en suivant [COMPTES.md](COMPTES.md) ; d'ici là, tout est gardé sur l'appareil. Tout ce qui arrive sur la branche `main` est mis en ligne automatiquement en une à deux minutes.
 
 ## Où se trouve quoi
 
@@ -14,8 +14,10 @@ LumiJ est une application web installable. Elle fonctionne sans compte, sans ser
 | `css/base.css` | Couleurs, polices, tailles. Une valeur changée ici change partout |
 | `css/app.css` | Mise en page des écrans |
 | `js/art.js` | Illustrations : couvertures, ciel d'accueil, ménorah, emblèmes des fêtes |
-| `js/vues/` | Un fichier par espace : accueil, apprendre, alphabet, vivre, questions, moi |
+| `js/vues/` | Un fichier par espace : accueil, apprendre, programmes, alphabet, vivre, questions, moi, compte |
 | `js/store.js` | Ce qui est enregistré sur l'appareil |
+| `js/config.js` | Réglages des comptes (Firebase, compte obligatoire ou non, contact) |
+| `js/compte.js`, `js/fusion.js` | Connexion et synchronisation entre appareils |
 | `js/main.js` | Navigation |
 | `fonts/` | Polices, incluses pour fonctionner hors ligne |
 | `tools/` | Contrôle du contenu et calcul du calendrier |
@@ -28,7 +30,8 @@ LumiJ est une application web installable. Elle fonctionne sans compte, sans ser
 | --- | --- |
 | `t`, `d`, `k` | titre, durée en minutes, idée clé |
 | `e` | paragraphes de la leçon |
-| `a.r`, `a.c`, `a.p` | les trois angles : Comprendre, Ressentir, Pratiquer |
+| `a.r`, `a.c`, `a.p` | les trois angles : Comprendre, Ressentir, Pratiquer (un ou plusieurs paragraphes) |
+| `h` | un récit : titre (`t`), texte (`x`), source (`s`). Facultatif |
 | `loin` | pour aller plus loin |
 | `src` | citation et référence |
 | `defi`, `q` | défi concret, question à méditer |
@@ -39,6 +42,8 @@ LumiJ est une application web installable. Elle fonctionne sans compte, sans ser
 **Un mot du lexique** : une ligne `['Mot', 'Définition']` dans `content/lexique.js`. Il sera expliqué d'un toucher dans les leçons.
 
 **Une question fréquente, un geste, une bénédiction, une ville** : même principe dans le fichier du même nom.
+
+**Un programme** (une étape par jour) : un bloc dans `content/programmes.js`. Chaque étape : titre, texte, action, puis `l` (leçon liée), `g` (geste lié), `r` (page) ou `j: 1` (écrire dans le journal). Ajouter des étapes à la fin, sans changer l'ordre des anciennes.
 
 **Un parcours** : une ligne dans `content/parcours.js`, au moins une leçon, et une illustration du même nom dans `SCENES` (`js/art.js`). Sans illustration, une image par défaut est utilisée.
 
@@ -60,7 +65,7 @@ python3 -m http.server 8080
 
 ## Deux règles à garder
 
-1. **Ne jamais renommer un identifiant** de leçon, de parcours ou de geste : la progression des personnes y est attachée. Le titre, lui, peut changer librement.
+1. **Ne jamais renommer un identifiant** de leçon, de parcours, de programme ou de geste : la progression des personnes y est attachée. Le titre, lui, peut changer librement.
 2. **Faire relire les textes par un rav** avant une large diffusion.
 
 ## Calendrier
