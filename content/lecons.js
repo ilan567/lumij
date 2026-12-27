@@ -511,7 +511,7 @@ export const LECONS = [
   },
   h: { t: `Le chevreau assoiffé`, s: `Midrach, Chemot Rabba 2:2`,
     x: `Moïse gardait le troupeau de son beau-père quand un chevreau s’échappa. Il le suivit jusqu’à un point d’eau où l’animal s’arrêta pour boire. « Je ne savais pas que tu courais parce que tu avais soif, lui dit-il. Tu dois être fatigué. » Il le prit sur ses épaules et le ramena. D.ieu dit alors : « Tu as eu de la compassion pour conduire le troupeau d’un homme. Tu conduiras le Mien. » Avant le buisson ardent, il y a eu ce geste que personne ne regardait.` },
-  loin: `La tradition situe Abraham vers le XVIIIᵉ siècle avant l’ère commune et le don de la Torah en l’an 2448 du calendrier hébraïque. Selon le Midrach, Abraham aurait brisé les idoles de son père Téra’h.`,
+  loin: `La tradition situe Abraham vers le XVIIIᵉ siècle avant l’ère commune et le don de la Torah en l’an 2448 du calendrier hébraïque. Selon le Midrach, Abraham aurait brisé les idoles de son père Téra’h (Béréchit Rabba 38:13).`,
   src: { ref: 'Béréchit (Genèse) 12:1-2', txt: 'Va pour toi, quitte ton pays… et je ferai de toi une grande nation, et tu seras une bénédiction.' },
   defi: 'Lis Béréchit 12. Écris ce que l’appel « Lekh lekha » t’inspire.',
   q: 'De quoi aurais-tu besoin de te détacher pour avancer dans ton chemin ?',
@@ -612,7 +612,7 @@ export const LECONS = [
   k: 'Il n’est jamais trop tard. La techouva est un retour, pas une punition.',
   e: [
     `<b>Techouva</b> signifie « retour ». On la traduit souvent par « repentir », mais le mot hébreu dit autre chose : revenir à soi, à sa source, à D.ieu.`,
-    `Selon Maïmonide, elle a trois étapes : <b>reconnaître</b> son erreur, la <b>regretter</b> sincèrement, et <b>s’engager</b> pour l’avenir. Si l’on a fait du tort à quelqu’un, il faut aussi lui demander pardon.`,
+    `Maïmonide en décrit le chemin : <b>abandonner</b> la faute, la <b>regretter</b> sincèrement, <b>s’engager</b> à ne plus y revenir, et le <b>dire</b> avec des mots (Lois de la techouva 2:2). Si l’on a fait du tort à quelqu’un, il faut aussi réparer et lui demander pardon (2:9).`,
     `Le Talmud va très loin : « Là où se tiennent ceux qui reviennent, même les justes parfaits ne peuvent se tenir » (Berakhot 34b). Celui qui revient de loin a un mérite particulier.`,
     `Ce chemin demande de regarder ses actes en face sans se réduire à eux. J’ai menti, mais je ne suis pas « un menteur » pour toujours. Le regret utile ouvre une porte ; la culpabilité qui tourne en rond la referme. Voilà pourquoi la tradition demande des gestes précis : nommer la faute, réparer ce qui peut l’être, décider autrement pour la suite.`
   ],
@@ -631,7 +631,7 @@ export const LECONS = [
     ]
   },
   h: { t: `Je ferai le reste du chemin`, s: `Pessikta Rabbati 44, sur Malakhi 3:7`,
-    x: `Un prince s’était éloigné de son père, à cent jours de marche. Ses amis lui disaient : « Retourne chez ton père. — Je ne peux pas, je n’en ai plus la force. » Le roi lui fit alors porter ce message : « Avance autant que tu le peux, selon tes forces. Le reste du chemin, c’est moi qui viendrai jusqu’à toi. » Ainsi, conclut le Midrach, D.ieu dit à Israël : « Revenez vers Moi, et Je reviendrai vers vous. »` },
+    x: `Un prince s’était éloigné de son père, à cent jours de marche. Ses amis lui disaient : « Retourne chez ton père. — Je ne peux pas. » Le roi lui fit alors porter ce message : « Avance autant que tu le peux, selon tes forces. Le reste du chemin, c’est moi qui viendrai jusqu’à toi. » Ainsi, conclut le Midrach, D.ieu dit à Israël : « Revenez vers Moi, et Je reviendrai vers vous. »` },
   loin: `Les quarante jours entre Roch ‘Hodech Eloul et Yom Kippour sont consacrés à la techouva ; on sonne le chofar chaque matin d’Eloul. Mais la techouva est possible à tout moment de l’année.`,
   src: { ref: 'Berakhot 34b', txt: 'Là où se tiennent ceux qui reviennent, même les justes parfaits ne peuvent se tenir.' },
   defi: 'Écris une chose que tu veux changer et le premier petit pas pour cette semaine.',
@@ -643,7 +643,7 @@ export const LECONS = [
   e: [
     `Rabbi Akiva enseigne : <b>« Tout est prévu, et la liberté est donnée »</b> (Pirké Avot 3:15). D.ieu sait tout, et pourtant l’homme choisit vraiment.`,
     `La Torah le dit sans détour : « J’ai placé devant toi la vie et la mort, la bénédiction et la malédiction. <b>Choisis la vie</b> » (Devarim 30:19). Si nous n’étions pas libres, ce commandement n’aurait pas de sens.`,
-    `Selon Maïmonide, le libre arbitre est le pilier de toute la Torah : sans lui, ni récompense, ni responsabilité, ni techouva.`,
+    `Selon Maïmonide, le libre arbitre est le pilier de toute la Torah (Lois de la techouva 5:3) : sans lui, ni récompense, ni responsabilité, ni techouva.`,
     `Cette liberté n’est pas illimitée, et la tradition le sait. On ne choisit ni sa naissance, ni son époque, ni son tempérament. Le Rav Dessler, au XXᵉ siècle, parle d’un « point de choix » propre à chacun : l’endroit précis où, pour toi, la décision est réellement ouverte. Pour l’un, c’est de ne pas voler ; pour un autre, de ne pas répondre avec mépris. Chaque bon choix déplace ce point un peu plus haut.`
   ],
   a: {
