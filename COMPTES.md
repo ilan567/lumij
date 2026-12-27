@@ -7,17 +7,17 @@ Tant que ce n'est pas fait, LumiJ continue de fonctionner sans compte, comme ava
 ## 1. Créer le projet
 
 1. Ouvrir https://console.firebase.google.com et se connecter avec un compte Google.
-2. **Créer un projet**, nom : `LumiJ`. Refuser Google Analytics.
+2. **Créer un projet**, nom : `LumiJ`. Désactiver Gemini et Google Analytics s'ils sont proposés : LumiJ ne s'en sert pas.
 
 ## 2. Autoriser les connexions
 
-1. Menu **Authentication**, puis **Commencer**.
+1. Menu **Sécurité** (Security) > **Authentication**, puis **Commencer**.
 2. Onglet **Mode de connexion** : activer **Adresse e-mail/Mot de passe** (laisser « lien envoyé par e-mail » désactivé), puis **Google** (choisir une adresse d'assistance : elle est visible par les personnes qui se connectent).
 3. Onglet **Paramètres**, **Domaines autorisés** : ajouter `ilan567.github.io`.
 
 ## 3. Créer la base
 
-1. Menu **Firestore Database**, puis **Créer une base de données**.
+1. Menu **Bases de données et stockage** (Databases & Storage) > **Firestore**, puis **Créer une base de données**. Si une édition est demandée : **Standard**. Si un identifiant est demandé : garder `(default)`, LumiJ ne cherche que celui-là.
 2. Emplacement : **eur3 (Europe)**. Ce choix est définitif.
 3. Choisir le **mode production**.
 4. Onglet **Règles** : tout remplacer par le contenu du fichier [`firestore.rules`](firestore.rules), puis **Publier**. Ce sont elles qui empêchent quiconque d'ouvrir la fiche d'un autre : ne pas sauter cette étape.
@@ -31,6 +31,7 @@ Tant que ce n'est pas fait, LumiJ continue de fonctionner sans compte, comme ava
 
 ## Bon à savoir
 
+- **E-mails** : la formule gratuite envoie au plus 1000 e-mails de confirmation et 150 e-mails de mot de passe oublié par jour.
 - **Compte obligatoire ou proposé** : `obligatoire` dans `js/config.js`. Dans les deux cas, une leçon reçue par lien reste lisible sans compte.
 - **Coût** : formule gratuite « Spark ». Elle limite le nombre de lectures et d'écritures par jour. Si LumiJ grandit beaucoup, la console l'indique ; au-delà de la limite, les changements restent sur l'appareil et partent plus tard.
 - **Ce qui est stocké** : une fiche par personne dans `utilisateurs`. Elle dit quelque chose des convictions religieuses, donc c'est une donnée sensible au sens du RGPD. Ne jamais la copier, l'exporter ni la partager. Protéger le compte Google administrateur par la validation en deux étapes.
