@@ -109,6 +109,15 @@ function dialogueSuppression() {
     catch (x) { b.disabled = false; er.textContent = C.message(x) || 'Confirmation annulée.'; er.hidden = false; }
   };
 }
+async function sortir(el, app) {
+  const force = !!el.dataset.ok; el.disabled = true;
+  if (await C.sortir(force)) { close(); history.replaceState(null, '', '#accueil'); app.demarrer(); return toast('À bientôt.'); }
+  const t = 'Tes derniers changements ne sont pas encore envoyés. Vérifie ton réseau.', er = $('.err', el.closest('dialog') || el);
+  el.disabled = false; el.dataset.ok = 1; el.textContent = 'Me déconnecter quand même'; if (er) { er.textContent = t; er.hidden = false; } else toast(t);
+}
+function dialogueSortie() {
+  open(`<div class="in">${closeBtn}<h2>Ton journal sera effacé</h2><p>Tu as choisi de le garder sur cet appareil seulement : il n’est pas dans ton compte. Si tu te déconnectes, ${S.journal.length > 1 ? `tes ${S.journal.length} notes seront perdues` : 'ta note sera perdue'}.</p><p>Pour en garder une copie, télécharge d’abord tes données.</p><p class="err" role="alert" hidden></p><div class="row" style="margin-top:20px"><button class="btn" data-a="c-export">Télécharger mes données</button><button class="btn danger" data-a="c-sortir-ok">Me déconnecter et effacer</button><button class="btn ghost" data-a="fermer">Annuler</button></div></div>`, 'low');
+}
 export const actions = {
   'c-mode': (el, e, app) => { adresse = $('#c-mail')?.value.trim() || adresse; ouvrirEcran(el.dataset.id); app.demarrer(); scrollTo(0, 0); },
   'c-ouvrir': (el, e, app) => { ouvrirEcran(el.dataset.id); app.demarrer(); scrollTo(0, 0); },
@@ -121,7 +130,9 @@ export const actions = {
   'c-reco': (el, e, app) => { adresse = C.mail(); ouvrirEcran('entrer'); app.demarrer(); scrollTo(0, 0); },
   'c-confirmer': async () => { try { await C.confirmer(); toast('Message envoyé.'); } catch (x) { toast(C.message(x)); } },
   'c-journal': (el, e, app) => { if (el.checked) S.jl = 1; else S.jl = 0; save(); toast(el.checked ? 'Ton journal reste sur cet appareil.' : 'Ton journal rejoint ton compte.'); },
-  'c-sortir': async (el, e, app) => { const force = !!el.dataset.ok; el.disabled = true; if (await C.sortir(force)) { history.replaceState(null, '', '#accueil'); app.demarrer(); toast('À bientôt.'); } else { el.disabled = false; el.dataset.ok = 1; el.textContent = 'Me déconnecter quand même'; toast('Tes derniers changements ne sont pas encore envoyés. Vérifie ton réseau.'); } },
+  /* Un journal gardé sur cet appareil seulement n’existe nulle part ailleurs : on prévient avant de l’effacer. */
+  'c-sortir': (el, e, app) => S.jl && S.journal.length ? dialogueSortie() : sortir(el, app),
+  'c-sortir-ok': (el, e, app) => sortir(el, app),
   'c-export': () => { const { ui, instLater, ...d } = S, u = URL.createObjectURL(new Blob([JSON.stringify({ compte: C.mail() || null, exporte: new Date().toISOString(), ...d }, null, 2)], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = 'mes-donnees-lumij.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); },
   'c-supprimer': () => { if (!C.compte.user) return toast('Connecte-toi d’abord, avec du réseau, pour supprimer ton compte.'); dialogueSuppression(); }
 };
