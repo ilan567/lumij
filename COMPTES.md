@@ -18,7 +18,7 @@ Tant que ce n'est pas fait, LumiJ continue de fonctionner sans compte, comme ava
 ## 3. Créer la base
 
 1. Menu **Firestore Database**, puis **Créer une base de données**.
-2. Emplacement : **eur3 (Europe)**. Ce choix est définitif.
+2. Emplacement : **eur3 (Europe)**. Ce choix est définitif. La page Confidentialité annonce une fiche gardée en Europe : avec un autre emplacement, il faudrait corriger ce texte.
 3. Choisir le **mode production**.
 4. Onglet **Règles** : tout remplacer par le contenu du fichier [`firestore.rules`](firestore.rules), puis **Publier**. Ce sont elles qui empêchent quiconque d'ouvrir la fiche d'un autre : ne pas sauter cette étape.
 
