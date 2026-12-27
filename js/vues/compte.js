@@ -79,16 +79,22 @@ export const sectionCompte = () => {
 };
 
 /* ── Confidentialité ── */
+/* Tout ce qui est écrit ici doit rester vrai : si le code enregistre, envoie ou efface autre chose, changer ce texte et sa date. */
 function confidentialite() {
-  const c = C.actif, qui = RESPONSABLE.nom, ou = RESPONSABLE.contact;
-  const bloc = (t, x) => `<h2>${t}</h2>${x.map(y => `<p>${y}</p>`).join('')}`;
+  const c = C.actif, { nom, contact } = RESPONSABLE, guide = !!window.claude?.use;
+  const bloc = (t, x) => `<h2>${t}</h2>${x.filter(Boolean).map(y => `<p>${y}</p>`).join('')}`;
+  const lien = /^\S+@\S+$/.test(contact) ? `<a href="mailto:${esc(contact)}">${esc(contact)}</a>` : `<b>${esc(contact)}</b>`;
+  const qui = [nom && `Responsable de LumiJ : <b>${esc(nom)}</b>.`, contact && `Pour écrire : ${lien}.`].filter(Boolean).join(' ');
+  const visite = 'Le site est hébergé par GitHub, qui enregistre l’adresse IP des visiteurs pour des raisons de sécurité. LumiJ n’y a pas accès.';
   return `<section class="band"><div class="wrap narrow"><h1>Confidentialité</h1><p class="big muted">Ce que tu vis avec LumiJ te regarde. Voici, simplement, ce qui est gardé et ce que tu peux en faire.</p><div class="prose conf">
-    ${c ? bloc('Ce que LumiJ enregistre', ['Ton adresse e-mail et, si tu passes par Google, le nom associé à ton compte Google. Tes réponses au questionnaire. Ta progression : leçons, gestes, défis, programmes, bilans, favoris, ville choisie et jours de visite. Ton journal, sauf si tu choisis de le garder sur ton appareil.', 'Ces informations peuvent révéler tes convictions religieuses. La loi européenne les protège particulièrement : elles ne sont enregistrées qu’avec ton accord explicite, que tu peux retirer à tout moment en supprimant ton compte.'])
-      + bloc('À quoi cela sert', ['Uniquement à te rendre ton chemin quand tu reviens, sur n’importe lequel de tes appareils. Pas de publicité, pas de mesure d’audience, pas de vente ni de partage de tes données.'])
-      + bloc('Où elles se trouvent', ['Une copie sur ton appareil, une autre dans ton compte, hébergée par Google (service Firebase). Chaque compte ne peut ouvrir que sa propre fiche. La personne qui administre LumiJ peut techniquement accéder à la base pour la maintenir ou répondre à ta demande ; si tu préfères que ton journal n’y soit pas, coche « Garder mon journal sur cet appareil seulement » dans les réglages.', 'Google peut traiter certaines données de connexion hors d’Europe, dans le cadre de ses engagements contractuels. Les conversations avec le guide, quand il est disponible, ne sont pas envoyées dans ton compte.'])
-      + bloc('Combien de temps', ['Tant que ton compte existe. Quand tu le supprimes, ta fiche et ton accès sont effacés tout de suite. Les copies techniques de sécurité de l’hébergeur disparaissent ensuite selon ses propres délais.'])
-      + bloc('Tes droits', ['Dans les réglages, tu peux télécharger tes données, les modifier et supprimer ton compte. Tu peux aussi demander un accès, une correction ou un effacement.', `${qui ? `Responsable : <b>${esc(qui)}</b>. ` : ''}${ou ? `Pour écrire : <b>${esc(ou)}</b>. ` : ''}Si une réponse ne te convient pas, tu peux t’adresser à la CNIL (cnil.fr).`, 'LumiJ s’adresse aux personnes de 15 ans et plus. Avant cet âge, il faut l’accord d’un parent.'])
-      : bloc('Sans compte', ['Ta progression, tes réponses et ton journal sont enregistrés sur ton appareil, dans ton navigateur. LumiJ ne les reçoit pas. Pas de publicité, pas de mesure d’audience.', 'Si tu effaces les données de ton navigateur, elles disparaissent aussi. Dans les réglages, tu peux copier un code de sauvegarde ou tout effacer.'])}
+    ${c ? bloc('Ce que LumiJ enregistre', ['Ton adresse e-mail et, si tu passes par Google, le nom et la photo associés à ton compte Google. Tes réponses au questionnaire, dont ton prénom. Ta progression : leçons, réponses aux quiz, alphabet, gestes, défis, programmes, bilans, favoris, ville choisie et jours de visite. La date de ton accord. Ton journal, sauf si tu choisis de le garder sur ton appareil.', 'Si tu choisis un mot de passe, c’est Google qui le vérifie : LumiJ ne le garde pas et ne peut pas le lire.', 'Ces informations peuvent révéler tes convictions religieuses. La loi européenne les protège particulièrement : elles ne sont enregistrées dans ton compte qu’avec ton accord explicite, que tu peux retirer à tout moment en supprimant ton compte.'])
+      + bloc('À quoi cela sert', ['Uniquement à te rendre ton chemin quand tu reviens, sur n’importe lequel de tes appareils. Pas de publicité, pas de mesure d’audience, pas de vente de tes données.'])
+      + bloc('Où elles se trouvent', ['Une copie sur ton appareil, une autre dans ton compte, hébergée par Google (service Firebase). Chaque compte ne peut ouvrir que sa propre fiche. La personne qui administre LumiJ peut techniquement accéder à la base pour la maintenir ou répondre à ta demande ; si tu préfères que ton journal n’y soit pas, coche « Garder mon journal sur cet appareil seulement » dans les réglages.', 'Ta fiche est gardée en Europe. La connexion, elle, passe par les serveurs de Google aux États-Unis : ton adresse e-mail, ton adresse IP et le type de ton navigateur y sont traités, dans le cadre des engagements contractuels de Google.', visite])
+      + bloc('Combien de temps', ['Tant que ton compte existe. Quand tu le supprimes, ta fiche et ton accès sont effacés, ainsi que la copie de l’appareil que tu utilises. Google peut mettre jusqu’à 180 jours à retirer tes données de connexion de ses sauvegardes.', 'Si tu as ouvert LumiJ sur d’autres appareils, déconnecte-toi d’abord sur chacun d’eux : leur copie ne s’efface qu’à ce moment-là.', 'Te déconnecter efface la copie de l’appareil, y compris le journal si tu le gardais sur cet appareil seulement. Pense à télécharger tes données avant.'])
+      + bloc('Tes droits', ['Dans les réglages, tu peux télécharger tes données, refaire le questionnaire et supprimer ton compte. Tu peux aussi demander un accès, une correction ou un effacement.', qui, 'Si une réponse ne te convient pas, tu peux t’adresser à la CNIL (cnil.fr).', 'Le compte est réservé aux personnes de 15 ans et plus.'])
+      : bloc('Ce qui est gardé', ['Ta progression, tes réponses et ton journal sont enregistrés sur ton appareil, dans ton navigateur. LumiJ ne les reçoit pas. Pas de publicité, pas de mesure d’audience.', 'Si tu effaces les données de ton navigateur, elles disparaissent aussi. Dans les réglages, tu peux copier un code de sauvegarde ou tout effacer.', guide ? '' : visite])
+      + (guide ? bloc('Quand tu écris au guide', ['Le guide est une intelligence artificielle, Claude, de la société Anthropic. Pour te répondre, il reçoit tes derniers messages, ton prénom et tes réponses au questionnaire, sauf le temps par jour. Ces informations peuvent révéler tes convictions religieuses : n’écris que ce que tu veux bien lui confier. Ton journal et ta progression ne lui sont pas envoyés.', 'La conversation est gardée avec ta progression. « Nouvelle conversation » l’efface de LumiJ.']) : '')
+      + (qui ? bloc('Qui contacter', [qui]) : '')}
     ${bloc('Sources et relecture', ['LumiJ s’appuie sur les textes de la tradition et cite ses références. Il ne remplace pas un rav, ni un médecin ou un professionnel quand la situation le demande.'])}
     <p class="small muted">Dernière mise à jour : décembre 2026.</p></div></div></section>`;
 }
@@ -103,6 +109,15 @@ function dialogueSuppression() {
     catch (x) { b.disabled = false; er.textContent = C.message(x) || 'Confirmation annulée.'; er.hidden = false; }
   };
 }
+async function sortir(el, app) {
+  const force = !!el.dataset.ok; el.disabled = true;
+  if (await C.sortir(force)) { close(); history.replaceState(null, '', '#accueil'); app.demarrer(); return toast('À bientôt.'); }
+  const t = 'Tes derniers changements ne sont pas encore envoyés. Vérifie ton réseau.', er = $('.err', el.closest('dialog') || el);
+  el.disabled = false; el.dataset.ok = 1; el.textContent = 'Me déconnecter quand même'; if (er) { er.textContent = t; er.hidden = false; } else toast(t);
+}
+function dialogueSortie() {
+  open(`<div class="in">${closeBtn}<h2>Ton journal sera effacé</h2><p>Tu as choisi de le garder sur cet appareil seulement : il n’est pas dans ton compte. Si tu te déconnectes, ${S.journal.length > 1 ? `tes ${S.journal.length} notes seront perdues` : 'ta note sera perdue'}.</p><p>Pour en garder une copie, télécharge d’abord tes données.</p><p class="err" role="alert" hidden></p><div class="row" style="margin-top:20px"><button class="btn" data-a="c-export">Télécharger mes données</button><button class="btn danger" data-a="c-sortir-ok">Me déconnecter et effacer</button><button class="btn ghost" data-a="fermer">Annuler</button></div></div>`, 'low');
+}
 export const actions = {
   'c-mode': (el, e, app) => { adresse = $('#c-mail')?.value.trim() || adresse; ouvrirEcran(el.dataset.id); app.demarrer(); scrollTo(0, 0); },
   'c-ouvrir': (el, e, app) => { ouvrirEcran(el.dataset.id); app.demarrer(); scrollTo(0, 0); },
@@ -115,7 +130,9 @@ export const actions = {
   'c-reco': (el, e, app) => { adresse = C.mail(); ouvrirEcran('entrer'); app.demarrer(); scrollTo(0, 0); },
   'c-confirmer': async () => { try { await C.confirmer(); toast('Message envoyé.'); } catch (x) { toast(C.message(x)); } },
   'c-journal': (el, e, app) => { if (el.checked) S.jl = 1; else S.jl = 0; save(); toast(el.checked ? 'Ton journal reste sur cet appareil.' : 'Ton journal rejoint ton compte.'); },
-  'c-sortir': async (el, e, app) => { const force = !!el.dataset.ok; el.disabled = true; if (await C.sortir(force)) { history.replaceState(null, '', '#accueil'); app.demarrer(); toast('À bientôt.'); } else { el.disabled = false; el.dataset.ok = 1; el.textContent = 'Me déconnecter quand même'; toast('Tes derniers changements ne sont pas encore envoyés. Vérifie ton réseau.'); } },
+  /* Un journal gardé sur cet appareil seulement n’existe nulle part ailleurs : on prévient avant de l’effacer. */
+  'c-sortir': (el, e, app) => S.jl && S.journal.length ? dialogueSortie() : sortir(el, app),
+  'c-sortir-ok': (el, e, app) => sortir(el, app),
   'c-export': () => { const { ui, instLater, ...d } = S, u = URL.createObjectURL(new Blob([JSON.stringify({ compte: C.mail() || null, exporte: new Date().toISOString(), ...d }, null, 2)], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = 'mes-donnees-lumij.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); },
   'c-supprimer': () => { if (!C.compte.user) return toast('Connecte-toi d’abord, avec du réseau, pour supprimer ton compte.'); dialogueSuppression(); }
 };

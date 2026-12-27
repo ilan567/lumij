@@ -15,7 +15,7 @@ export const FAQ = [
   { q: 'Je ne suis pas sûr de croire en D.ieu. Ai-je ma place ?', l: 'naasse',
     a: [
       `Oui. Le doute fait partie de l’histoire juive : Abraham discute avec D.ieu, Jacob lutte avec l’ange, les Psaumes sont pleins de questions. Le nom même d’« Israël » signifie « celui qui lutte avec D.ieu ».`,
-      `Le judaïsme fait aussi confiance à l’expérience : « nous ferons et nous comprendrons » (Chemot 24:7). Un midrach fait dire à D.ieu : « S’ils m’avaient abandonné mais avaient gardé ma Torah, la lumière qui est en elle les aurait ramenés » (Eikha Rabba, introduction 2). Étudie, essaie, et laisse les questions mûrir.`,
+      `Le judaïsme fait aussi confiance à l’expérience : « nous ferons et nous comprendrons » (Chemot 24:7). Un midrach fait dire à D.ieu : « Si seulement ils M’avaient abandonné, mais avaient gardé Ma Torah ! » Car à force de s’en occuper, la lumière qui est en elle les aurait ramenés vers le bien (Eikha Rabba, introduction 2). Étudie, essaie, et laisse les questions mûrir.`,
       `Tu peux aussi distinguer deux choses : croire que D.ieu existe, et Lui faire confiance. Certains commencent par la première, d’autres par la seconde, d’autres encore par une bougie ou un texte qui les touche. Parle de tes doutes avec quelqu’un de confiance : ils sont souvent le signe que la question compte pour toi.`
     ] },
   { q: 'Comment savoir si je suis juif ?', l: 'qui-est-juif',
@@ -51,7 +51,7 @@ export const FAQ = [
   { q: 'Pourquoi les juifs ne mangent-ils pas de porc ?', l: 'cacherout',
     a: [
       `La Torah n’autorise que les mammifères qui ruminent et ont le sabot fendu (Vayikra 11:3-7 ; Devarim 14:6-8). Le porc a le sabot fendu mais ne rumine pas : il n’est donc pas casher.`,
-      `Maïmonide y voyait aussi des raisons de santé (Guide des égarés III, 48), mais la tradition insiste : c’est avant tout un <b>‘hok</b>, une loi dont la raison n’est pas donnée. La respecter, c’est faire de son assiette un engagement. Pour beaucoup, c’est la toute première étape de la cacherout.`,
+      `Maïmonide y voyait aussi des raisons concrètes : une viande malsaine et, surtout, un animal dont la saleté aurait envahi les rues et les maisons (Guide des égarés III, 48), mais la tradition insiste : c’est avant tout un <b>‘hok</b>, une loi dont la raison n’est pas donnée. La respecter, c’est faire de son assiette un engagement. Pour beaucoup, c’est la toute première étape de la cacherout.`,
       `Le porc a aussi pris une valeur symbolique dans l’histoire : à plusieurs époques, des persécuteurs ont voulu forcer des juifs à en manger. Y renoncer est devenu, pour beaucoup, une façon de dire discrètement qui ils sont, même quand ils pratiquent peu.`
     ] },
   { q: 'Pourquoi écrire « D.ieu » ?', l: 'chema',
@@ -74,13 +74,13 @@ export const FAQ = [
     ] },
   { q: 'Que se passe-t-il après la mort ?', l: 'souffrance',
     a: [
-      `La tradition affirme que l’âme ne disparaît pas. Elle parle du <b>olam haba</b>, le monde à venir, et la Michna enseigne que tout Israël y a part (Sanhédrin 10:1). Les descriptions détaillées sont rares et volontairement prudentes : Maïmonide écrit que nous ne pouvons pas plus l’imaginer qu’un aveugle ne peut imaginer les couleurs.`,
+      `La tradition affirme que l’âme ne disparaît pas. Elle parle du <b>olam haba</b>, le monde à venir, et la Michna enseigne que tout Israël y a part (Sanhédrin 10:1). Les descriptions détaillées sont rares et volontairement prudentes : Maïmonide écrit que, tant que nous vivons dans un corps, les délices de l’âme nous échappent comme les couleurs échappent à un aveugle (introduction au chapitre ‘Hélek, sur Sanhédrin 10).`,
       `Pirké Avot propose une image : « Ce monde ressemble à un vestibule devant le monde à venir » (4:16). Le judaïsme insiste donc surtout sur ce que l’on fait ici. Le deuil, lui, est très accompagné : sept jours entouré à la maison, puis trente, puis une année, avec le Kaddich, qui parle de la grandeur de D.ieu et ne mentionne pas la mort.`
     ] },
   { q: 'Que veut dire « peuple élu » ?', l: 'image',
     a: [
       `L’expression est souvent comprise de travers. Dans la Torah, être choisi signifie recevoir une charge : « un royaume de prêtres et une nation sainte » (Chemot 19:6), c’est-à-dire un peuple au service des autres. Les prophètes en tirent une exigence plus grande : « C’est vous seuls que J’ai distingués… c’est pourquoi Je vous demanderai compte de vos fautes » (Amos 3:2).`,
-      `Cela ne dit rien d’une supériorité. La Torah commence par un être humain créé à l’image de D.ieu, ancêtre de tous, et Maïmonide écrit que les justes des nations ont part au monde à venir. On peut avoir une mission particulière sans penser que l’on vaut davantage.`
+      `Cela ne dit rien d’une supériorité. La Torah commence par un être humain créé à l’image de D.ieu, ancêtre de tous, et Maïmonide écrit que les justes des nations ont part au monde à venir (Lois de la techouva 3:5). On peut avoir une mission particulière sans penser que l’on vaut davantage.`
     ] },
   { q: 'La Torah et la science se contredisent-elles ?', l: 'cinq-livres',
     a: [
