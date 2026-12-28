@@ -16,16 +16,17 @@ import * as moi from './vues/moi.js';
 import * as programmes from './vues/programmes.js';
 import * as vendredi from './vues/vendredi.js';
 import * as sema from './vues/semaine.js';
+import * as famille from './vues/famille.js';
 import * as cpt from './vues/compte.js';
 import * as pas from './vues/premier-pas.js';
 
-const MODULES = [accueil, apprendre, alphabet, vivre, questions, moi, programmes, vendredi, sema, cpt];
+const MODULES = [accueil, apprendre, alphabet, vivre, questions, moi, programmes, vendredi, sema, famille, cpt];
 const VUES = Object.assign({}, ...MODULES.map(m => m.vues));
 const ACTIONS = Object.assign({ rechercher: recherche, partager }, actionsUi, pas.actions, ...MODULES.map(m => m.actions));
 /* Anciennes adresses, gardées pour les liens déjà partagés. */
 const ALIAS = { parcours: 'apprendre', pratique: 'vivre', plus: 'moi', profil: 'moi', guides: 'guide' };
 const NAV = [['accueil', 'Accueil', 'home'], ['apprendre', 'Apprendre', 'book'], ['vivre', 'Vivre', 'vivre'], ['guide', 'Questions', 'chat'], ['moi', 'Moi', 'user']];
-const SOUS = { apprendre: ['apprendre', 'paracha', 'alphabet', 'reviser', 'lexique'], vivre: ['vivre', 'vendredi', 'benedictions', 'calendrier'], guide: ['guide', 'faq'], moi: ['moi', 'journal', 'carnet', 'favoris', 'reglages'] };
+const SOUS = { apprendre: ['apprendre', 'paracha', 'alphabet', 'reviser', 'lexique'], vivre: ['vivre', 'vendredi', 'moments', 'benedictions', 'calendrier'], guide: ['guide', 'faq', 'enfant'], moi: ['moi', 'journal', 'carnet', 'favoris', 'reglages'] };
 /* Sans profil ni compte, on peut lire ce qu’on a reçu par lien. Ces pages et ces actions, elles, sont personnelles. */
 const PERSO = new Set(['accueil', 'moi', 'journal', 'carnet', 'favoris', 'reglages', 'reviser', 'bilan']);
 const PERSO_ACTES = new Set(['fini', 'defi-pris', 'defi', 'noter', 'fav', 'adopter', 'tick', 'quitter-geste', 'pg-go', 'pg-fait', 'ecrire', 'sem-fait', 'course', 'souvenir', 'garder-sam']);
@@ -47,7 +48,7 @@ function coque() {
   racine.innerHTML = `<a class="sr" href="#contenu" data-a="contenu">Aller au contenu</a><header class="top"><div class="wrap"><a class="logo" href="#accueil" aria-label="LumiJ, accueil">${signe()}<span>LumiJ</span></a>
     <nav class="main" aria-label="Navigation principale">${NAV.map(([r, t]) => `<a href="#${r}" data-s="${r}">${t}</a>`).join('')}</nav>
     <button class="round" data-a="rechercher" aria-label="Rechercher" title="Rechercher (Ctrl K)">${ic('search')}</button><button class="round" data-a="confort" aria-label="Confort de lecture" title="Confort de lecture" style="font-family:var(--serif);font-size:1.15rem;font-weight:600">Aa</button>${inFrame ? '<claude-share></claude-share>' : ''}${visite ? '<a class="btn fort sm" href="#accueil">Commencer</a>' : ''}</div></header>
-    <nav class="sub" id="sub" aria-label="Dans cette section"></nav><main id="contenu" tabindex="-1" style="outline:none"></main>${visite ? `<section class="band" style="background:var(--voile)"><div class="wrap narrow" style="text-align:center"><h2>LumiJ peut t’accompagner pas à pas</h2><p class="big">Deux questions et un premier geste : tu recevras une semaine qui mène à ton vendredi soir, selon les usages de ta famille.</p><a class="btn" href="#accueil">Créer mon chemin ${ic('arrow')}</a></div></section>` : ''}
+    <nav class="sub" id="sub" aria-label="Dans cette section"></nav><main id="contenu" tabindex="-1" style="outline:none"></main>${visite ? `<section class="band" id="invite" style="background:var(--voile)"><div class="wrap narrow" style="text-align:center"><h2>LumiJ peut t’accompagner pas à pas</h2><p class="big">Deux questions et un premier geste : tu recevras une semaine qui mène à ton vendredi soir, selon les usages de ta famille.</p><a class="btn" href="#accueil">Créer mon chemin ${ic('arrow')}</a></div></section>` : ''}
     <footer class="foot"><div class="wrap"><span>LumiJ, un chemin personnel dans le judaïsme</span><span>Pour une question de halakha personnelle, parle à un rav de confiance.</span><a href="#confidentialite">Confidentialité</a></div></footer>
     <nav class="tabs" aria-label="Navigation">${NAV.map(([r, t, i]) => `<a href="#${r}" data-s="${r}"><span>${ic(i)}</span>${t}</a>`).join('')}</nav>`;
 }
@@ -72,7 +73,8 @@ function naviguer() {
   if (route) { scrolls.set(route, dernierY); if (vue !== v) vue.quitter?.(); }
   const meme = route === r; route = r; vue = v; arg = a;
   $$('[data-s]').forEach(x => x.dataset.s === v.s ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
-  const sub = $('#sub'); sub.hidden = !v.sub || (v.s === 'guide' && questions.guideAbsent()); if (v.sub) { sub.innerHTML = `<div class="wrap">${SOUS[v.s].map(k => `<a href="#${k}"${k === r ? ' aria-current="page"' : ''}>${NOMS[k] || VUES[k].t}</a>`).join('')}</div>`; const c = $('[aria-current]', sub); if (c) c.parentElement.scrollLeft = c.offsetLeft - 40; }
+  const sub = $('#sub'); sub.hidden = !v.sub; const ici = r === 'guide' && questions.guideAbsent() ? 'faq' : r; if (v.sub) { sub.innerHTML = `<div class="wrap">${SOUS[v.s].filter(k => k !== 'guide' || !questions.guideAbsent()).map(k => `<a href="#${k}"${k === ici ? ' aria-current="page"' : ''}>${NOMS[k] || VUES[k].t}</a>`).join('')}</div>`; const c = $('[aria-current]', sub); if (c) c.parentElement.scrollLeft = c.offsetLeft - 40; }
+  const inv = $('#invite'); if (inv) inv.hidden = !!v.sobre?.(a);
   const m = $('#contenu'); dessiner(m); m.classList.remove('enter'); void m.offsetWidth; m.classList.add('enter');
   const t = typeof v.t === 'function' ? v.t(a) : v.t; document.title = r === 'accueil' || !t ? 'LumiJ' : `${t} · LumiJ`;
   scrollTo(0, neuf || meme ? 0 : scrolls.get(r) || 0); if (neuf) m.focus({ preventScroll: true });

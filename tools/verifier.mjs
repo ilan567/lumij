@@ -24,6 +24,10 @@ Object.entries(C.TEXTES).forEach(([k, t]) => ['t', 'he', 'ph', 'fr'].forEach(c =
 C.ORIGINES.forEach(o => { if (!C.BOUGIES[o.bougies] || !['s', 'a'].includes(o.rite) || !o.plat) ko(`tradition ${o.id} incomplète`); });
 C.POURQUOI.forEach(p => { if (!(p.q && p.x?.length && p.m && p.enf && p.s)) ko(`pourquoi incomplet : ${p.q}`); });
 C.PHRASES.forEach(p => { if (!(p.k && p.he && p.ph && p.fr && p.n)) ko(`phrase incomplète : ${p.ph}`); });
+uniq(C.ENFANTS, 'questions d’enfants'); C.ENFANTS.forEach(e => { if (!(e.g && e.q && e.r && e.toi) || typeof e.s !== 'string') ko(`question d’enfant ${e.id} incomplète`); });
+uniq(C.MOMENTS, 'moments de la vie'); const vers = new Set(['calendrier', 'carnet', 'vendredi', 'paracha']);
+C.MOMENTS.forEach(m => { if (!(m.t && m.c && m.lead && m.now?.l?.length && m.rav?.length)) ko(`moment ${m.id} incomplet`); m.e.forEach(e => { if (!e.t || !e.x) ko(`moment ${m.id} : étape incomplète`); if (e.k && !C.PAROLES[e.k]) ko(`moment ${m.id} : texte inconnu « ${e.k} »`); (e.liens || []).forEach(([r]) => { if (!vers.has(r) && !(r.startsWith('l-') && L.has(r.slice(2)))) ko(`moment ${m.id} : lien inconnu « ${r} »`); }); Object.keys(e.o || {}).forEach(o => { if (!C.ORIGINES.some(x => x.id === o)) ko(`moment ${m.id} : tradition inconnue « ${o} »`); }); }); });
+Object.entries(C.PAROLES).forEach(([k, p]) => ['s', 'a'].forEach(r => { if (!p[r]?.length || p[r].some(x => !(x.he && x.ph && x.fr))) ko(`parole ${k} (${r}) incomplète`); }));
 if (C.JOURS_SEMAINE.length !== 7) ko('il faut 7 jours dans content/semaine.js');
 if (C.REPERES.length !== 5) ko('il faut 5 repères pour le bilan');
 if (COMPTES.firebase && !(RESPONSABLE.nom && RESPONSABLE.contact)) ko('js/config.js : remplir RESPONSABLE (nom et contact) avant d’ouvrir les comptes');

@@ -11,6 +11,7 @@ LumiJ est une application web installable. Elle fonctionne sans connexion une fo
 | Dossier | Contenu |
 | --- | --- |
 | `content/` | **Tous les textes.** C'est ici qu'on ajoute ou corrige du contenu |
+| `content/enfants.js`, `content/moments.js` | « Ton enfant te demande » et les moments de la vie (deuil, naissance, bar et bat mitsva, mariage), avec le Kaddich |
 | `content/semaine.js`, `content/table.js` | La chose du jour (pourquoi, phrases, souvenirs), la table du vendredi soir et les usages de chaque tradition |
 | `css/base.css` | Couleurs, polices, tailles. Une valeur changée ici change partout |
 | `css/app.css` | Mise en page des écrans |
@@ -45,6 +46,8 @@ LumiJ est une application web installable. Elle fonctionne sans connexion une fo
 **Un pourquoi, une phrase ou un souvenir de la semaine** : ajouter un bloc à la fin de la liste dans `content/semaine.js`. Ils tournent d’une semaine à l’autre.
 
 **Une question fréquente, un geste, une bénédiction, une ville** : même principe dans le fichier du même nom.
+
+**Une question d’enfant** : un bloc dans `content/enfants.js` : la réponse en trois phrases (`r`), ce qui aide le parent (`toi`), la source (`s`, vide s’il n’y en a pas).
 
 **Un programme** (une étape par jour) : un bloc dans `content/programmes.js`. Chaque étape : titre, texte, action, puis `l` (leçon liée), `g` (geste lié), `r` (page) ou `j: 1` (écrire dans le journal). Ajouter des étapes à la fin, sans changer l'ordre des anciennes.
 
