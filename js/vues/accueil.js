@@ -21,7 +21,7 @@ function accueil() {
   const intro = sh.now ? `Tout sera là à la sortie de Chabbat, vers ${fmtTime(sh.end, c.tz)}. En attendant, profite de ceux que tu aimes.`
     : nb === 0 ? 'Ton chemin est prêt. Il commence ici, tranquillement.' : !n ? 'Les sept branches sont allumées. L’étude, elle, ne s’arrête jamais.' : `${pl(nb, 'leçon lue', 'leçons lues')}, ${pl(jours(), 'jour')} de lumière. Tu avances.`;
   const suite = sh.now ? '' : n ? `<div class="next"><div class="raies"></div><p class="kick">${nb ? 'Ta prochaine leçon' : 'Ta première leçon'}, ${n.d} min</p><h2>${esc(n.t)}</h2><p>${esc(n.k)}</p><div><a class="btn fort" href="#l-${n.id}">${nb ? 'Continuer' : 'Commencer'} ${ic('arrow')}</a></div></div>`
-    : `<div class="next"><div class="raies"></div><h2>Et maintenant ?</h2><p>Consolide ce que tu as appris, ou suis la paracha de la semaine.</p><div class="row"><a class="btn fort" href="#reviser">Réviser</a><a class="btn ghost" style="color:#fff" href="#paracha">La paracha</a></div></div>`;
+    : `<div class="next"><div class="raies"></div><h2>Et maintenant ?</h2><p>Consolide ce que tu as appris, ou suis la paracha de la semaine.</p><div class="row"><a class="btn fort" href="#reviser">Réviser</a><a class="btn ghost" style="color:inherit" href="#paracha">La paracha</a></div></div>`;
   const branches = ordre().map(id => ({ id, t: PARC[id].t, p: part(id) }));
   const mine = mesGestes().filter(p => p.f !== 'o' || !S.prac[p.id].log?.fait), df = defisEnCours();
   const f = prochaines(c, FETES)[0], p = paracha(c), l = lumiere();

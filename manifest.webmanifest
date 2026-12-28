@@ -11,8 +11,8 @@
     "education",
     "lifestyle"
   ],
-  "background_color": "#1d2a80",
-  "theme_color": "#fffaf5",
+  "background_color": "#fcfbf8",
+  "theme_color": "#fcfbf8",
   "icons": [
     {
       "src": "icons/icon-192.png",
