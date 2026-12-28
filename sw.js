@@ -1,6 +1,6 @@
 /* LumiJ hors ligne. Réseau d’abord, copie locale si la connexion manque : les mises à jour arrivent sans rien changer ici.
    Si tu ajoutes un fichier, ajoute-le à FICHIERS (tools/verifier.mjs le rappelle). */
-const CACHE = 'lumij-v4';
+const CACHE = 'lumij-v5';
 const FICHIERS = [
   './',
   'manifest.webmanifest',
@@ -9,10 +9,15 @@ const FICHIERS = [
   'icons/icon-512.png',
   'css/app.css',
   'css/base.css',
-  'fonts/figtree-latin-wght-normal.woff2',
-  'fonts/frank-ruhl-libre-hebrew-wght-normal.woff2',
-  'fonts/literata-latin-opsz-italic.woff2',
-  'fonts/literata-latin-opsz-normal.woff2',
+  'fonts/assistant-latin-400-normal.woff2',
+  'fonts/assistant-latin-600-normal.woff2',
+  'fonts/assistant-latin-700-normal.woff2',
+  'fonts/david-libre-hebrew-400-normal.woff2',
+  'fonts/david-libre-hebrew-700-normal.woff2',
+  'fonts/david-libre-latin-400-normal.woff2',
+  'fonts/david-libre-latin-700-normal.woff2',
+  'fonts/suez-one-hebrew-400-normal.woff2',
+  'fonts/suez-one-latin-400-normal.woff2',
   'js/art.js',
   'js/compte.js',
   'js/config.js',
@@ -20,6 +25,7 @@ const FICHIERS = [
   'js/lib.js',
   'js/main.js',
   'js/partage.js',
+  'js/photos.js',
   'js/recherche.js',
   'js/store.js',
   'js/ui.js',

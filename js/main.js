@@ -4,7 +4,7 @@ import { $, $$, typo } from './lib.js';
 import { S, load, save, ville, reunir } from './store.js';
 import { demarrerCompte, ouvert, actif } from './compte.js';
 import { ic, applyUi, actionsUi, setInstall, toast, confort, open, close, closeBtn, inFrame } from './ui.js';
-import { flamme } from './art.js';
+import { signe } from './art.js';
 import { recherche } from './recherche.js';
 import { partager } from './partage.js';
 import * as accueil from './vues/accueil.js';
@@ -42,10 +42,10 @@ function trouver(h) {
 }
 function coque() {
   visite = !ouvert();
-  racine.innerHTML = `<a class="sr" href="#contenu" data-a="contenu">Aller au contenu</a><header class="top"><div class="wrap"><a class="logo" href="#accueil" aria-label="LumiJ, accueil">${flamme()}<span>Lumi<b>J</b></span></a>
+  racine.innerHTML = `<a class="sr" href="#contenu" data-a="contenu">Aller au contenu</a><header class="top"><div class="wrap"><a class="logo" href="#accueil" aria-label="LumiJ, accueil">${signe()}<span>LumiJ</span></a>
     <nav class="main" aria-label="Navigation principale">${NAV.map(([r, t]) => `<a href="#${r}" data-s="${r}">${t}</a>`).join('')}</nav>
-    <button class="round" data-a="rechercher" aria-label="Rechercher" title="Rechercher (Ctrl K)">${ic('search')}</button><button class="round" data-a="confort" aria-label="Confort de lecture" title="Confort de lecture" style="font-family:var(--serif);font-size:1.15rem;font-weight:600">Aa</button>${inFrame ? '<claude-share></claude-share>' : ''}${visite ? '<a class="btn gold sm" href="#accueil">Commencer</a>' : ''}</div></header>
-    <nav class="sub" id="sub" aria-label="Dans cette section"></nav><main id="contenu" tabindex="-1" style="outline:none"></main>${visite ? `<section class="band" style="background:var(--goldbg)"><div class="wrap narrow" style="text-align:center"><h2>LumiJ peut t’accompagner pas à pas</h2><p class="big">Réponds à quelques questions : tu recevras un chemin adapté à ton histoire, à ton niveau et à ta façon d’apprendre.</p><a class="btn" href="#accueil">Créer mon chemin ${ic('arrow')}</a></div></section>` : ''}
+    <button class="round" data-a="rechercher" aria-label="Rechercher" title="Rechercher (Ctrl K)">${ic('search')}</button><button class="round" data-a="confort" aria-label="Confort de lecture" title="Confort de lecture" style="font-family:var(--serif);font-size:1.15rem;font-weight:600">Aa</button>${inFrame ? '<claude-share></claude-share>' : ''}${visite ? '<a class="btn fort sm" href="#accueil">Commencer</a>' : ''}</div></header>
+    <nav class="sub" id="sub" aria-label="Dans cette section"></nav><main id="contenu" tabindex="-1" style="outline:none"></main>${visite ? `<section class="band" style="background:var(--voile)"><div class="wrap narrow" style="text-align:center"><h2>LumiJ peut t’accompagner pas à pas</h2><p class="big">Réponds à quelques questions : tu recevras un chemin adapté à ton histoire, à ton niveau et à ta façon d’apprendre.</p><a class="btn" href="#accueil">Créer mon chemin ${ic('arrow')}</a></div></section>` : ''}
     <footer class="foot"><div class="wrap"><span>LumiJ, un chemin personnel dans le judaïsme</span><span>Pour une question de halakha personnelle, parle à un rav de confiance.</span><a href="#confidentialite">Confidentialité</a></div></footer>
     <nav class="tabs" aria-label="Navigation">${NAV.map(([r, t, i]) => `<a href="#${r}" data-s="${r}"><span>${ic(i)}</span>${t}</a>`).join('')}</nav>`;
 }
@@ -92,7 +92,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.term,.tip')) $('.tip')?.remove();
   const a = e.target.closest('a[href^="#"]'), el = e.target.closest('[data-a]');
   if (a && !e.ctrlKey && !e.metaKey) { if (a.dataset.a === 'contenu') { e.preventDefault(); return $('#contenu').focus(); } neuf = true; cible = a.dataset.cible || null; if (a.getAttribute('href') === (location.hash || '#accueil')) { e.preventDefault(); naviguer(); } }
-  if (el && visite && $('#sub') && PERSO_ACTES.has(el.dataset.a)) { e.preventDefault(); return void open(`<div class="in">${closeBtn}<h2>Garde ce que tu commences</h2><p>${S.profile ? 'Crée ton compte' : 'Crée ton chemin en deux minutes'} pour retrouver ta progression, tes gestes et tes notes.</p><a class="btn gold" href="#accueil">${S.profile ? 'Créer mon compte' : 'Créer mon chemin'}</a></div>`, 'low'); }
+  if (el && visite && $('#sub') && PERSO_ACTES.has(el.dataset.a)) { e.preventDefault(); return void open(`<div class="in">${closeBtn}<h2>Garde ce que tu commences</h2><p>${S.profile ? 'Crée ton compte' : 'Crée ton chemin en deux minutes'} pour retrouver ta progression, tes gestes et tes notes.</p><a class="btn fort" href="#accueil">${S.profile ? 'Créer mon compte' : 'Créer mon chemin'}</a></div>`, 'low'); }
   if (el && !el.disabled) ACTIONS[el.dataset.a]?.(el, e, app);
 });
 document.addEventListener('keydown', e => {

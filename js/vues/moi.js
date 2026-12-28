@@ -3,16 +3,16 @@ import { $, esc, pl, fmtFull, fmtDay, parseKey, moment } from '../lib.js';
 import { S, save, touch, canStore, backupCode, restoreCode, wipe, LECON, PARC, ordre, part, faites, leconsDe, jours, mesGestes, ville, SIT, GOALS, MODES, LVLS, TIMES, label } from '../store.js';
 import { ic, toast, confort, carteInstall, titreDe, barre } from '../ui.js';
 import { reprendre } from './premier-pas.js';
-import { menorah, sky, cielClair } from '../art.js';
+import { menorah } from '../art.js';
 import { actif, relie } from '../compte.js';
 import { sectionCompte } from './compte.js';
 
 function moi() {
-  const nb = Object.keys(S.done).filter(i => LECON[i]).length, g = mesGestes().length, ph = moment(ville()), fav = Object.keys(S.fav).filter(titreDe).length;
+  const nb = Object.keys(S.done).filter(i => LECON[i]).length, g = mesGestes().length, fav = Object.keys(S.fav).filter(titreDe).length;
   const faits = [`tu as lu ${pl(nb, 'leçon')}`, `allumé ${pl(jours(), 'jour')}`, g ? `adopté ${pl(g, 'geste')}` : '', S.journal.length ? `écrit ${pl(S.journal.length, 'note')}` : ''].filter(Boolean);
   const phrase = faits.length > 1 ? faits.slice(0, -1).join(', ') + ' et ' + faits.at(-1) : faits[0];
   const et = [['journal', 'pen', 'Journal', S.journal.length ? pl(S.journal.length, 'note') : 'Tes réflexions, rien que pour toi'], ['favoris', 'heart', 'Favoris', fav ? pl(fav, 'page gardée', 'pages gardées') : 'Ce que tu veux retrouver'], ['bilan', 'cible', 'Faire le point', S.bilans.length ? `Dernier point le ${fmtDay(new Date(Math.max(...S.bilans.map(b => b.id))))}` : 'Cinq phrases pour te situer'], ['reglages', 'gear', 'Réglages', actif ? 'Compte, profil, lecture' : 'Profil, lecture, sauvegarde']];
-  return `<section class="home ${cielClair(ph) ? 'clair' : ''}">${sky(ph)}<div class="wrap" style="min-height:0;padding-bottom:40px;align-items:center"><div><h1>${esc(S.profile.name)}</h1><p class="lead" style="font-family:var(--serif);font-size:1.3rem;line-height:1.5">Depuis le ${fmtFull(parseKey(S.created))}, ${phrase}.</p></div><div class="lampe" style="padding:0">${menorah(ordre().map(id => ({ id, t: PARC[id].t, p: part(id) })), { pick: false })}</div></div></section>
+  return `<section class="band voie"><div class="wrap"><div><h1>${esc(S.profile.name)}</h1><p style="font-family:var(--serif);font-size:1.4rem;line-height:1.4">Depuis le ${fmtFull(parseKey(S.created))}, ${phrase}.</p></div><div>${menorah(ordre().map(id => ({ id, t: PARC[id].t, p: part(id) })), { pick: false })}</div></div></section><div class="raies"></div>
     <section class="band"><div class="wrap"><div class="shelf">${et.map(([r, i, t, s]) => `<a href="#${r}"><span class="ico">${ic(i)}</span><span><b>${t}</b><small>${s}</small></span></a>`).join('')}</div>
     <h2 style="margin-top:36px">Ton chemin</h2><ol class="steps">${ordre().map((id, i) => { const d = faites(id), n = leconsDe(id).length; return `<li class="${d === n ? 'done' : d ? 'cur' : ''}"><a href="#p-${id}"><span class="n">${d === n ? ic('check') : i + 1}</span><span><b>${esc(PARC[id].t)}</b><small>${esc(PARC[id].s)}</small></span><span class="m">${d} sur ${n}</span></a></li>`; }).join('')}</ol>
     <div style="margin-top:28px">${carteInstall(false)}</div></div></section>`;

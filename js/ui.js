@@ -35,7 +35,7 @@ export function open(html, cls = '') {
 export const close = () => $('dialog')?.close();
 export const closeBtn = `<button class="round x" data-a="fermer" aria-label="Fermer">${ic('x')}</button>`;
 
-export const favBtn = r => { const on = !!S.fav[r]; return `<button class="btn ghost sm" data-a="fav" data-id="${r}" aria-pressed="${on}"${on ? ' style="background:var(--goldbg)"' : ''}>${ic('heart')}${on ? 'Dans tes favoris' : 'Garder'}</button>`; };
+export const favBtn = r => { const on = !!S.fav[r]; return `<button class="btn ghost sm" data-a="fav" data-id="${r}" aria-pressed="${on}"${on ? ' style="background:var(--voile)"' : ''}>${ic('heart')}${on ? 'Dans tes favoris' : 'Garder'}</button>`; };
 export const freq = p => p.f === 'd' ? 'chaque jour' : p.f === 'w' ? 'chaque semaine' : 'une fois';
 export const compte = p => { const n = total(p); return p.f === 'o' ? (n ? 'Accompli' : 'À faire une fois') : n ? `${n} fois depuis le début` : p.f === 'w' ? 'Cette semaine' : 'Aujourd’hui'; };
 export const tickRow = p => `<li><button class="tick" data-a="tick" data-id="${p.id}" aria-pressed="${fait(p)}" aria-label="${esc(p.t)}">${ic('check')}</button><div class="t"><a href="#g-${p.id}">${esc(p.t)}</a><small>${compte(p)}</small></div></li>`;
