@@ -10,9 +10,9 @@
 @font-face{font-family:'Assistant';src:url(../fonts/assistant-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-02FF,U+2000-200B,U+2011-206F,U+20A0-20A9,U+20AB-20CF,U+2122}
 :root{
   color-scheme:light dark;
-  /* La laine du talit, le bleu tekhelet, le rouge de la grenade */
-  --bg:#fdfdfb;--paper:#ffffff;--soft:#efefec;--ink:#12173a;--muted:#545975;--line:#d3d4da;--segon:#ffffff;--accent:#2a3aa0;--trait:#2a3aa0;--voile:#e6e9fb;--ok:#1f6b45;--no:#a8152b;--shade:rgba(18,23,58,.12);
-  --tekhelet:#1d2a80;--tekhelet2:#141d5c;--grenade:#b0182f;--fil:light-dark(#1d2a80,#8b9bff);--laine:#fdfdfb;
+  /* La pierre de Jérusalem, le rouge de la grenade ; le bleu tekhelet ne sert qu’aux raies et au signe */
+  --bg:#fffaf5;--paper:#ffffff;--soft:#f4e7dc;--ink:#2d1413;--muted:#735650;--line:#e5d2c6;--segon:#ffffff;--accent:#94192c;--trait:#b0182f;--voile:#f8e2d5;--ok:#1f6b45;--no:#a8152b;--shade:rgba(70,25,20,.13);
+  --tekhelet:#1d2a80;--champ:#861829;--ombre:#2b0f0f;--pierre:#edd6c5;--grenade:#b0182f;--fil:light-dark(#1d2a80,#e6d2c4);--laine:#fffaf5;
   --titre:'Suez One','Rockwell',Georgia,serif;
   --serif:'David Libre',Georgia,'Times New Roman',serif;
   --sans:Assistant,system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -20,7 +20,7 @@
   --r:3px;--zoom:1;
 }
 @supports (color:light-dark(#000,#fff)){:root{
-  --bg:light-dark(#fdfdfb,#0d1231);--paper:light-dark(#ffffff,#161c45);--soft:light-dark(#efefec,#1c2352);--ink:light-dark(#12173a,#f1f1ea);--muted:light-dark(#545975,#b3b8d4);--line:light-dark(#d3d4da,#363e70);--segon:light-dark(#ffffff,#39438a);--accent:light-dark(#2a3aa0,#a9b6ff);--trait:light-dark(#2a3aa0,#8b9bff);--voile:light-dark(#e6e9fb,#242d69);--ok:light-dark(#1f6b45,#7fd3a4);--no:light-dark(#a8152b,#ff9aa4);--shade:light-dark(rgba(18,23,58,.12),rgba(0,0,0,.4))
+  --bg:light-dark(#fffaf5,#1f0f0f);--paper:light-dark(#ffffff,#2e1817);--soft:light-dark(#f4e7dc,#3a211f);--ink:light-dark(#2d1413,#f8ece2);--muted:light-dark(#735650,#d3b7ac);--line:light-dark(#e5d2c6,#5b3a35);--segon:light-dark(#ffffff,#6b3a37);--accent:light-dark(#94192c,#f5b3a4);--trait:light-dark(#b0182f,#e8798a);--voile:light-dark(#f8e2d5,#4b2826);--ok:light-dark(#1f6b45,#7fd3a4);--no:light-dark(#a8152b,#ff9aa4);--shade:light-dark(rgba(70,25,20,.13),rgba(0,0,0,.4))
 }}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-mode=clair]{color-scheme:light}:root[data-mode=nuit]{color-scheme:dark}
