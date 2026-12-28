@@ -2,7 +2,7 @@
 import { ORIGINES, BOUGIES, SOIREE, TEXTES, HAVDALA, BENEDICTIONS, PARACHIOT } from '../../content/index.js';
 import { $, esc, typo, fmtDay, fmtTime, chabbat, hebrewDate, addDays, paracha, enIsrael } from '../lib.js';
 import { S, save, ville } from '../store.js';
-import { ic, hebreu, optHebreu, clsHebreu, toast, titres } from '../ui.js';
+import { ic, hebreu, optHebreu, clsHebreu, toast, titres, inFrame } from '../ui.js';
 import { scene } from '../art.js';
 import { texteBen } from './vivre.js';
 
@@ -70,6 +70,7 @@ function feuille() {
     <footer>Cette feuille porte des paroles de Torah : garde-la avec tes livres pour la semaine prochaine, ou dépose-la à la gueniza d’une synagogue. LumiJ</footer>`;
 }
 function imprimer() {
+  if (inFrame) return toast('L’impression marche sur le site en ligne, pas dans cet aperçu.');
   $('#feuille')?.remove();
   const d = document.createElement('div'); d.id = 'feuille'; d.innerHTML = typo(feuille()); document.body.append(d);
   addEventListener('afterprint', () => d.remove(), { once: true });
