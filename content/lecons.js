@@ -1,9 +1,9 @@
 /* Les leçons. id à ne jamais renommer · p parcours · t titre · d minutes · k idée clé · e texte · a trois angles (r Comprendre, c Ressentir, p Pratiquer), un ou plusieurs paragraphes
-   h récit { t titre, x texte, s source } · loin pour aller plus loin · src citation · defi · q question à méditer · quiz { q, o réponses, r bonne réponse (à partir de 0), x explication }
-   v la forme vécue, qui passe devant tout le reste { sc la scène, pq le pourquoi, ess ce qu’on essaie, go [page, libellé] facultatif, m la phrase à garder } */
+   h récit { t titre, x texte, s source } · loin pour aller plus loin · src citation · defi (n’est plus affiché) · q question à méditer · quiz { q, o réponses, r bonne réponse (à partir de 0), x explication }
+   v la forme vécue, obligatoire, qui passe devant tout le reste { sc la scène, pq le pourquoi, ess ce qu’on essaie, go [page, libellé] facultatif, m la phrase à garder } */
 export const LECONS = [
 /* ───────── FONDATIONS ───────── */
-{ id: 'cest-quoi', p: 'fond', t: 'Le judaïsme, c’est quoi au juste ?', d: 7,
+{ id: 'cest-quoi', p: 'fond', t: '« Vous croyez à quoi, au juste ? »', d: 4,
   k: 'Le judaïsme n’est pas seulement une croyance : c’est un peuple qui a reçu une Torah et qui la vit.',
   e: [
     `On présente souvent le judaïsme comme « une religion ». C’est vrai, mais incomplet. Le judaïsme est d’abord l’histoire d’une alliance (<i>brit</i>) entre D.ieu et un peuple, commencée avec Abraham et scellée au mont Sinaï, quand le peuple reçoit la Torah.`,
@@ -28,12 +28,24 @@ export const LECONS = [
   h: { t: `Toute la Torah sur un pied`, s: `Talmud, Chabbat 31a`,
     x: `Un homme vient voir Chamaï et lui lance : « Convertis-moi, à condition que tu m’enseignes toute la Torah pendant que je tiens sur un pied. » Chamaï le renvoie. L’homme va chez Hillel et répète sa demande. Hillel répond : « Ce qui t’est détestable, ne le fais pas à ton prochain. C’est toute la Torah ; le reste est commentaire. Va, et étudie. » On retient souvent la première phrase. La dernière compte autant : une fois le cœur trouvé, le chemin commence.` },
   loin: `Le mot « Yahadout » (judaïsme) vient de Yehouda, la tribu de Juda, qui a survécu à l’exil assyrien. Le peuple est aussi appelé « Israël », le nom reçu par Jacob après sa lutte avec l’ange (Béréchit 32:29) : « celui qui lutte avec D.ieu ». Questionner fait partie de l’identité juive.`,
+  v: {
+      sc: [
+        'Pause café. Un collègue te demande, sans malice : « Et vous, les juifs, vous croyez à quoi, au juste ? » Tu ouvres la bouche, et rien ne vient.',
+        'Tu penses à une odeur de soupe un soir de fête, à un nom que les professeurs écorchaient, à ta grand-mère qui baissait la voix pour dire certains mots. Tu ne vois pas comment en faire une réponse.'
+      ],
+      pq: [
+        'C’en est peut-être une. Dans la Bible, une étrangère, Ruth, décide de rejoindre ce peuple. Voici ce qu’elle dit : « Ton peuple sera mon peuple, et ton D.ieu sera mon D.ieu » (Ruth 1:16). Le peuple vient en premier. On entre dans une famille, et l’on y découvre une alliance.',
+        'La loi juive s’appelle <i>halakha</i>, d’un verbe qui veut dire « marcher ». Croire compte, et Maïmonide a mis par écrit treize principes de foi. Mais la question qui revient sans cesse dans le Talmud est plus concrète : que fait-on, maintenant ?',
+        'Ta soupe et ton nom de famille ne sont pas toute la Torah. Ils sont l’endroit d’où tu pars.'
+      ],
+      ess: 'Prépare ta réponse pour la prochaine fois. Une seule phrase, qui commence par « Chez nous, on… ».', go: ['journal', 'L’écrire dans mon journal'],
+      m: 'Le judaïsme se marche autant qu’il se croit.' },
   src: { ref: 'Chemot (Exode) 19:6', txt: 'Vous serez pour moi un royaume de prêtres et une nation sainte.' },
   defi: 'Écris en une phrase ce que « être juif » veut dire pour toi aujourd’hui. Tu la reliras dans quelques mois.',
   q: 'Qu’est-ce qui t’a donné envie de (re)découvrir le judaïsme maintenant ?',
   quiz: { q: 'Que signifie littéralement le mot « halakha » ?', o: ['La loi', 'La marche, la voie', 'La prière'], r: 1,
     x: 'Halakha vient de la racine « halakh », marcher : la loi juive est une manière d’avancer.' } },
-{ id: 'torah-ecrite-orale', p: 'fond', t: 'Torah écrite, Torah orale', d: 7,
+{ id: 'torah-ecrite-orale', p: 'fond', t: 'Ce que la recette ne dit pas', d: 4,
   k: 'La Torah écrite ne se comprend pas sans la Torah orale, transmise avec elle depuis le Sinaï.',
   e: [
     `« Torah » signifie <b>enseignement</b>. Au sens strict, ce sont les cinq livres de Moïse. Au sens large, c’est toute la sagesse juive.`,
@@ -58,6 +70,18 @@ export const LECONS = [
   h: { t: `L’alphabet à l’envers`, s: `Talmud, Chabbat 31a`,
     x: `Un homme dit à Hillel : « Je crois à la Torah écrite, pas à la Torah orale. Enseigne-moi seulement la première. » Hillel accepte et lui apprend les lettres : alef, bet, guimel, dalet. Le lendemain, il les lui enseigne dans l’ordre inverse. « Mais hier, tu m’as dit le contraire ! » proteste l’homme. Hillel répond : « Tu vois, même pour l’alphabet, tu t’es appuyé sur moi. Fais-moi donc confiance pour le reste. » Aucun texte ne se lit sans quelqu’un qui nous a appris à lire.` },
   loin: `Le Talmud de Babylone a été clôturé vers 500 de l’ère commune ; il existe aussi un Talmud de Jérusalem, plus ancien et plus court. Au XIIᵉ siècle, Maïmonide a résumé toute la loi dans le Michné Torah ; au XVIᵉ siècle, Rabbi Yossef Karo a rédigé le Choulhan Aroukh, encore référence aujourd’hui.`,
+  v: {
+      sc: [
+        'Tu as retrouvé la recette, écrite au dos d’une enveloppe. « De la farine, ce qu’il faut. Cuire jusqu’à ce que ce soit bon. »',
+        'Tu appelles ta mère, ou une tante. Au téléphone, elle t’explique ce que la main doit sentir, et à quel moment on baisse le feu. Rien de tout cela n’était sur le papier.'
+      ],
+      pq: [
+        'La Torah demande : « Tu les lieras en signe sur ta main » (Devarim 6:8). Lier quoi, et comment ? Le verset ne le dit pas. La réponse, ce sont les téfilines, et on la connaît parce que quelqu’un l’a montrée à quelqu’un.',
+        'La tradition appelle cela la <b>Torah orale</b>. Elle enseigne que Moïse l’a reçue au Sinaï avec la Torah écrite, puis transmise à Josué, qui l’a transmise aux Anciens, et ainsi de suite (Pirké Avot 1:1). Une chaîne de personnes, chacune avec un maître.',
+        'Vers l’an 200, on a eu peur de perdre la recette. Rabbi Yehouda HaNassi en a mis l’essentiel par écrit : c’est la Michna. Les discussions qui ont suivi ont donné le Talmud. Aujourd’hui encore, on l’étudie à voix haute, avec quelqu’un.'
+      ],
+      ess: 'Appelle une personne plus âgée que toi et demande-lui comment on fait une chose : un plat, une bénédiction, un nœud. Demande le geste, pas seulement la liste.',
+      m: 'Un livre se range. Une Torah se transmet de quelqu’un à quelqu’un.' },
   src: { ref: 'Pirké Avot 1:1', txt: 'Moïse reçut la Torah au Sinaï et la transmit à Josué, Josué aux Anciens, les Anciens aux Prophètes, et les Prophètes la transmirent aux hommes de la Grande Assemblée.' },
   defi: 'Lis le premier chapitre des Pirké Avot (environ 18 maximes). Note celle qui te parle le plus.',
   q: 'Quelle image avais-tu de la Torah avant cette leçon ? Qu’est-ce qui a changé ?',
@@ -88,7 +112,7 @@ export const LECONS = [
   h: { t: `La réponse des fils de Jacob`, s: `Talmud, Pessa’him 56a`,
     x: `Au soir de sa vie, Jacob rassemble ses fils et s’inquiète : l’un d’eux se serait-il éloigné ? Ils lui répondent d’une seule voix : « Écoute, Israël (c’est aussi le nom de leur père), l’Éternel est notre D.ieu, l’Éternel est Un. De même qu’il n’y a qu’Un dans ton cœur, il n’y a qu’Un dans le nôtre. » Apaisé, Jacob murmure : « Béni soit le nom de la gloire de Son règne pour toujours. » C’est pourquoi, selon le Talmud, on dit cette phrase à voix basse après le premier verset.` },
   loin: `Le Chema complet comprend trois passages : Devarim 6:4-9, Devarim 11:13-21 et Bamidbar 15:37-41. Ils parlent de l’amour de D.ieu, de la responsabilité de nos actes, et du souvenir (les tsitsit). Ces mêmes passages sont écrits dans les téfilines et la mezouza.`,
-    v: {
+  v: {
       sc: [
         'C’est l’heure du coucher. La lumière du couloir, un dernier verre d’eau, une dernière question. Quelqu’un, quand tu étais enfant, posait peut-être une main sur tes yeux et disait des mots que tu ne comprenais pas. Peut-être que personne ne l’a fait.',
         'Ce soir, la main, c’est la tienne. Tu la poses sur ses yeux, ou sur les tiens, et tu dis : « Chéma Israël. » Écoute, Israël.'
@@ -105,7 +129,7 @@ export const LECONS = [
   q: 'Qu’est-ce que « écouter » change par rapport à « croire » ?',
   quiz: { q: 'Où se trouve le verset « Chema Israël » ?', o: ['Béréchit 1:1', 'Devarim 6:4', 'Tehilim 23:1'], r: 1,
     x: 'Devarim (Deutéronome) 6:4, dans le discours de Moïse au peuple.' } },
-{ id: 'qui-est-juif', p: 'fond', t: 'Qui est juif ?', d: 6,
+{ id: 'qui-est-juif', p: 'fond', t: '« Oui, enfin, pas vraiment »', d: 4,
   k: 'Selon la halakha, est juif celui qui est né d’une mère juive ou qui s’est converti selon la loi juive. Et on ne cesse jamais de l’être.',
   e: [
     `C’est une question que beaucoup se posent en silence. La réponse de la halakha est claire : est juif <b>celui qui est né d’une mère juive</b>, ou <b>celui qui s’est converti</b> selon la loi juive, devant un tribunal rabbinique.`,
@@ -130,13 +154,25 @@ export const LECONS = [
   h: { t: `« Notre » D.ieu, dit le converti`, s: `Maïmonide, lettre à Ovadia le converti`,
     x: `Au XIIᵉ siècle, un homme converti au judaïsme, Ovadia, écrit à Maïmonide. Quand il prie, a-t-il le droit de dire « D.ieu de nos pères », alors que ses ancêtres n’étaient pas juifs ? Maïmonide lui répond avec une grande tendresse : dis-le exactement comme tous les autres, sans rien changer. Abraham est le père de tous ceux qui suivent son chemin, il est donc ton père. Et il ajoute qu’il n’y a aucune différence entre toi et nous.` },
   loin: `Sanhédrin 44a : « Israël, même s’il a fauté, reste Israël. » La conversion (guiour) suppose l’acceptation des mitsvot, l’étude, la circoncision pour les hommes et l’immersion au mikvé. Le converti est pleinement juif : Ruth, ancêtre du roi David, en est le modèle.`,
+  v: {
+      sc: [
+        'On te demande si tu es de famille juive. Tu réponds : « Oui, enfin, pas vraiment. On ne fait rien. »',
+        'Sur le chemin du retour, la phrase te reste. Pas vraiment. Tu te demandes qui t’a appris à la dire.'
+      ],
+      pq: [
+        'La halakha ne connaît pas ce « pas vraiment ». Est juif celui dont la mère est juive, ou celui qui s’est converti selon la loi juive. La pratique n’entre pas dans la définition. « Même s’il a fauté, il reste Israël », dit le Talmud (Sanhédrin 44a).',
+        'Si c’est ton père qui est juif, et pas ta mère, la même règle te dit autre chose, et cela peut faire mal. La halakha ne te compte pas dans le peuple juif, et y entrer passe par une conversion, avec un rav. Ce que tu portes de cette histoire est réel pour autant, et tes questions sont les bienvenues ici.',
+        'Celui qui se convertit, lui, est juif sans réserve. Ruth, venue de Moab, est l’ancêtre du roi David.'
+      ],
+      ess: 'La prochaine fois que l’on te pose la question, enlève le « pas vraiment » et écoute ce que cela te fait. Si ta situation est plus compliquée, écris la question que tu voudrais poser à un rav.', go: ['journal', 'Ouvrir mon journal'],
+      m: 'On ne perd pas sa famille parce qu’on a manqué des repas.' },
   src: { ref: 'Ruth 1:16', txt: 'Ton peuple sera mon peuple, et ton D.ieu sera mon D.ieu.' },
   defi: 'Demande à un parent ou grand-parent ce qu’il sait de l’histoire juive de ta famille. Note ce que tu apprends dans ton journal.',
   q: 'Qu’as-tu reçu de ta famille, même de petit, en lien avec le judaïsme ?',
   quiz: { q: 'Selon la halakha, un juif qui ne pratique pas…', o: ['n’est plus juif', 'reste juif', 'doit se reconvertir'], r: 1,
     x: '« Israël, même s’il a fauté, reste Israël » (Sanhédrin 44a). Le statut ne dépend pas de la pratique.' } },
 /* ───────── LA TORAH ───────── */
-{ id: 'cinq-livres', p: 'torah', t: 'Les cinq livres en un regard', d: 6,
+{ id: 'cinq-livres', p: 'torah', t: 'Des frères qui ne se parlent plus', d: 4,
   k: 'De la création du monde à l’entrée en terre promise : le grand récit en cinq livres.',
   e: [
     `<b>Béréchit</b> (la Genèse) : la création, Adam et Ève, le déluge, puis les patriarches Abraham, Isaac et Jacob, et Joseph en Égypte. C’est le livre des familles.`,
@@ -161,12 +197,24 @@ export const LECONS = [
   h: { t: `Du premier au dernier geste`, s: `Talmud, Sota 14a`,
     x: `Rabbi Simlaï enseigne que la Torah commence par un acte de bonté et se termine par un acte de bonté. Au début, D.ieu confectionne des vêtements pour Adam et Ève, au moment même où ils quittent le jardin. À la fin, c’est Lui qui enterre Moïse, seul, dans la vallée. Vêtir quelqu’un qui a honte, accompagner quelqu’un qui meurt : entre ces deux gestes tient tout le livre.` },
   loin: `Le Tanakh compte 24 livres selon le décompte juif. Le Pentateuque est appelé « 'Houmach » (de « 'hamech », cinq). Dans un rouleau de Torah, chaque lettre est écrite à la main par un scribe (sofer), sur parchemin ; une seule lettre manquante rend le rouleau invalide.`,
+  v: {
+      sc: [
+        'Elle est sur l’étagère depuis des années, reçue pour une fête, jamais ouverte au-delà de la page trois. Tu t’attendais à des lois.',
+        'Tu l’ouvres au hasard. Deux frères ne se parlent plus. Une mère a un préféré. Un fils ment à son père pour obtenir une bénédiction. Tu connais cette famille. C’est peut-être un peu la tienne.'
+      ],
+      pq: [
+        'La Torah commence ainsi, bien avant les grandes listes de lois. <b>Béréchit</b>, son premier livre, est rempli de frères : Caïn et Abel, Jacob et Ésaü, Joseph et les siens. Il faut attendre les dernières pages pour que l’un d’eux, trahi, choisisse de rassurer les autres et de « parler à leur cœur » (Béréchit 50:21).',
+        'Alors seulement, cette famille devient un peuple. C’est <b>Chemot</b> : l’esclavage, la sortie d’Égypte, le Sinaï. <b>Vayikra</b> lui apprend la sainteté. <b>Bamidbar</b> raconte ses quarante ans de désert, plaintes comprises. Dans <b>Devarim</b>, Moïse lui parle une dernière fois avant de mourir.',
+        'La loi est donnée à des gens dont on connaît déjà les peurs et les colères. Tu peux ouvrir ce livre avec les tiennes.'
+      ],
+      ess: 'Lis le chapitre 45 de Béréchit, quand Joseph dit enfin à ses frères qui il est. Cinq minutes suffisent.',
+      m: 'Avant de devenir un peuple, on a été une famille qui réapprend à se parler.' },
   src: { ref: 'Vayikra (Lévitique) 19:18', txt: 'Tu aimeras ton prochain comme toi-même : je suis l’Éternel.' },
   defi: 'Lis les deux premiers chapitres de Béréchit. Note une phrase qui t’étonne.',
   q: 'Quel personnage de la Torah te ressemble le plus, et pourquoi ?',
   quiz: { q: 'Dans quel livre la Torah est-elle donnée au Sinaï ?', o: ['Béréchit', 'Chemot', 'Devarim'], r: 1,
     x: 'Chemot (l’Exode), chapitres 19 et 20.' } },
-{ id: 'paracha', p: 'torah', t: 'La Paracha de la semaine', d: 6,
+{ id: 'paracha', p: 'torah', t: 'Une question pour vendredi soir', d: 4,
   k: 'Chaque semaine, tout le peuple juif lit le même passage : un rendez-vous mondial avec le texte.',
   e: [
     `La Torah est divisée en <b>54 parachiot</b> (sections). Chaque Chabbat matin, une paracha est lue à la synagogue, dans un rouleau écrit à la main. En un an, on lit toute la Torah.`,
@@ -191,12 +239,24 @@ export const LECONS = [
   h: { t: `Trois jours sans eau`, s: `Talmud, Baba Kamma 82a`,
     x: `Après la traversée de la mer, le peuple marche trois jours dans le désert sans trouver d’eau. Les sages lisent ce verset autrement : l’eau, c’est la Torah. Trois jours sans étude, et ils étaient épuisés. Voilà pourquoi, dit le Talmud, on a institué de lire la Torah à la synagogue le lundi, le jeudi et le Chabbat : pour ne jamais laisser passer trois jours sans boire.` },
   loin: `Certaines semaines, deux parachiot sont lues ensemble pour que le cycle tombe juste ; c’est le cas plus souvent les années simples que les années embolismiques (à 13 mois). Chaque lecture est suivie d’une Haftara, un passage des Prophètes qui lui fait écho.`,
+  v: {
+      sc: [
+        'Les assiettes sont vides. Ton beau-frère a repris son téléphone, un enfant dessine sur la serviette, et quelqu’un parle du prix de l’essence.',
+        'Alors tu dis : « J’ai une question. Ésaü voulait tuer son frère. Pourquoi court-il l’embrasser ? » Il y a un silence. Puis quelqu’un répond, et quelqu’un d’autre n’est pas d’accord.'
+      ],
+      pq: [
+        'Cette question-là vient de la paracha Vayichla’h. Chaque semaine a la sienne : la Torah est partagée en 54 passages, et tout le peuple avance ensemble. À Paris, à Djerba ou à Jérusalem, c’est la même histoire. Seule exception, certaines semaines, Israël a un passage d’avance.',
+        'Les Sages demandaient de ne pas arriver au Chabbat les mains vides. On lit le passage pendant la semaine, deux fois le texte et une fois la traduction, pour le terminer « avec la communauté » (Berakhot 8a).',
+        'Si c’est beaucoup pour toi aujourd’hui, commence par l’histoire et une question. On n’a pas besoin de connaître la réponse. Il est même agréable de ne pas la connaître.'
+      ],
+      ess: 'Lis le résumé de la semaine, choisis une question, et garde-la jusqu’à vendredi. Pose-la quand les assiettes sont vides.', go: ['paracha', 'La paracha de la semaine'],
+      m: 'Une bonne question suffit pour ouvrir la Torah à table.' },
   src: { ref: 'Pirké Avot 5:22', txt: 'Retourne-la et retourne-la encore, car tout est en elle.' },
   defi: 'Cherche le nom de la paracha de cette semaine et lis-en le résumé.',
   q: 'Quel message de la paracha de cette semaine pourrait te concerner personnellement ?',
   quiz: { q: 'Combien y a-t-il de parachiot dans la Torah ?', o: ['12', '54', '613'], r: 1,
     x: '54 parachiot, lues sur un cycle d’un an.' } },
-{ id: 'rachi', p: 'torah', t: 'Rachi et les commentateurs', d: 6,
+{ id: 'rachi', p: 'torah', t: 'Rachi, et le droit de ne pas savoir', d: 4,
   k: 'Le plus grand commentateur de la Torah était français : Rachi, de Troyes.',
   e: [
     `<b>Rachi</b> (Rabbi Chlomo Itshaki, 1040-1105) vivait à Troyes, en Champagne, où il aurait aussi été vigneron. Il a commenté presque toute la Bible et tout le Talmud. Depuis neuf siècles, on étudie la Torah « avec Rachi ».`,
@@ -221,6 +281,18 @@ export const LECONS = [
   h: { t: `« Je ne sais pas »`, s: `Rachi sur Béréchit 28:5`,
     x: `Au sujet d’un verset de Béréchit qui précise que Rebecca est « la mère de Jacob et d’Ésaü », ce que le lecteur sait depuis longtemps, Rachi écrit simplement : « Je ne sais pas ce que cela vient nous apprendre. » Il aurait pu se taire et passer au verset suivant. Il a préféré laisser une trace de son ignorance. Le plus grand des commentateurs nous enseigne ainsi, en une ligne, que dire « je ne sais pas » fait partie de l’étude.` },
   loin: `Les petits-fils de Rachi (Rabbénou Tam, le Rachbam) et leurs élèves, les Tossafistes, ont poursuivi son œuvre en France et en Allemagne. Leurs notes (Tossefot) entourent le texte du Talmud sur chaque page, face au commentaire de Rachi.`,
+  v: {
+      sc: [
+        '« Pourquoi D.ieu a mis un arbre s’il ne fallait pas y toucher ? » Ton enfant attend. Tu sens monter une réponse toute faite, celle qu’on t’avait donnée, et à laquelle tu n’as jamais cru.',
+        'Tu pourrais aussi dire : « Je ne sais pas. On cherche ? »'
+      ],
+      pq: [
+        'Tu serais en bonne compagnie. Rachi vivait à Troyes, en Champagne, il y a plus de neuf cents ans. Aucun commentaire de la Torah n’est plus étudié que le sien. Et devant une phrase dont il ne voyait pas l’utilité, il l’a simplement avoué par écrit (sur Béréchit 28:5).',
+        'Le Talmud en fait un conseil : « Habitue ta langue à dire : je ne sais pas » (Berakhot 4a). Sinon, de fil en aiguille, on finit par inventer.',
+        'C’est aussi une façon de lire. Rachi écrit parce que quelque chose, dans le verset, l’a arrêté. Quand tu étudies avec lui, tu cherches d’abord ce qui l’a gêné. Un détail bizarre dans la Torah est une porte.'
+      ],
+      ess: 'Prends un verset de la paracha et note une chose qui t’étonne, une seule. Tu viens de faire la moitié du travail de Rachi.', go: ['paracha', 'La paracha de la semaine'],
+      m: '« Je ne sais pas » est une réponse juive.' },
   src: { ref: 'Pirké Avot 4:1', txt: 'Qui est sage ? Celui qui apprend de tout homme.' },
   defi: 'Lis le commentaire de Rachi sur le premier verset de la Torah (Béréchit 1:1). Pourquoi la Torah commence-t-elle par la création ?',
   q: 'Quelle question te poses-tu sur la Torah que personne ne t’a jamais expliquée ?',
@@ -252,7 +324,7 @@ export const LECONS = [
   h: { t: `L’épice secrète`, s: `Talmud, Chabbat 119a`,
     x: `Un empereur romain demande à Rabbi Yehochoua ben ‘Hanania : « Pourquoi vos plats de Chabbat sentent-ils si bon ? » Il répond : « Nous avons une épice, elle s’appelle Chabbat. Nous l’y mettons, et le parfum se répand. — Donne-m’en ! — Elle agit pour celui qui garde le Chabbat. Pour celui qui ne le garde pas, elle n’a aucun effet. » On peut recopier la recette, le menu, la vaisselle. Le goût, lui, vient du jour.` },
   loin: `Les 39 melakhot sont énumérées dans la Michna (Chabbat 7:2). On ajoute des règles rabbiniques (comme le mouktsé) pour protéger l’esprit du jour. La sauvegarde de la vie passe avant tout : pour sauver une vie, on transgresse le Chabbat (Yoma 85b).`,
-    v: {
+  v: {
       sc: [
         'Vendredi, fin de journée. Tu as encore le manteau sur le dos, un message resté sans réponse, et la vaisselle du matin dans l’évier. Rien n’est prêt. Tu regardes l’heure et tu te dis : pas cette semaine.',
         'Puis tu craques une allumette. Deux flammes, une main devant les yeux, quelques mots. La vaisselle est toujours là. Pourtant la pièce n’est plus la même, et ton enfant, qui courait partout, s’est arrêté pour regarder.'
@@ -269,7 +341,7 @@ export const LECONS = [
   q: 'De quoi aurais-tu besoin de t’arrêter une fois par semaine ?',
   quiz: { q: 'Combien de catégories de travaux sont interdites le Chabbat selon la Michna ?', o: ['10', '39', '613'], r: 1,
     x: '39 melakhot, liées à la construction du sanctuaire (Michna Chabbat 7:2).' } },
-{ id: 'calendrier', p: 'temps', t: 'Le calendrier hébraïque', d: 6,
+{ id: 'calendrier', p: 'temps', t: 'Pourquoi les fêtes changent de date', d: 4,
   k: 'Un calendrier qui suit la lune et le soleil, où chaque jour commence le soir.',
   e: [
     `Dans la Torah, « il y eut un soir, il y eut un matin : un jour » (Béréchit 1:5). C’est pourquoi le jour juif commence <b>au coucher du soleil</b> : Chabbat et les fêtes commencent la veille au soir.`,
@@ -294,12 +366,23 @@ export const LECONS = [
   h: { t: `Le bâton de Rabbi Yehochoua`, s: `Michna Roch Hachana 2:9`,
     x: `Une année, deux maîtres ne sont pas d’accord sur la date de la nouvelle lune, donc sur celle de Kippour. Rabban Gamliel, qui préside le tribunal, ordonne à Rabbi Yehochoua : « Viens chez moi avec ton bâton et ta bourse le jour qui serait Kippour selon ton calcul. » Rabbi Yehochoua est bouleversé, mais il vient. Rabban Gamliel se lève, l’embrasse sur le front et lui dit : « Viens en paix, mon maître et mon élève. Mon maître en sagesse, mon élève parce que tu as accepté ma décision. » Le temps juif est un temps partagé, même quand cela coûte.` },
   loin: `Le premier mois de l’année selon la Torah est Nissan, « le mois de la sortie d’Égypte » (Chemot 12:2), alors que le Nouvel An (Roch Hachana) tombe en Tichri. La Michna (Roch Hachana 1:1) cite quatre « nouvel an » différents, chacun pour un domaine.`,
+  v: {
+      sc: [
+        'Tu poses un jour de congé pour une fête. « Encore ? L’an dernier, ce n’était pas à cette date », dit ton responsable. Tu réponds que cela change tous les ans. Tu ne sais pas très bien pourquoi.'
+      ],
+      pq: [
+        'En réalité, les dates juives ne bougent pas. Pessa’h tombe toujours le 15 Nissan. Seulement, nos mois suivent la lune. Le soir du Séder, sors sur le balcon : si le ciel est dégagé, elle est pleine.',
+        'Mais douze lunes font une année trop courte, et la Torah demande que Pessa’h reste au printemps (Devarim 16:1). On ajoute donc un mois, sept années sur dix-neuf. Les fêtes reculent un peu, puis reviennent à leur saison.',
+        'Ce calendrier a été donné en Égypte, avant même la sortie : « Ce mois sera pour vous le premier des mois » (Chemot 12:2). Pourquoi si tôt ? Un commentateur italien, Sforno, remarque qu’un esclave ne possède pas ses heures. « Désormais, explique-t-il, les mois seront à vous. »'
+      ],
+      ess: 'Trouve ta date de naissance dans le calendrier hébraïque, et celle d’une personne que tu aimes.', go: ['calendrier', 'Ouvrir le calendrier'],
+      m: 'La liberté a commencé par un calendrier.' },
   src: { ref: 'Béréchit (Genèse) 1:5', txt: 'Il y eut un soir, il y eut un matin : un jour.' },
   defi: 'Trouve ta date de naissance dans le calendrier hébraïque (ton anniversaire hébraïque).',
   q: 'Si chaque jour commençait le soir, comment préparerais-tu ta journée ?',
   quiz: { q: 'Quand commence un jour dans le calendrier juif ?', o: ['À minuit', 'Au lever du soleil', 'Au coucher du soleil'], r: 2,
     x: '« Il y eut un soir, il y eut un matin » : le jour commence le soir.' } },
-{ id: 'fetes', p: 'temps', t: 'Les fêtes : un voyage annuel', d: 6,
+{ id: 'fetes', p: 'temps', t: '« On fait quoi, cette année ? »', d: 4,
   k: 'Chaque fête est une étape d’un même voyage : de la liberté à la Torah, de la Torah à la joie.',
   e: [
     `À l’automne, <b>Roch Hachana</b> (Nouvel An, le chofar) et <b>Yom Kippour</b> (jour du pardon et du jeûne) ouvrent l’année par l’introspection. Puis <b>Soukkot</b>, sept jours sous une cabane fragile, rappelle la protection divine dans le désert, et se conclut par <b>Sim’hat Torah</b>.`,
@@ -324,13 +407,25 @@ export const LECONS = [
   h: { t: `La nuit où Jérusalem brillait`, s: `Michna Soucca 5:1-4`,
     x: `Pendant Soukkot, au temps du Temple, on fêtait la puisée de l’eau. On allumait d’immenses candélabres, avec des mèches faites de vieux vêtements des prêtres, et la Michna raconte qu’aucune cour de Jérusalem ne restait dans l’obscurité. Des hommes connus pour leur piété dansaient en jonglant avec des torches, et les Lévites jouaient sur les marches. Celui qui n’a pas vu cette joie, dit le texte, n’a jamais vu de joie. Les gens les plus sérieux de la ville étaient ceux qui dansaient.` },
   loin: `Les 49 jours entre Pessa’h et Chavouot sont comptés un par un (le Omer) : la liberté physique n’est complète qu’avec la liberté intérieure que donne la Torah. Hors d’Israël, on ajoute un jour à la plupart des fêtes de la Torah, un usage hérité de l’époque où la date était annoncée depuis Jérusalem.`,
+  v: {
+      sc: [
+        'Message sur le groupe de la famille, trois jours avant : « On fait quoi pour la fête ? » Une cousine propose d’apporter un dessert. Quelqu’un demande si c’est bien celle où l’on mange du fromage.',
+        'L’an dernier, tout le monde est venu et c’était bon. En partant, ton neveu a demandé ce que l’on fêtait.'
+      ],
+      pq: [
+        'La Michna donne une consigne pour le soir de Pessa’h : « À chaque génération, chacun doit se voir comme s’il était lui-même sorti d’Égypte » (Pessa’him 10:5). On te demande d’en être.',
+        'Voilà pourquoi chaque fête te met quelque chose entre les mains. Un pain sans levain, une cabane, une flamme de plus chaque soir, un son de chofar qui te traverse. Un enfant de trois ans y entre par là, et un grand savant aussi.',
+        'Pour Soukkot, la Torah précise même qui doit se réjouir avec toi : ton fils, ta fille, mais aussi l’étranger, l’orphelin et la veuve (Devarim 16:14). Une fête où il manque quelqu’un que l’on aurait pu inviter n’est pas tout à fait prête.'
+      ],
+      ess: 'Pour la prochaine fête, réponds avant les autres sur le groupe. Propose un seul geste à faire ensemble, et une personne à inviter.', go: ['calendrier', 'Voir la prochaine fête'],
+      m: 'On ne regarde pas une fête, on y entre.' },
   src: { ref: 'Vayikra (Lévitique) 23:2', txt: 'Les fêtes de l’Éternel, que vous proclamerez comme convocations saintes : ce sont mes fêtes.' },
   defi: 'Regarde la prochaine fête dans le Calendrier et lis sa signification. Prévois une chose concrète à faire ce jour-là.',
   q: 'Quel souvenir (même vague) as-tu d’une fête juive ? Qu’est-ce qu’il évoque pour toi ?',
   quiz: { q: 'Quelle fête célèbre le don de la Torah ?', o: ['Pessa’h', 'Chavouot', 'Soukkot'], r: 1,
     x: 'Chavouot, sept semaines après Pessa’h.' } },
 /* ───────── PRIER ET BÉNIR ───────── */
-{ id: 'pourquoi-prier', p: 'priere', t: 'Pourquoi prier ?', d: 6,
+{ id: 'pourquoi-prier', p: 'priere', t: 'Une prière dans la voiture', d: 4,
   k: 'La prière juive n’est pas d’abord une demande : c’est un travail sur soi devant D.ieu.',
   e: [
     `Le mot hébreu pour « prier », <i>lehitpalel</i>, est une forme réfléchie : il évoque le fait de <b>se juger soi-même</b>, de s’examiner. Prier, c’est se tenir devant D.ieu et se regarder en vérité.`,
@@ -355,12 +450,24 @@ export const LECONS = [
   h: { t: `Trop long ou trop court ?`, s: `Talmud, Berakhot 34a`,
     x: `Un élève dirige la prière devant Rabbi Éliézer et n’en finit plus. Les autres soupirent. Le maître répond : « Est-il plus long que Moïse, qui pria quarante jours et quarante nuits ? » Un autre jour, un élève va très vite. Nouveaux soupirs. « Est-il plus bref que Moïse, dit Rabbi Éliézer, quand il pria pour sa sœur malade : D.ieu, de grâce, guéris-la, de grâce ? » Cinq petits mots en hébreu. La longueur ne dit rien de la prière.` },
   loin: `Rabbi Nahman de Breslev recommandait le « hitbodedout » : parler seul à seul à D.ieu, dans sa langue, chaque jour, comme on parle à un ami. Ce n’est pas un substitut à la prière fixe, mais un complément intime.`,
+  v: {
+      sc: [
+        'Le parking d’un hôpital, un soir. Tu as coupé le moteur et tu ne descends pas encore. Tu t’entends dire, tout bas : « S’il Te plaît. »',
+        'Tu ne sais pas très bien à qui tu parles. Tu n’as pas de livre, et pas les bons mots.'
+      ],
+      pq: [
+        'Il y a trois mille ans, une femme nommée ‘Hanna a prié à peu près comme cela. « Seules ses lèvres remuaient, on n’entendait pas sa voix » (I Samuel 1:13). Le prêtre qui la regardait l’a prise pour une femme ivre.',
+        'Les Sages, eux, sont allés apprendre chez elle comment on prie (Berakhot 31a). Lorsqu’on dit la Amida, encore aujourd’hui, on remue les lèvres et on parle bas, comme ‘Hanna.',
+        'Il existe aussi des textes fixes et trois rendez-vous, matin, après-midi et soir. Ils servent les jours où l’on n’a pas de mots, et ceux où l’on n’a pas envie. Et la Michna permet de dire le Chema et la Amida dans toute langue (Sota 7:1). Tu peux donc commencer en français.'
+      ],
+      ess: 'Ce soir, trois phrases à voix basse. Un merci, une demande, et une chose que tu feras demain.',
+      m: 'Une prière peut tenir dans un souffle.' },
   src: { ref: 'Tehilim (Psaumes) 145:18', txt: 'L’Éternel est proche de tous ceux qui l’invoquent, de tous ceux qui l’invoquent en vérité.' },
   defi: 'Prends trois minutes aujourd’hui pour parler à D.ieu avec tes mots : un merci, une demande, un engagement.',
   q: 'Si tu pouvais dire une seule chose à D.ieu aujourd’hui, ce serait quoi ?',
   quiz: { q: 'Comment s’appellent les trois prières quotidiennes ?', o: ['Cha’harit, Min’ha, Arvit', 'Kiddouch, Havdala, Amida', 'Chema, Hallel, Kaddich'], r: 0,
     x: 'Matin, après-midi et soir.' } },
-{ id: 'brakhot', p: 'priere', t: 'Les brakhot : dire merci', d: 6,
+{ id: 'brakhot', p: 'priere', t: 'Deux secondes avant le café', d: 4,
   k: 'Une bénédiction transforme un geste ordinaire en moment conscient.',
   e: [
     `Une <b>brakha</b> (bénédiction) commence toujours par la même formule : <span class="he">בָּרוּךְ אַתָּה ה' אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם</span> — « Béni sois-Tu, Éternel notre D.ieu, Roi du monde ».`,
@@ -385,12 +492,23 @@ export const LECONS = [
   h: { t: `L’addition d’Abraham`, s: `Talmud, Sota 10b`,
     x: `Abraham avait ouvert sa tente aux voyageurs. Quand ses invités avaient bien mangé, ils se levaient pour le remercier. « Est-ce de ce qui est à moi que vous avez mangé ? leur disait-il. Vous avez mangé de ce qui appartient au D.ieu du monde. Remerciez Celui qui a parlé, et le monde fut. » C’est ainsi, raconte le Talmud, qu’il fit connaître le nom de D.ieu : sans discours, à la fin d’un repas, en détournant vers plus grand que lui les compliments qu’on lui adressait.` },
   loin: `Il existe six bénédictions principales sur la nourriture : hamotsi (pain), mezonot (céréales), hagafen (vin), haets (fruits des arbres), haadama (fruits de la terre), chéhakol (le reste). Après le pain, on récite le Birkat Hamazone, une bénédiction que la Torah elle-même demande (Devarim 8:10).`,
+  v: {
+      sc: [
+        'Le café du matin, debout, une main sur le téléphone. Tu poses la tasse. Elle est vide, et tu ne te souviens pas de l’avoir bue.'
+      ],
+      pq: [
+        'Le Talmud remarque que deux versets se contredisent. L’un dit : « À l’Éternel est la terre et ce qu’elle contient. » L’autre : « La terre, Il l’a donnée aux hommes. » Alors, à qui est-elle ?',
+        'Rabbi Lévi répond que les deux sont vrais. Le premier parle d’avant la bénédiction, le second d’après (Berakhot 35a-b). La même tasse, sur la même table : pendant deux secondes, elle est encore à Lui. Tu dis quelques mots, et Il te la donne.',
+        'Une <b>brakha</b> commence par « Béni sois-Tu ». On dit « Tu » au Créateur du monde, à propos d’un café. Rabbi Méir comptait cent bénédictions par jour (Mena’hot 43b). Commence par une.'
+      ],
+      ess: 'Demain matin, pose le téléphone, prends la tasse dans la main et dis la brakha « chéhakol » avant la première gorgée.', go: ['benedictions', 'Le texte, en hébreu et en phonétique'],
+      m: 'Entre l’envie et la première gorgée, il y a la place d’un merci.' },
   src: { ref: 'Devarim (Deutéronome) 8:10', txt: 'Tu mangeras, tu seras rassasié, et tu béniras l’Éternel ton D.ieu.' },
   defi: 'Dis une brakha avant un repas aujourd’hui.',
   q: 'Pour quoi pourrais-tu dire merci aujourd’hui, que tu considères d’habitude comme acquis ?',
   quiz: { q: 'Quelle brakha dit-on avant de manger du pain ?', o: ['Chéhakol', 'Hamotsi', 'Hagafen'], r: 1,
     x: 'Hamotsi le’hem min haarets.' } },
-{ id: 'mode-ani', p: 'priere', t: 'Commencer et finir sa journée', d: 6,
+{ id: 'mode-ani', p: 'priere', t: 'Avant le téléphone', d: 4,
   k: 'Le premier et le dernier mot de la journée : Modé Ani le matin, le Chema le soir.',
   e: [
     `Au réveil, avant même de se lever, on dit <b>Modé Ani</b> (<b>Moda Ani</b> pour une femme) : « Je te remercie, Roi vivant et éternel, de m’avoir rendu mon âme avec bienveillance ; grande est Ta fidélité. »`,
@@ -415,13 +533,24 @@ export const LECONS = [
   h: { t: `La première à dire merci`, s: `Talmud, Berakhot 7b`,
     x: `Selon Rabbi Chimon bar Yo’haï, depuis la création du monde, personne n’avait remercié D.ieu, jusqu’à ce que Léa le fasse. À la naissance de son quatrième fils, elle dit : « Cette fois, je remercierai l’Éternel », et elle l’appela Yehouda, d’un verbe qui veut dire remercier. De Yehouda vient le mot « juif ». Le nom que nous portons contient donc, depuis une mère qui se sentait mal aimée, le mot merci.` },
   loin: `Après le Modé Ani, on fait la netilat yadayim (ablution des mains : trois fois en alternance sur chaque main, avec un récipient), puis on dit les bénédictions du matin (Birkot Hacha’har). Le Chema du coucher est suivi de la bénédiction Hamapil.`,
+  v: {
+      sc: [
+        'Le réveil sonne. Un œil encore fermé, ton pouce a déjà trouvé l’écran. Un mail du travail, une mauvaise nouvelle, la photo de vacances de quelqu’un d’autre. Tu n’as pas posé un pied par terre, et la journée appartient déjà aux autres.'
+      ],
+      pq: [
+        'Il existe une phrase pour cet instant précis. Douze mots en hébreu, que l’on dit au lit, avant même de se laver les mains : « Je Te remercie, Roi vivant et éternel, de m’avoir rendu mon âme avec bienveillance ; grande est Ta fidélité. »',
+        'En hébreu, on dit <i>modé ani</i>, ou <i>moda ani</i> pour une femme. Mot à mot : « reconnaissant, moi ». Le merci arrive avant le « je ».',
+        'Et regarde la fin. On s’attendrait à y lire que nous avons confiance en D.ieu. Beaucoup y entendent l’inverse : si ton âme t’a été rendue ce matin, c’est que Lui compte encore sur toi.'
+      ],
+      ess: 'Ce soir, mets le téléphone à charger hors de portée du lit. Demain, dis d’abord ces douze mots.', go: ['g-mode-ani', 'Le texte, en hébreu et en phonétique'],
+      m: 'Le premier mot de la journée est merci. « Moi » vient après.' },
   src: { ref: 'Eikha (Lamentations) 3:23', txt: 'Elles se renouvellent chaque matin : grande est Ta fidélité.' },
   defi: 'Demain matin, dis Modé Ani avant de prendre ton téléphone.',
   q: 'Quel serait le premier geste idéal de ta journée ?',
   quiz: { q: 'Pourquoi peut-on dire Modé Ani avant de se laver les mains ?', o: ['Parce qu’il est court', 'Parce qu’il ne contient pas le nom de D.ieu', 'Parce qu’on le dit à voix basse'], r: 1,
     x: 'Le texte ne mentionne pas le nom divin.' } },
 /* ───────── VIVRE LA TORAH ───────── */
-{ id: 'mitsvot', p: 'vivre', t: 'Les mitsvot : 613 liens', d: 6,
+{ id: 'mitsvot', p: 'vivre', t: '« Et le reste, alors ? »', d: 4,
   k: 'Une mitsva n’est pas une contrainte extérieure : c’est un lien entre toi et D.ieu, et entre toi et les autres.',
   e: [
     `La Torah contient <b>613 mitsvot</b> (commandements) selon le Talmud (Makot 23b) : 248 positives (« fais ») et 365 négatives (« ne fais pas »). Beaucoup concernent le Temple ou la terre d’Israël et ne s’appliquent pas aujourd’hui.`,
@@ -446,6 +575,17 @@ export const LECONS = [
   h: { t: `De 613 à une seule`, s: `Talmud, Makot 23b-24a`,
     x: `Moïse, enseigne Rabbi Simlaï, a reçu 613 mitsvot. Puis vint David, qui les ramena à onze principes, dans le psaume 15 : marcher avec intégrité, dire la vérité dans son cœur… Isaïe les ramena à six. Michée, à trois : pratiquer la justice, aimer la bonté, marcher humblement avec ton D.ieu. Enfin ‘Habakouk les fit tenir en une seule : « Le juste vivra par sa fidélité. » Aucun d’eux n’a supprimé les autres. Chacun cherchait la porte par laquelle on peut entrer.` },
   loin: `Maïmonide a établi la liste des 613 mitsvot dans son Sefer Hamitsvot. Ben Azzaï enseigne : « Une mitsva en entraîne une autre, et une faute en entraîne une autre ; la récompense d’une mitsva, c’est la mitsva » (Pirké Avot 4:2).`,
+  v: {
+      sc: [
+        '« Tu allumes les bougies, mais tu ne manges pas casher ? Ce n’est pas très logique. » La personne qui te dit cela ne fait ni l’un ni l’autre. Tu ne sais pas quoi répondre, et une partie de toi est d’accord avec elle.'
+      ],
+      pq: [
+        'Le Talmud compte <b>613 mitsvot</b> (Makot 23b). Beaucoup ne peuvent plus s’accomplir depuis que le Temple n’existe plus. Certaines ne concernent que les prêtres, d’autres les champs de la terre d’Israël. Personne ne les fait toutes.',
+        'Elles nous obligent pourtant, et la tradition ne dit pas le contraire. Elle dit par où l’on passe : « Une mitsva en entraîne une autre » (Pirké Avot 4:2). Et Rabbi Tarfon ajoutait : « Il ne t’incombe pas de finir l’ouvrage, mais tu n’es pas libre de t’en dispenser » (2:16).',
+        'Tes bougies ne sont pas une incohérence. Elles sont une mitsva, entière, qui attend la suivante.'
+      ],
+      ess: 'Choisis un geste, un seul, et tiens-le pendant un mois. Quand il te manquera un jour où tu l’oublies, ajoutes-en un autre.', go: ['vivre', 'Choisir un geste'],
+      m: 'Ne pas tout faire n’est pas une raison de ne rien faire.' },
   src: { ref: 'Pirké Avot 4:2', txt: 'Cours vers une mitsva, même légère : une mitsva en entraîne une autre.' },
   defi: 'Choisis une seule mitsva dans l’espace Vivre et adopte-la cette semaine.',
   q: 'Quelle mitsva te semble la plus facile à commencer ? Et la plus difficile ?',
@@ -476,7 +616,7 @@ export const LECONS = [
   h: { t: `Dix jours de légumes`, s: `Daniel, chapitre 1`,
     x: `Jeune exilé à la cour de Babylone, Daniel se voit offrir les mets et le vin du roi. Il décide de ne pas y toucher. Sans provoquer personne, il propose un essai à son gardien : « Mets tes serviteurs à l’épreuve pendant dix jours. Qu’on nous donne des légumes à manger et de l’eau à boire. » Au bout de dix jours, ses compagnons et lui ont meilleure mine que tous les autres. Loin de chez lui, à une table qui n’était pas la sienne, il avait trouvé une façon calme de rester lui-même.` },
   loin: `Après avoir mangé de la viande, on attend avant de consommer du lait : six heures selon l’usage le plus répandu (séfarades et la plupart des ashkénazes), trois heures ou une heure selon d’autres coutumes. Les ustensiles sont séparés (bassari / ‘halavi).`,
-    v: {
+  v: {
       sc: [
         'Un déjeuner avec des collègues. La carte passe de main en main, et la tienne reste un peu trop longtemps ouverte. Quelqu’un demande : « Tu ne prends pas le burger ? Tu es au régime ? » Tu pourrais dire oui. Ce serait plus simple.',
         'Chez tes parents, il y avait peut-être des règles sans explication. Pas de porc à la maison, mais au restaurant, on ne disait rien. « C’est comme ça. »'
@@ -493,7 +633,7 @@ export const LECONS = [
   q: 'Qu’est-ce qui te paraît le plus simple ou le plus difficile dans la cacherout ?',
   quiz: { q: 'Lequel de ces animaux est casher ?', o: ['Le lapin', 'Le saumon', 'La crevette'], r: 1,
     x: 'Le saumon a des nageoires et des écailles.' } },
-{ id: 'tsedaka', p: 'vivre', t: 'Tsedaka et ‘hessed', d: 6,
+{ id: 'tsedaka', p: 'vivre', t: 'Une pièce, et un regard', d: 4,
   k: 'La tsedaka n’est pas la charité : c’est la justice.',
   e: [
     `<b>Tsedaka</b> vient de <i>tsedek</i>, la justice. Donner n’est pas un geste facultatif de générosité : c’est rendre au monde ce qui lui est dû. La tradition recommande de donner <b>un dixième</b> de ses revenus (<i>maasser</i>).`,
@@ -518,13 +658,24 @@ export const LECONS = [
   h: { t: `Cachés dans le four`, s: `Talmud, Ketoubot 67b`,
     x: `Chaque jour, Mar Oukva glisse quatre pièces dans une fente de la porte d’un voisin pauvre, sans se montrer. Un jour, l’homme veut savoir qui l’aide et sort en courant. Mar Oukva et sa femme s’enfuient et se cachent dans un four encore chaud. Il s’y brûle les pieds ; elle, non. Il s’en attriste. Elle lui explique : « Moi, je suis à la maison, et ce que je donne peut se manger tout de suite. » Le Talmud garde les deux leçons : tout faire pour ne pas humilier, et préférer l’aide qui soulage aussitôt.` },
   loin: `On donne de préférence à ses proches dans le besoin, puis à sa ville, puis au-delà. Même celui qui vit de la tsedaka est appelé à en donner un peu (Guittin 7b), car la dignité de donner appartient à tous.`,
+  v: {
+      sc: [
+        'À la sortie du métro, un homme est assis contre le mur. Tu regardes ton téléphone jusqu’à l’avoir dépassé. Dix mètres plus loin, tu penses encore à lui, et tu ne fais pas demi-tour.'
+      ],
+      pq: [
+        'La Torah connaît bien ces dix mètres. « N’endurcis pas ton cœur et ne ferme pas ta main » (Devarim 15:7). Le cœur d’abord, la main ensuite, dans l’ordre où cela arrive.',
+        'Le mot <b>tsedaka</b> vient de <i>tsedek</i>, la justice. Une part de ce que tu as t’a été confiée pour quelqu’un d’autre. La lui remettre, c’est rendre une chose à sa place.',
+        'La manière compte autant que la somme. Maïmonide écrit que celui qui donne mille pièces d’or avec un visage fermé a perdu son mérite. Et si tu n’as rien sur toi, dit-il, parle avec bonté à celui qui te demande (Lois des dons aux pauvres 10:4-5).'
+      ],
+      ess: 'Garde deux pièces dans ta poche cette semaine, prêtes à l’avance. En les donnant, regarde la personne et dis-lui bonjour.', go: ['g-tsedaka', 'Donner chaque vendredi'],
+      m: 'Ouvre la main, et lève les yeux.' },
   src: { ref: 'Pirké Avot 1:2', txt: 'Le monde repose sur trois choses : la Torah, le service et les actes de bonté.' },
   defi: 'Avant ce Chabbat, donne quelque chose, même une petite somme, à une cause qui te touche.',
   q: 'Qui, autour de toi, aurait besoin d’un geste de ‘hessed cette semaine ?',
   quiz: { q: 'Que signifie la racine du mot « tsedaka » ?', o: ['La pitié', 'La justice', 'Le don'], r: 1,
     x: 'Tsedek, la justice.' } },
 /* ───────── HISTOIRE ET IDENTITÉ ───────── */
-{ id: 'abraham-moise', p: 'histoire', t: 'D’Abraham à Moïse', d: 6,
+{ id: 'abraham-moise', p: 'histoire', t: 'Partir sans connaître l’adresse', d: 4,
   k: 'L’histoire juive commence par un homme qui quitte tout, et devient un peuple qui reçoit la Torah.',
   e: [
     `<b>Abraham</b> entend l’appel : « Va pour toi, quitte ton pays, ta patrie et la maison de ton père » (Béréchit 12:1). Il découvre le D.ieu unique dans un monde idolâtre. Avec <b>Isaac</b> et <b>Jacob</b>, ce sont les patriarches ; Sarah, Rebecca, Rachel et Léa, les matriarches.`,
@@ -549,12 +700,23 @@ export const LECONS = [
   h: { t: `Le chevreau assoiffé`, s: `Midrach, Chemot Rabba 2:2`,
     x: `Moïse gardait le troupeau de son beau-père quand un chevreau s’échappa. Il le suivit jusqu’à un point d’eau où l’animal s’arrêta pour boire. « Je ne savais pas que tu courais parce que tu avais soif, lui dit-il. Tu dois être fatigué. » Il le prit sur ses épaules et le ramena. D.ieu dit alors : « Tu as eu de la compassion pour conduire le troupeau d’un homme. Tu conduiras le Mien. » Avant le buisson ardent, il y a eu ce geste que personne ne regardait.` },
   loin: `La tradition situe Abraham vers le XVIIIᵉ siècle avant l’ère commune et le don de la Torah en l’an 2448 du calendrier hébraïque. Selon le Midrach, Abraham aurait brisé les idoles de son père Téra’h (Béréchit Rabba 38:13).`,
+  v: {
+      sc: [
+        'Les cartons sont fermés. Tu fais un dernier tour de l’appartement, et dans une pièce vide ta voix résonne. Tu sais ce que tu quittes. Tu connais beaucoup moins ce qui t’attend.'
+      ],
+      pq: [
+        'L’histoire juive commence par un départ de ce genre. « Quitte ton pays, ta patrie et la maison de ton père, vers le pays que Je te montrerai » (Béréchit 12:1). Il manque un renseignement important : lequel ? Rachi l’a remarqué. D.ieu ne le révèle pas tout de suite, dit-il, pour qu’Abraham y tienne davantage.',
+        'Abraham part. De cette famille naissent douze tribus, qui descendent en Égypte et y deviennent esclaves. Des générations plus tard, D.ieu appelle <b>Moïse</b> pour les en sortir, et Moïse commence par refuser : « Je ne suis pas un homme de paroles » (Chemot 4:10).',
+        'L’un part sans adresse, l’autre se croit incapable. C’est pourtant ainsi que l’on arrive au Sinaï, où tout un peuple reçoit la Torah.'
+      ],
+      ess: 'Dans ta famille, quelqu’un est parti un jour sans savoir où il arriverait. Trouve son prénom, et écris trois lignes sur son départ.', go: ['carnet', 'Ouvrir le carnet de famille'],
+      m: 'Abraham ne connaissait pas l’adresse. Il est parti quand même.' },
   src: { ref: 'Béréchit (Genèse) 12:1-2', txt: 'Va pour toi, quitte ton pays… et je ferai de toi une grande nation, et tu seras une bénédiction.' },
   defi: 'Lis Béréchit 12. Écris ce que l’appel « Lekh lekha » t’inspire.',
   q: 'De quoi aurais-tu besoin de te détacher pour avancer dans ton chemin ?',
   quiz: { q: 'Combien de tribus composent le peuple d’Israël ?', o: ['7', '10', '12'], r: 2,
     x: 'Les douze fils de Jacob.' } },
-{ id: 'exils', p: 'histoire', t: 'Exils et retours', d: 6,
+{ id: 'exils', p: 'histoire', t: 'Ce qui tient dans une valise', d: 4,
   k: 'Deux Temples détruits, deux mille ans d’exil, et un peuple qui ne s’est jamais dissous.',
   e: [
     `Le roi <b>Salomon</b> construit le <b>Premier Temple</b> à Jérusalem. Il est détruit par les Babyloniens en 586 avant l’ère commune ; le peuple est exilé, puis revient soixante-dix ans plus tard.`,
@@ -579,12 +741,23 @@ export const LECONS = [
   h: { t: `Le rire de Rabbi Akiva`, s: `Talmud, Makot 24b`,
     x: `Quatre sages montent à Jérusalem après la destruction. Sur le mont du Temple, ils voient un renard sortir de l’endroit le plus saint. Trois d’entre eux pleurent. Rabbi Akiva rit. « Pourquoi ris-tu ? — Les prophètes ont annoncé la ruine, et ils ont annoncé le retour. Tant que la première prophétie ne s’était pas accomplie, je pouvais craindre pour la seconde. Maintenant, je sais qu’elle s’accomplira. » Ils lui dirent : « Akiva, tu nous as consolés. Akiva, tu nous as consolés. »` },
   loin: `Le Talmud (Yoma 9b) attribue la destruction du Second Temple à la « haine gratuite » (sinat ‘hinam) entre juifs. Rav Kook disait que la reconstruction viendrait par « l’amour gratuit » (ahavat ‘hinam).`,
+  v: {
+      sc: [
+        'Chez tes grands-parents, il y avait une valise en haut d’une armoire. On n’y touchait pas. Dedans, des photos, un livre de prières au dos recollé, et la clé d’une maison qui n’était plus à eux.'
+      ],
+      pq: [
+        'En l’an 70, les Romains assiègent Jérusalem. Un maître, Rabban Yo’hanan ben Zakaï, réussit à parler à celui qui va devenir empereur, qui lui accorde une demande. La ville est presque perdue. Il répond : « Donne-moi Yavné et ses Sages » (Guittin 56b). Une petite ville, et des gens pour enseigner.',
+        'Le Temple est détruit. Mais une école voyage, et un calendrier aussi. Pendant près de deux mille ans, de Bagdad à Tunis et de Troyes à Vilna, on a lu la même paracha et jeûné le même jour de <b>Ticha Beav</b>, en souvenir de Jérusalem.',
+        'Ces siècles ont connu des massacres et des expulsions. On y a aussi écrit des poèmes, soigné des malades, élevé des enfants. En 1948, un État juif renaît sur la terre d’Israël. Et quelque part, quelqu’un des tiens a fermé une valise en choisissant ce qu’il y mettait.'
+      ],
+      ess: 'Pose cette question à la personne la plus âgée de ta famille : « Quand vous êtes partis, qu’avez-vous emporté ? »', go: ['carnet', 'Garder sa réponse dans le carnet de famille'],
+      m: 'Une école tient dans une valise. Un palais, non.' },
   src: { ref: 'Tehilim (Psaumes) 137:5', txt: 'Si je t’oublie, Jérusalem, que ma droite m’oublie.' },
   defi: 'Cherche d’où vient ta famille (pays, ville). Note-le dans ton journal.',
   q: 'Qu’est-ce qui, à ton avis, a permis au peuple juif de survivre si longtemps ?',
   quiz: { q: 'Quel jour commémore la destruction des deux Temples ?', o: ['Yom Kippour', 'Ticha Beav', 'Pourim'], r: 1,
     x: 'Le 9 Av, Ticha Beav.' } },
-{ id: 'sefarades-ashkenazes', p: 'histoire', t: 'Séfarades, ashkénazes, et la France', d: 6,
+{ id: 'sefarades-ashkenazes', p: 'histoire', t: '« Vous mangez du riz à Pessa’h ? »', d: 4,
   k: 'Un seul peuple, des traditions multiples : chacune est un trésor.',
   e: [
     `Les <b>séfarades</b> (de Sefarad, l’Espagne) descendent des juifs d’Espagne et du Portugal, expulsés en <b>1492</b>, et se rattachent souvent aux communautés d’Afrique du Nord et du pourtour méditerranéen. Les <b>ashkénazes</b> (d’Ashkenaz, l’Allemagne) viennent d’Europe centrale et de l’Est. Il existe aussi les juifs mizra’him (Moyen-Orient), yéménites, éthiopiens…`,
@@ -609,13 +782,24 @@ export const LECONS = [
   h: { t: `D’Allemagne à Tolède`, s: `Repère historique, XIVᵉ-XVIᵉ siècles`,
     x: `Vers 1300, Rabbi Acher ben Ye’hiel, grand maître ashkénaze, fuit l’Allemagne et ses persécutions. Il traverse l’Europe avec sa famille et devient rabbin de Tolède, au cœur du monde séfarade. Son fils Yaakov y écrit un code de lois, le Tour, qui fait dialoguer les deux traditions. Deux siècles plus tard, Rabbi Yossef Karo bâtit le Choulhan Aroukh sur le plan de ce livre. Le code que tous les juifs partagent aujourd’hui doit donc beaucoup à un réfugié accueilli par une communauté différente de la sienne.` },
   loin: `Pendant la Shoah, près de 76 000 juifs ont été déportés depuis la France ; environ six millions de juifs ont été assassinés en Europe. Le souvenir est une mitsva : « Souviens-toi » (Zakhor) revient sans cesse dans la Torah.`,
+  v: {
+      sc: [
+        'Premier Séder dans l’autre famille. On apporte un grand plat de riz, et tu restes la fourchette en l’air. « Vous mangez du riz à Pessa’h ? » Toute la table te regarde. « Pas vous ? »'
+      ],
+      pq: [
+        'Ouvre le Choulhan Aroukh, le grand code de la loi juive. Rabbi Yossef Karo, un séfarade, écrit que le riz est permis à Pessa’h. Juste après, sur la même page, Rabbi Moché Isserlès, de Cracovie, note que l’usage ashkénaze est de s’en abstenir, et qu’il ne faut pas le changer (Ora’h ‘Haïm 453:1). Personne n’a effacé l’autre. Et certaines familles séfarades s’en abstiennent aussi.',
+        'Les <b>séfarades</b> viennent d’Espagne et du Portugal, et on leur rattache souvent les juifs d’Afrique du Nord et d’Orient. Les <b>ashkénazes</b> viennent d’Allemagne et d’Europe de l’Est. La Torah est la même. Les mélodies, les plats et certaines règles changent, parfois d’une ville à l’autre.',
+        'La coutume est prise au sérieux. Le Talmud l’appuie sur un verset : « N’abandonne pas l’enseignement de ta mère » (Pessa’him 50b). Et quand deux coutumes se marient, on en parle avec un rav.'
+      ],
+      ess: 'Demande à tes parents, ou à ceux de l’autre famille, une chose que l’on fait « chez nous » et pas ailleurs. Demande aussi de qui on la tient.', go: ['carnet', 'Ouvrir le carnet de famille'],
+      m: 'Une seule Torah, et plusieurs façons de mettre la table.' },
   src: { ref: 'Devarim (Deutéronome) 32:7', txt: 'Souviens-toi des jours d’autrefois, considère les années de génération en génération ; interroge ton père, il te le dira.' },
   defi: 'Demande à un aîné une recette, une chanson ou une coutume familiale, et note-la dans ton journal.',
   q: 'De quelle tradition viens-tu ? Que sais-tu d’elle ?',
   quiz: { q: 'En quelle année les juifs de France sont-ils devenus citoyens à part entière ?', o: ['1492', '1791', '1905'], r: 1,
     x: 'L’émancipation de 1791, pendant la Révolution.' } },
 /* ───────── LES GRANDES QUESTIONS ───────── */
-{ id: 'naasse', p: 'pensee', t: 'Faire avant de comprendre ?', d: 6,
+{ id: 'naasse', p: 'pensee', t: 'Commencer sans certitude', d: 4,
   k: '« Nous ferons et nous comprendrons » : dans le judaïsme, la compréhension naît aussi de l’expérience.',
   e: [
     `Au Sinaï, le peuple répond : <b>« Naassé venichma »</b>, « nous ferons et nous comprendrons » (Chemot 24:7). L’ordre est étonnant : agir d’abord, comprendre ensuite.`,
@@ -640,6 +824,17 @@ export const LECONS = [
   h: { t: `Le peuple pressé`, s: `Talmud, Chabbat 88a-b`,
     x: `Un homme voit Rava plongé dans l’étude au point de ne pas remarquer qu’il s’est blessé les doigts. « Peuple précipité ! se moque-t-il. Au Sinaï déjà, vous avez mis votre bouche avant vos oreilles. Il fallait d’abord écouter ; si vous en étiez capables, vous acceptiez, sinon non. » Rava lui répond : « Nous marchons avec un cœur entier, et il est écrit de nous : l’intégrité des justes les guidera. » Celui qui aime fait confiance avant d’avoir lu toutes les clauses.` },
   loin: `Le Talmud (Chabbat 88a) raconte que lorsque le peuple dit « nous ferons » avant « nous comprendrons », des anges vinrent poser deux couronnes sur chaque juif : l’une pour « nous ferons », l’autre pour « nous comprendrons ».`,
+  v: {
+      sc: [
+        'Vendredi, cinq minutes avant l’heure. Tu tiens la boîte d’allumettes, et une question t’arrête : est-ce que j’y crois ? Et si je ne sais pas, est-ce que je joue la comédie ?'
+      ],
+      pq: [
+        'Au pied du Sinaï, le peuple a répondu dans un ordre surprenant : « Nous ferons et nous comprendrons » (Chemot 24:7). Faire vient en premier. Certaines choses se comprennent de l’intérieur, comme on apprend à nager dans l’eau.',
+        'Le Talmud est très réaliste sur ce point. Que l’on s’occupe de Torah et de mitsvot même sans la bonne intention, dit-il, car à force de le faire, on finit par le faire pour de bon (Pessa’him 50b).',
+        '« Nous comprendrons » fait pourtant partie de la phrase. Personne ne te demande de ranger tes questions. Garde-les, et allume pendant qu’elles sont là.'
+      ],
+      ess: 'Choisis un geste et fais-le quatre semaines de suite. Chaque fois, note une ligne : ce que tu as ressenti, même si c’est « rien ».', go: ['journal', 'Ouvrir mon journal'],
+      m: 'On peut allumer une bougie avec un doute dans l’autre main.' },
   src: { ref: 'Chemot (Exode) 24:7', txt: 'Tout ce que l’Éternel a dit, nous le ferons et nous le comprendrons.' },
   defi: 'Choisis une pratique et essaie-la pendant un mois avant de la juger.',
   q: 'Y a-t-il quelque chose dans ta vie que tu n’as compris qu’après l’avoir vécu ?',
@@ -670,7 +865,7 @@ export const LECONS = [
   h: { t: `Je ferai le reste du chemin`, s: `Pessikta Rabbati 44, sur Malakhi 3:7`,
     x: `Un prince s’était éloigné de son père, à cent jours de marche. Ses amis lui disaient : « Retourne chez ton père. — Je ne peux pas. » Le roi lui fit alors porter ce message : « Avance autant que tu le peux, selon tes forces. Le reste du chemin, c’est moi qui viendrai jusqu’à toi. » Ainsi, conclut le Midrach, D.ieu dit à Israël : « Revenez vers Moi, et Je reviendrai vers vous. »` },
   loin: `Les quarante jours entre Roch ‘Hodech Eloul et Yom Kippour sont consacrés à la techouva ; on sonne le chofar chaque matin d’Eloul. Mais la techouva est possible à tout moment de l’année.`,
-    v: {
+  v: {
       sc: [
         'Tu es à la synagogue, pour la première fois depuis longtemps. Tout le monde se lève, tu te lèves avec un temps de retard. Tout le monde tourne la page, tu cherches encore la bonne. Tu te dis que cela se voit.',
         'Et une petite voix ajoute : de quel droit reviens-tu, après toutes ces années sans rien faire ?'
@@ -688,7 +883,7 @@ export const LECONS = [
   q: 'Vers quoi as-tu envie de revenir ?',
   quiz: { q: 'Que signifie littéralement « techouva » ?', o: ['La punition', 'Le retour', 'Le pardon'], r: 1,
     x: 'Techouva vient de « chouv », revenir.' } },
-{ id: 'libre-arbitre', p: 'pensee', t: 'Libre, vraiment ?', d: 6,
+{ id: 'libre-arbitre', p: 'pensee', t: '« Je suis comme ça »', d: 4,
   k: '« Tout est prévu, et la liberté est donnée » : le judaïsme tient ensemble les deux.',
   e: [
     `Rabbi Akiva enseigne : <b>« Tout est prévu, et la liberté est donnée »</b> (Pirké Avot 3:15). D.ieu sait tout, et pourtant l’homme choisit vraiment.`,
@@ -713,13 +908,24 @@ export const LECONS = [
   h: { t: `« Elle n’est pas dans les cieux »`, s: `Talmud, Baba Metsia 59b`,
     x: `Rabbi Éliézer est seul contre tous. Il appelle des signes à son secours : un caroubier se déracine, un ruisseau remonte son cours, et une voix céleste lui donne raison. Rabbi Yehochoua se lève et cite la Torah : « Elle n’est pas dans les cieux. » La décision revient désormais aux hommes qui étudient et délibèrent. Que fit D.ieu à ce moment-là ? Il sourit, raconte le Talmud, et dit : « Mes enfants M’ont vaincu, Mes enfants M’ont vaincu. »` },
   loin: `Le Talmud (Berakhot 33b) dit : « Tout est entre les mains du Ciel, sauf la crainte du Ciel. » Notre relation à D.ieu est la seule chose qui nous appartienne entièrement.`,
+  v: {
+      sc: [
+        'Il est 8 h 10, il manque une chaussure, et tu cries. Dans ta voix, tu reconnais celle d’un de tes parents. L’enfant se tait. Plus tard, tu te dis : « Je suis comme ça. Chez nous, on crie. »'
+      ],
+      pq: [
+        'La Torah raconte la première colère d’un frère contre un autre. Avant le drame, D.ieu prévient Caïn : la faute est tapie à ta porte, « mais toi, tu peux la dominer » (Béréchit 4:7). Il ne lui reproche pas de sentir la colère. Il lui dit que la suite n’est pas écrite.',
+        'Maïmonide en fait un pilier. Personne n’est destiné à être bon ou cruel, généreux ou avare. Chacun penche vers le chemin qu’il choisit (Lois de la techouva 5:1-2).',
+        'Tu n’as pas choisi la maison où tu as grandi, ni ton caractère, ni ta fatigue de ce matin. Il reste un petit espace entre ce qui t’arrive et ce que tu réponds. La Torah te parle à cet endroit-là : « Choisis la vie » (Devarim 30:19).'
+      ],
+      ess: 'Repère le moment où tu cries le plus souvent. Demain, à ce moment-là, respire trois fois avant de parler. Et si cela part quand même, reviens t’excuser. Cela aussi, c’est choisir.',
+      m: 'On ne choisit pas ce qu’on a reçu. On choisit ce qu’on en transmet.' },
   src: { ref: 'Devarim (Deutéronome) 30:19', txt: 'J’ai placé devant toi la vie et la mort, la bénédiction et la malédiction : choisis la vie.' },
   defi: 'Ce soir, note un choix que tu as fait librement aujourd’hui.',
   q: 'Qu’est-ce qui te semble « déjà écrit » dans ta vie, et que tu pourrais choisir autrement ?',
   quiz: { q: 'Qui a dit « Tout est prévu, et la liberté est donnée » ?', o: ['Hillel', 'Rabbi Akiva', 'Maïmonide'], r: 1,
     x: 'Rabbi Akiva, Pirké Avot 3:15.' } },
 /* ───────── LEÇONS AJOUTÉES EN V2 ───────── */
-{ id: 'image', p: 'fond', t: 'Créé à l’image de D.ieu', d: 6,
+{ id: 'image', p: 'fond', t: 'Devant le miroir', d: 4,
   k: 'Avant d’être juif, croyant ou pratiquant, chaque être humain porte une dignité que rien n’efface.',
   e: [
     `Dès son premier chapitre, la Torah affirme : « D.ieu créa l’homme à Son image » (Béréchit 1:27). Le verset ne parle pas encore d’Israël. Il parle de <b>tout être humain</b>, homme et femme.`,
@@ -744,12 +950,23 @@ export const LECONS = [
   h: { t: `Va le dire à l’Artisan`, s: `Talmud, Taanit 20a-b`,
     x: `Rabbi Elazar rentre chez lui, très fier d’avoir beaucoup étudié. Il croise un homme au visage ingrat qui le salue. Au lieu de répondre, il lance : « Que tu es laid ! Tous les gens de ta ville sont-ils comme toi ? — Je ne sais pas, dit l’homme. Mais va dire à l’Artisan qui m’a fait : comme il est laid, l’objet que Tu as fabriqué. » Rabbi Elazar descend de son âne, se prosterne et demande pardon. Il marcha longtemps derrière lui avant de l’obtenir. Depuis, il enseignait : « Sois toujours souple comme le roseau. »` },
   loin: `Rabbi Akiva enseigne : « L’homme est aimé, car il a été créé à l’image ; un amour plus grand encore, c’est qu’il lui a été donné de le savoir » (Pirké Avot 3:14). Le Talmud dit aussi que le respect dû aux êtres humains est si grand qu’il peut repousser certains interdits (Berakhot 19b).`,
+  v: {
+      sc: [
+        'La salle de bains, le soir, sous une lumière sans pitié. Tu te regardes et tu te dis une phrase que tu n’oserais dire à personne. Tu la dis souvent, sans plus l’entendre.'
+      ],
+      pq: [
+        '« D.ieu créa l’homme à Son image » (Béréchit 1:27). Le verset vient avant Abraham et avant toutes les mitsvot. Il concerne chaque être humain, et tu en fais partie.',
+        'Comme D.ieu n’a pas de corps, cette image n’est pas dans tes traits. Maïmonide la voit dans la capacité de comprendre. Mais les Sages ont aussi pensé aux visages. Un homme frappe cent pièces avec un seul moule, et elles sont toutes pareilles. D.ieu, Lui, a frappé tous les humains avec le moule du premier homme, et aucun ne ressemble à l’autre (Michna Sanhédrin 4:5).',
+        'La Michna en tire une phrase à dire à voix haute : « Le monde a été créé pour moi. » Ton voisin peut la dire aussi. Voilà pourquoi on fait attention à la façon dont on parle à quelqu’un, et à soi.'
+      ],
+      ess: 'Demain, demande son prénom à une personne que tu croises tous les jours. Et ce soir, devant le miroir, parle-toi comme tu lui parlerais.',
+      m: 'Un seul moule, des milliards de visages, et aucun en double.' },
   src: { ref: 'Michna Sanhédrin 4:5', txt: 'C’est pourquoi chacun doit dire : le monde a été créé pour moi.' },
   defi: 'Salue par son prénom une personne que tu vois souvent sans jamais lui parler. Si tu ne le connais pas, demande-le.',
   q: 'Qu’est-ce que tu apportes au monde, et que personne d’autre ne peut apporter à ta place ?',
   quiz: { q: 'Selon Maïmonide, que désigne « l’image de D.ieu » en l’homme ?', o: ['Son apparence', 'Son intelligence', 'Sa force'], r: 1,
     x: 'D.ieu n’a pas de corps : l’image désigne la capacité de connaître (Guide des égarés I, 1).' } },
-{ id: 'havrouta', p: 'torah', t: 'Étudier à deux', d: 6,
+{ id: 'havrouta', p: 'torah', t: 'Quelqu’un qui te contredit', d: 4,
   k: 'Dans le judaïsme, on étudie rarement seul : la vérité se cherche à voix haute, face à quelqu’un.',
   e: [
     `Entre dans une maison d’étude : ce n’est pas une bibliothèque silencieuse. Les gens sont deux par deux, ils lisent, s’interrompent, se contredisent. Ce partenaire d’étude s’appelle une <b>‘havrouta</b>, de la racine « ‘haver », ami.`,
@@ -774,12 +991,23 @@ export const LECONS = [
   h: { t: `Quatre cents fois`, s: `Talmud, Erouvin 54b`,
     x: `Rabbi Perida avait un élève à qui il devait répéter chaque leçon quatre cents fois. Un jour, on vint annoncer au maître qu’on l’attendait pour une affaire importante. Il enseigna quatre cents fois, mais l’élève ne comprit pas. « Qu’y a-t-il de différent aujourd’hui ? — Depuis qu’on vous a appelé, je me disais à chaque instant : il va se lever, il va partir. — Écoute bien, dit Rabbi Perida. Je ne partirai pas avant que tu aies compris. » Et il recommença, quatre cents fois. On apprend mieux quand on sait que l’autre va rester.` },
   loin: `L’étude d’une page de Talmud par jour, le <i>Daf Yomi</i>, a été lancée en 1923 par Rabbi Meïr Shapiro. Le cycle complet dure environ sept ans et demi, et des milliers de personnes étudient la même page le même jour.`,
+  v: {
+      sc: [
+        'Le dîner est fini depuis une heure. Vous êtes encore deux sur le trottoir, à discuter, manteau fermé. « Non, je ne suis pas d’accord. » Tu rentres tard, et tu n’as plus sommeil du tout.'
+      ],
+      pq: [
+        'Rabbi Yo’hanan avait un ami qui le contredisait sans arrêt, Rech Lakich. À sa mort, on lui a trouvé un nouveau compagnon d’étude, qui lui donnait toujours raison. Il en était inconsolable. « Rech Lakich me faisait vingt-quatre objections, je lui donnais vingt-quatre réponses, et l’étude grandissait » (Baba Metsia 84a).',
+        'On étudie donc à deux. Ce compagnon s’appelle une <b>‘havrouta</b>, de la même racine que « ami ». On lit à voix haute, on s’arrête, on n’est pas d’accord, on relit.',
+        'Il y a une façon de le faire. Si la loi suit presque toujours l’école de Hillel, c’est parce que ses élèves étaient doux, et qu’ils citaient l’avis des autres avant le leur (Erouvin 13b).'
+      ],
+      ess: 'Envoie la question de la paracha à quelqu’un qui n’est pas souvent de ton avis. Proposez-vous vingt minutes, au téléphone ou autour d’un café. Avant de répondre, redis ce que l’autre a dit.', go: ['paracha', 'La question de la semaine'],
+      m: 'Un ami peut te dire non et rester sur le trottoir avec toi.' },
   src: { ref: 'Pirké Avot 1:6', txt: 'Fais-toi un maître, acquiers-toi un ami, et juge tout homme favorablement.' },
   defi: 'Envoie une question de cette leçon à un ami, et demande-lui ce qu’il en pense.',
   q: 'Qui, dans ta vie, te fait réfléchir en te contredisant ?',
   quiz: { q: 'Pourquoi la loi suit-elle le plus souvent l’école de Hillel, selon le Talmud ?', o: ['Elle était plus nombreuse', 'Elle était plus ancienne', 'Elle citait d’abord l’avis de l’autre'], r: 2,
     x: 'Ses élèves étaient bienveillants et enseignaient l’avis de Chamaï avant le leur (Erouvin 13b).' } },
-{ id: 'vendredi-soir', p: 'temps', t: 'Le vendredi soir, pas à pas', d: 7,
+{ id: 'vendredi-soir', p: 'temps', t: 'Ta première table de Chabbat', d: 4,
   k: 'Tu es invité à une table de Chabbat, ou tu en prépares une : voici ce qui se passe, et pourquoi.',
   e: [
     `<b>Avant le coucher du soleil</b>, on allume les bougies. À la synagogue, on accueille le Chabbat en chantant <i>Lekha Dodi</i>, « Viens, mon bien-aimé », comme on irait au-devant d’une fiancée.`,
@@ -804,12 +1032,24 @@ export const LECONS = [
   h: { t: `Deux bouquets de myrte`, s: `Talmud, Chabbat 33b`,
     x: `Rabbi Chimon bar Yo’haï a passé des années caché dans une grotte. À sa sortie, il peine à supporter un monde où l’on s’occupe de choses ordinaires. Un vendredi au crépuscule, il voit un vieil homme courir avec deux bouquets de myrte. « Pour quoi faire ? — Pour honorer le Chabbat. — Un seul ne suffit pas ? — L’un pour Souviens-toi, l’autre pour Garde. » Rabbi Chimon dit alors à son fils : « Vois comme les mitsvot sont chères à Israël. » Et leur esprit s’apaisa. Un vieil homme pressé, des fleurs à la main, les avait réconciliés avec le monde.` },
   loin: `L’ordre et les textes varient. Certaines familles séfarades disent le Kiddouch debout, d’autres assises ; certaines trempent le pain dans le sel trois fois ; les mélodies changent d’une ville à l’autre. Observe, et suis la coutume de la maison où tu es.`,
+  v: {
+      sc: [
+        'Tu es dans l’entrée, un bouquet à la main. On t’a dit de venir avant l’allumage. Derrière la porte, tu entends des enfants et des couverts.',
+        'Tu te demandes s’il faut serrer la main, où t’asseoir, et à quel moment tout le monde va voir que tu ne connais pas les chansons.'
+      ],
+      pq: [
+        'Voici ce qui va se passer. On chante <i>Chalom Aleikhem</i>, « paix sur vous ». Le Talmud raconte que deux anges raccompagnent chacun de la synagogue. S’ils trouvent une lumière allumée et la table mise, ils souhaitent qu’il en soit ainsi le Chabbat suivant (Chabbat 119b).',
+        'Puis quelqu’un lève une coupe et dit le <b>Kiddouch</b>, car on se souvient du Chabbat « sur le vin » (Pessa’him 106a). On se lave les mains. Là, plus personne ne parle, et personne n’est fâché : on attend le pain. Deux ‘hallot, une bénédiction, et la conversation repart.',
+        'Quant à toi, tu n’es pas de trop. Un Sage disait que recevoir des invités est plus grand encore que se lever tôt pour aller étudier (Chabbat 127a). Tu fais partie de ce qui rend cette table belle.'
+      ],
+      ess: 'Fais savoir à quelqu’un que tu aimerais venir un vendredi soir. Ou invite une personne qui, sinon, dînerait seule.', go: ['vendredi', 'Suivre la soirée étape par étape'],
+      m: 'Tu n’as pas besoin de connaître les chansons. On t’a gardé une chaise.' },
   src: { ref: 'Yéchaya (Isaïe) 58:13', txt: 'Tu appelleras le Chabbat un délice.' },
   defi: 'Fais-toi inviter à un repas de Chabbat, ou invite une personne ce vendredi. Un repas simple suffit.',
   q: 'À quoi ressemblerait ta table de Chabbat idéale ? Qui serait assis autour ?',
   quiz: { q: 'Pourquoi pose-t-on deux ‘hallot sur la table ?', o: ['Une pour chaque bougie', 'En souvenir de la double portion de manne', 'Une pour les invités'], r: 1,
     x: 'Dans le désert, la manne tombait en double le vendredi (Chemot 16:22).' } },
-{ id: 'synagogue', p: 'priere', t: 'Entrer dans une synagogue', d: 7,
+{ id: 'synagogue', p: 'priere', t: 'Le trottoir d’en face', d: 4,
   k: 'La première fois intimide presque tout le monde. Quelques repères suffisent pour se sentir à sa place.',
   e: [
     `En hébreu, la synagogue s’appelle <b>beit knesset</b>, « maison de rassemblement ». Ce n’est donc pas d’abord un lieu où l’on sait prier, mais un lieu où l’on se retrouve.`,
@@ -834,12 +1074,23 @@ export const LECONS = [
   h: { t: `Le sifflet du petit berger`, s: `Récit hassidique (il en existe plusieurs versions)`,
     x: `Un soir de Kippour, dans la synagogue du Baal Chem Tov, un petit berger qui ne savait pas lire écoutait les adultes prier. Bouleversé de ne pouvoir rien dire, il sortit le sifflet qu’il utilisait pour ses bêtes et souffla de toutes ses forces. Son père et les fidèles furent scandalisés. Le Baal Chem Tov, lui, abrégea l’office : « Le souffle de cet enfant a porté nos prières plus haut que tous nos mots. » D.ieu demande le cœur, dit-on à la fin de ce récit.` },
   loin: `L’office du Chabbat matin est plus long (souvent deux à trois heures) et comprend la lecture de la paracha. Arriver en cours de route est courant. Si l’on te propose une montée à la Torah et que tu ne connais pas les bénédictions, elles sont écrites sur un carton, et tu peux aussi décliner.`,
+  v: {
+      sc: [
+        'C’est la troisième fois que tu passes devant. Il y a une grille, un homme avec une oreillette, des familles qui entrent en se saluant. Tu regardes depuis le trottoir d’en face, comme si tu attendais quelqu’un.'
+      ],
+      pq: [
+        'En hébreu, cet endroit s’appelle <b>beit knesset</b>, « maison de rassemblement ». Le nom ne parle pas de savoir prier. Il parle de se retrouver.',
+        'L’homme à l’oreillette est là pour la sécurité, comme partout en France. Appelle avant de venir, prends une pièce d’identité, et dis-lui : « C’est ma première fois. » À l’intérieur, on te prêtera une kippa ou un livre. Dans les synagogues orthodoxes, hommes et femmes sont assis séparément. Le vendredi soir, l’office est court et on y chante beaucoup.',
+        'Tu ne sauras pas à quelle page on en est. Assieds-toi près de quelqu’un d’âgé et demande-lui. Quand les Sages ont cherché ce qui restait du Temple dans l’exil, ils ont pensé à ces salles-là : « un petit sanctuaire » (Meguila 29a).'
+      ],
+      ess: 'Trouve la synagogue la plus proche et appelle cette semaine. Une seule question : « À quelle heure est l’office vendredi, et puis-je venir ? »',
+      m: 'Tout le monde, dans cette salle, a eu une première fois.' },
   src: { ref: 'Béréchit (Genèse) 28:17', txt: 'Ce lieu n’est autre que la maison de D.ieu, et ceci est la porte du ciel.' },
   defi: 'Repère la synagogue la plus proche de chez toi et note l’heure de l’office du vendredi soir.',
   q: 'Qu’est-ce qui te retient, ou te retiendrait, de pousser la porte d’une synagogue ?',
   quiz: { q: 'Que signifie « beit knesset », le nom hébreu de la synagogue ?', o: ['Maison de prière', 'Maison de rassemblement', 'Maison du livre'], r: 1,
     x: '« Beit » : maison ; « knesset » : rassemblement.' } },
-{ id: 'parole', p: 'vivre', t: 'Le pouvoir de la parole', d: 6,
+{ id: 'parole', p: 'vivre', t: 'La capture d’écran', d: 4,
   k: 'Le monde a été créé par la parole ; la nôtre continue de le construire, ou de l’abîmer.',
   e: [
     `La Torah ordonne : « Tu ne colporteras pas » (Vayikra 19:16). La tradition appelle <b>lachon hara</b>, « langue mauvaise », le fait de dire du mal de quelqu’un, <b>même si c’est vrai</b>. Quand c’est faux, c’est de la calomnie, plus grave encore.`,
@@ -864,12 +1115,23 @@ export const LECONS = [
   h: { t: `Le meilleur et le pire morceau`, s: `Midrach, Vayikra Rabba 33:1`,
     x: `Rabban Chimon ben Gamliel demande à son serviteur Tavi : « Va au marché et achète-moi ce qu’il y a de meilleur. » Tavi rapporte de la langue. « Va maintenant m’acheter ce qu’il y a de pire. » Tavi rapporte encore de la langue. « Comment, s’étonne le maître, la même chose pour les deux ? — D’elle vient le bien, et d’elle vient le mal, répond Tavi. Quand elle est bonne, rien n’est meilleur. Quand elle est mauvaise, rien n’est pire. »` },
   loin: `Un récit très populaire compare la médisance à un oreiller de plumes ouvert au vent : on peut regretter, on ne peut plus les ramasser. Les réseaux sociaux ont donné à l’image une force nouvelle : partager, c’est aussi colporter.`,
+  v: {
+      sc: [
+        'Le groupe s’anime d’un coup. Quelqu’un a envoyé une capture d’écran, un message de ta cousine, un peu ridicule. Trois rires, puis quatre. Tout le monde l’a vu, sauf elle. Ton pouce est déjà sur le petit visage qui pleure de rire.'
+      ],
+      pq: [
+        'Le message est vrai, personne n’a menti. C’est justement de cela que parle le <b>lachon hara</b> : dire du mal de quelqu’un, même quand c’est vrai.',
+        'Le Talmud affirme que cette parole en tue trois : celui qui la dit, celui qui l’accepte, et celui dont on parle (Arakhin 15b). Celle dont on rit n’est pas la seule que cela abîme. Celui qui lit et qui rit en sort un peu changé, lui aussi.',
+        'Il existe une exception, et elle est importante. Quand se taire mettrait quelqu’un en danger, il faut parler, à la bonne personne. Le verset qui interdit de colporter continue ainsi : « Ne reste pas inerte devant le sang de ton prochain » (Vayikra 19:16).'
+      ],
+      ess: 'La prochaine capture d’écran, ne réagis pas et ne la fais pas suivre. Écris plutôt à la personne concernée, pour prendre de ses nouvelles.', go: ['g-parole', 'Garder sa langue, le geste'],
+      m: 'Une chose peut être vraie et ne pas avoir besoin de toi pour circuler.' },
   src: { ref: 'Tehilim (Psaumes) 34:13-14', txt: 'Quel est l’homme qui désire la vie ? Garde ta langue du mal.' },
   defi: 'Pendant deux heures aujourd’hui, ne parle d’aucune personne absente, sauf pour en dire du bien.',
   q: 'Quelle parole reçue t’a fait grandir ? L’as-tu déjà dit à la personne ?',
   quiz: { q: 'Dire du mal de quelqu’un quand c’est vrai…', o: ['est permis, puisque c’est vrai', 'reste du lachon hara', 'est permis entre amis'], r: 1,
     x: 'Le lachon hara concerne justement ce qui est vrai ; le faux relève de la calomnie. L’exception : protéger quelqu’un.' } },
-{ id: 'femmes', p: 'histoire', t: 'Celles qui ont tout changé', d: 7,
+{ id: 'femmes', p: 'histoire', t: 'Le prénom au dos de la photo', d: 4,
   k: 'À presque chaque tournant de l’histoire juive, une femme voit avant les autres ce qu’il faut faire.',
   e: [
     `<b>Sarah, Rebecca, Rachel et Léa</b>, les matriarches, orientent le destin de la famille : quand Abraham hésite, D.ieu lui dit « Écoute la voix de Sarah » (Béréchit 21:12). En Égypte, <b>Yokhéved</b> et <b>Myriam</b> sauvent Moïse avec l’aide de la fille de Pharaon.`,
@@ -894,12 +1156,23 @@ export const LECONS = [
   h: { t: `La petite fille qui fit changer son père`, s: `Talmud, Sota 12a`,
     x: `Quand Pharaon ordonne de jeter les garçons dans le fleuve, Amram, homme écouté de tous, se sépare de sa femme : à quoi bon avoir des enfants pour les voir mourir ? Tous l’imitent. Sa fille Myriam lui dit : « Père, ton décret est plus dur que celui de Pharaon. Lui ne vise que les garçons ; toi, tu vises aussi les filles. » Amram l’écoute, retourne auprès de Yokhéved, et tous font de même. De cette réconciliation naîtra Moïse. L’histoire du peuple tient ici à la franchise d’une enfant.` },
   loin: `« C’est par le mérite des femmes justes de cette génération qu’Israël fut délivré d’Égypte » (Sota 11b). Plus tard, on rencontre Brouria, dont le Talmud rapporte l’érudition (Pessa’him 62b), Doña Gracia Nassi, qui aida au XVIᵉ siècle des juifs à fuir l’Inquisition, ou Sarah Schenirer, qui ouvrit en 1917 à Cracovie une école juive pour filles, à l’origine du réseau Beth Yaakov.`,
+  v: {
+      sc: [
+        'Une photo de famille, en noir et blanc, devant une maison blanche. Au dos, quelqu’un a écrit les noms des hommes. « Et elle, à côté, c’est qui ? » On se passe la photo. Personne ne sait plus.'
+      ],
+      pq: [
+        'Au début du livre de l’Exode, le roi d’Égypte ordonne à deux sages-femmes de tuer les garçons qui naissent. Elles désobéissent. La Torah donne leurs noms : <b>Chifra</b> et <b>Poua</b> (Chemot 1:15). Lui reste « le roi d’Égypte », ou « Pharaon ». Son nom à lui, le texte ne le dit jamais.',
+        'Le livre continue avec Yokhéved, qui cache son fils, et Myriam, qui le surveille depuis la rive. Avant et après elles, il y a Sarah, Rebecca, Rachel et Léa, puis Déborah la juge, Ruth, Esther. Le Talmud enseigne que « par le mérite des femmes justes de cette génération, Israël fut délivré d’Égypte » (Sota 11b).',
+        'Dans beaucoup de familles, une femme a tenu le fil. Elle allumait, elle cachait, elle cuisinait la veille. On a oublié d’écrire son nom au dos de la photo.'
+      ],
+      ess: 'Retrouve le prénom d’une arrière-grand-mère. Écris-le au crayon derrière une photo, avec une chose que l’on sait d’elle.', go: ['carnet', 'Ouvrir le carnet de famille'],
+      m: 'La Torah ne nomme pas le roi. Elle nomme les sages-femmes.' },
   src: { ref: 'Esther 4:14', txt: 'Qui sait si ce n’est pas pour un moment comme celui-ci que tu es devenue reine ?' },
   defi: 'Recueille le nom et une anecdote d’une femme de ta famille, et écris-les dans ton journal.',
   q: 'Quelle femme de ton histoire, connue ou inconnue, voudrais-tu honorer ?',
   quiz: { q: 'De quelle femme le Talmud apprend-il comment prier ?', o: ['Déborah', '‘Hanna', 'Ruth'], r: 1,
     x: '‘Hanna, mère du prophète Samuel (Berakhot 31a).' } },
-{ id: 'terre-israel', p: 'histoire', t: 'Une terre dans la prière', d: 6,
+{ id: 'terre-israel', p: 'histoire', t: '« Tu as de la famille là-bas ? »', d: 4,
   k: 'Pendant deux mille ans d’exil, le lien avec la terre d’Israël s’est transmis dans la prière, le calendrier et la table.',
   e: [
     `L’histoire du peuple juif commence par une promesse : « À ta descendance Je donnerai cette terre » (Béréchit 12:7). Les patriarches y vivent, les royaumes de David et de Salomon s’y établissent, les deux Temples s’élèvent à <b>Jérusalem</b>.`,
@@ -924,12 +1197,24 @@ export const LECONS = [
   h: { t: `Le planteur de caroubier`, s: `Talmud, Taanit 23a`,
     x: `‘Honi marchait sur la route quand il vit un homme planter un caroubier. « Dans combien de temps cet arbre donnera-t-il des fruits ? — Dans soixante-dix ans. — Crois-tu que tu vivras encore soixante-dix ans ? » L’homme répondit : « J’ai trouvé le monde avec des caroubiers. Comme mes ancêtres ont planté pour moi, je plante pour mes descendants. » Une terre se transmet ainsi : on y mange les fruits de ceux qu’on n’a pas connus.` },
   loin: `« Hatikva », l’hymne israélien, vient d’un poème de Naftali Herz Imber, écrit à la fin des années 1870. Les juifs portent sur Israël, sa politique et sa place dans la foi, des regards très divers ; cette leçon s’en tient au lien spirituel et historique.`,
+  v: {
+      sc: [
+        'Une alerte sur ton téléphone. Un nom de ville que tu connais. Tu écris à quelqu’un : « Vous allez bien ? » et tu attends les deux petites coches bleues.',
+        'Le lendemain, au bureau, on te demande ton avis sur la situation. Toi, tu pensais à une personne.'
+      ],
+      pq: [
+        'Le lien est plus ancien que l’actualité. Quand un juif prie loin de la terre d’Israël, il dirige son cœur vers elle, et vers Jérusalem (Berakhot 30a). On l’a fait depuis Fès, Varsovie ou Bagdad, pendant des siècles, sans jamais avoir vu ses collines.',
+        'En Espagne, au XIIᵉ siècle, Rabbi Yehouda Halévi écrivait : « Mon cœur est en Orient, et moi à l’extrémité de l’Occident. » Des communautés y vivaient toujours. Depuis 1948, un État juif y existe de nouveau, et près de la moitié des juifs du monde y habitent.',
+        'Cet attachement n’efface pas les questions. Les prophètes en posaient déjà, et de très dures : habiter cette terre oblige à la justice envers l’étranger, l’orphelin et la veuve (Jérémie 7:5-7). On peut aimer, s’inquiéter et ne pas être d’accord, parfois dans la même journée.'
+      ],
+      ess: 'Pense à une personne qui vit là-bas et écris-lui aujourd’hui, un jour où il ne se passe rien. Si tu n’y connais personne, cherche la direction de Jérusalem depuis ta fenêtre.',
+      m: 'On peut habiter ici et avoir le cœur tourné vers là-bas.' },
   src: { ref: 'Tehilim (Psaumes) 126:1', txt: 'Quand l’Éternel ramena les captifs de Sion, nous étions comme des rêveurs.' },
   defi: 'Repère, depuis la pièce où tu es, la direction de Jérusalem.',
   q: 'Que représente la terre d’Israël pour toi : un souvenir, un lieu, une question ?',
   quiz: { q: 'Par quelle phrase conclut-on le Séder de Pessa’h ?', o: ['« Écoute, Israël »', '« L’an prochain à Jérusalem »', '« Paix sur vous »'], r: 1,
     x: 'On la dit aussi à la fin de Yom Kippour.' } },
-{ id: 'souffrance', p: 'pensee', t: 'Pourquoi la souffrance ?', d: 7,
+{ id: 'souffrance', p: 'pensee', t: '« Tout arrive pour une raison »', d: 4,
   k: 'Le judaïsme n’a pas de réponse facile à la douleur. Il a une façon d’être là.',
   e: [
     `C’est la question la plus ancienne. Un livre entier de la Bible, <b>Iyov (Job)</b>, lui est consacré : un homme juste perd tout. Ses amis cherchent des explications et finissent par l’accuser. À la fin, D.ieu leur donne tort (Iyov 42:7).`,
@@ -954,6 +1239,17 @@ export const LECONS = [
   h: { t: `Un pansement à la fois`, s: `Talmud, Sanhédrin 98a`,
     x: `Rabbi Yehochoua ben Lévi demande au prophète Élie où trouver le Messie. « À la porte de la ville, assis parmi les pauvres et les malades. — Et comment le reconnaître ? — Les autres défont tous leurs pansements, puis les refont tous. Lui n’en défait qu’un à la fois, et le refait aussitôt. Il se dit : si l’on m’appelle, je ne dois pas tarder. » Celui qui viendra réparer le monde est lui-même blessé, dit ce récit, et il soigne ses plaies une par une, pour rester disponible aux autres.` },
   loin: `Rabbi Yo’hanan avait lui-même relevé un autre malade juste avant. Pourquoi ne s’est-il pas relevé seul ? « Un prisonnier ne se libère pas lui-même de sa prison », répond le Talmud. Si tu traverses un moment très dur, ne reste pas seul : parle à un proche, à un médecin, à un rav. En France, le 3114 répond gratuitement jour et nuit.`,
+  v: {
+      sc: [
+        'Une personne que tu aimes vient de recevoir une très mauvaise nouvelle. Tu écris un message, tu l’effaces, tu recommences. « Courage. » « Tout arrive pour une raison. » Tu sens que ce n’est pas cela, et tu n’envoies rien.'
+      ],
+      pq: [
+        'Dans le livre de Job, un homme juste perd tout. Ses amis viennent, s’assoient par terre avec lui, et pendant sept jours aucun ne parle, « car ils voyaient combien sa douleur était grande » (Iyov 2:13). Puis ils se mettent à expliquer, et à la fin D.ieu leur donne tort (42:7). La tradition en a gardé une règle : chez un endeuillé, on attend qu’il parle le premier (Moed Katane 28b).',
+        'Nous n’avons pas de réponse. Les Sages l’écrivent eux-mêmes (Pirké Avot 4:15). Mais ils racontent une visite. Rabbi Yo’hanan est malade, et Rabbi ‘Hanina entre. « Tes souffrances te sont-elles chères ? — Ni elles, ni leur récompense. — Donne-moi ta main. » Et il le relève (Berakhot 5b).',
+        'Si c’est toi qui souffres en ce moment, tu n’as aucune leçon à en tirer. Tu peux demander une main, à un proche, à un médecin, à un rav. Le 3114 répond aussi, gratuitement, jour et nuit.'
+      ],
+      ess: 'Envoie un message précis à quelqu’un qui traverse un moment dur. Par exemple : « Je passe jeudi avec un repas. Tu n’as pas à me parler. »', go: ['m-deuil', 'Que faire quand quelqu’un vient de mourir'],
+      m: 'Quand il n’y a pas d’explication, il reste une main.' },
   src: { ref: 'Berakhot 5b', txt: 'Un prisonnier ne se libère pas lui-même de sa prison.' },
   defi: 'Prends des nouvelles d’une personne malade, endeuillée ou isolée. Une visite, un appel ou un message.',
   q: 'Qui t’a tendu la main dans un moment difficile ? Qu’a-t-il fait, concrètement ?',

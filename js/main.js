@@ -30,7 +30,7 @@ const NAV = [['accueil', 'Accueil', 'home'], ['apprendre', 'Apprendre', 'book'],
 const SOUS = { apprendre: ['apprendre', 'paracha', 'alphabet', 'reviser', 'lexique'], vivre: ['vivre', 'vendredi', 'moments', 'benedictions', 'calendrier'], guide: ['guide', 'faq', 'enfant'], moi: ['moi', 'journal', 'carnet', 'favoris', 'reglages'] };
 /* Sans profil ni compte, on peut lire ce qu’on a reçu par lien. Ces pages et ces actions, elles, sont personnelles. */
 const PERSO = new Set(['accueil', 'moi', 'journal', 'carnet', 'favoris', 'reglages', 'reviser', 'bilan']);
-const PERSO_ACTES = new Set(['fini', 'defi-pris', 'defi', 'noter', 'fav', 'adopter', 'tick', 'quitter-geste', 'pg-go', 'pg-fait', 'ecrire', 'sem-fait', 'course', 'souvenir', 'garder-sam']);
+const PERSO_ACTES = new Set(['fini', 'noter', 'fav', 'adopter', 'tick', 'quitter-geste', 'pg-go', 'pg-fait', 'ecrire', 'sem-fait', 'course', 'souvenir', 'garder-sam']);
 const perso = r => PERSO.has(r) || (r === 'guide' && !questions.guideAbsent());
 const NOMS = { apprendre: 'Parcours', vivre: 'Gestes' };
 

@@ -9,7 +9,7 @@ let index;
 const strip = h => h.replace(/<[^>]+>/g, ' ');
 const build = () => index = [
   ['vendredi', 'Ta table du vendredi soir', 'Chabbat', 'kiddouch bougies hamotsi hallot repas imprimer feuille chalom aleikhem enfants'], ['j-6', 'La Havdala, samedi soir', 'Chabbat', 'epices flamme vin hamavdil'], ['j-4', 'La liste pour vendredi', 'Chabbat', 'courses menu invites preparer'], ['carnet', 'Le carnet de famille', 'Moi', 'souvenirs grands-parents prenom plat'],
-  ...indexFamille(), ...LECONS.map(l => ['l-' + l.id, l.t, 'Leçon, ' + PARC[l.p].t, strip([l.k, ...(l.v ? [...l.v.sc, ...l.v.pq, l.v.m] : []), ...l.e, l.a.r, l.a.c, l.a.p, l.h?.t, l.h?.x, l.loin].flat().join(' '))]),
+  ...indexFamille(), ...LECONS.map(l => ['l-' + l.id, l.t, 'Leçon, ' + PARC[l.p].t, strip([l.k, ...l.v.sc, ...l.v.pq, l.v.m, ...l.e, l.a.r, l.a.c, l.a.p, l.h?.t, l.h?.x, l.loin].flat().join(' '))]),
   ...PARCOURS.map(p => ['p-' + p.id, p.t, 'Parcours', p.s]), ...PROGRAMMES.map(p => ['pg-' + p.id, p.t, 'Programme', p.s + ' ' + p.e.map(e => e[0]).join(' ')]), ...GESTES.filter(visible).map(g => ['g-' + g.id, g.t, 'Geste', g.why + ' ' + g.plus + ' ' + g.how.join(' ')]),
   ...FETES.map(f => ['f-' + f.id, f.n, 'Fête', [f.k, ...f.s, ...f.g, f.t].join(' ')]), ...PARACHIOT.map((p, i) => ['par-' + (i + 1), p.n, 'Paracha, ' + p.li, [p.s, p.s2, p.i, p.i2].join(' ')]),
   ...BENEDICTIONS.filter(b => !b.geste).map(b => ['benedictions', b.t, 'Bénédiction', (b.ph || '') + ' ' + (b.n || ''), 'b-' + b.id]), ...FAQ.map(f => ['faq', f.q, 'Question', strip(f.a.join(' '))]), ...LEXIQUE.map(([m, d]) => ['lexique', m, d, ''])

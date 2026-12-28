@@ -1,6 +1,6 @@
 /* LumiJ hors ligne. Réseau d’abord, copie locale si la connexion manque : les mises à jour arrivent sans rien changer ici.
    Si tu ajoutes un fichier, ajoute-le à FICHIERS (tools/verifier.mjs le rappelle). */
-const CACHE = 'lumij-v10';
+const CACHE = 'lumij-v11';
 const FICHIERS = [
   './',
   'manifest.webmanifest',
