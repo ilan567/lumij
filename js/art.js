@@ -2,7 +2,7 @@
 import { photo, PHOTOS } from './photos.js';
 
 /* Pages qui partagent une photo. */
-const PAREIL = { temps: 'chabbat', alphabet: 'torah', histoire: 'jour', priere: 'soir', pensee: 'accueil' };
+const PAREIL = { temps: 'chabbat', alphabet: 'torah', priere: 'soir' };
 /* Couverture d’un parcours, d’un programme ou d’une page : la photo du même nom. */
 export const scene = (id, cls = '', eager = false) => photo(PHOTOS[id] ? id : PAREIL[id] || 'fond', cls, eager);
 /* La photo d’accueil suit l’heure du lieu, puis le vendredi (les ‘hallot) et Chabbat (les bougies). */
