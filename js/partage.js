@@ -12,8 +12,8 @@ async function dessiner(H, ph) {
   const W = 1080, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H;
   await Promise.all([document.fonts.load('700 60px "David Libre"'), document.fonts.load('60px "Suez One"'), document.fonts.load('600 30px Assistant')]).catch(() => {});
   const i = PHOTOS[ph] && await img(`images/${ph}.webp`), k = i && Math.max(W / i.width, H / i.height);
-  x.fillStyle = '#861829'; x.fillRect(0, 0, W, H); if (i) x.drawImage(i, (W - i.width * k) / 2, (H - i.height * k) / 2, i.width * k, i.height * k);
-  x.fillStyle = 'rgba(38,11,9,.62)'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff'; [[0, 20], [28, 4], [40, 12], [60, 4]].forEach(([y, h]) => x.fillRect(0, H - 170 + y, W, h));
+  x.fillStyle = '#3f4a27'; x.fillRect(0, 0, W, H); if (i) x.drawImage(i, (W - i.width * k) / 2, (H - i.height * k) / 2, i.width * k, i.height * k);
+  x.fillStyle = 'rgba(20,22,13,.62)'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff'; [[0, 20], [28, 4], [40, 12], [60, 4]].forEach(([y, h]) => x.fillRect(0, H - 170 + y, W, h));
   x.textAlign = 'center'; x.textBaseline = 'middle';
   let s = 78, ls; do { x.font = `700 ${s}px "David Libre", Georgia, serif`; ls = lignes(x, cur[0].replace(/ ([?!:;»])/g, '\u00a0$1'), W - 200); s -= 3; } while (ls.length * s * 1.36 > H * .44 && s > 34);
   const lh = (s + 3) * 1.3, y0 = H * .37 - (ls.length - 1) * lh / 2; ls.forEach((l, k) => x.fillText(l, W / 2, y0 + k * lh));
