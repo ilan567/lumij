@@ -15,4 +15,4 @@ export const COMPTES = {
   obligatoire: true
 };
 /* Affiché sur la page Confidentialité. À remplir avant d’ouvrir les comptes. */
-export const RESPONSABLE = { nom: '', contact: '' };
+export const RESPONSABLE = { nom: 'Ilan Djian', contact: 'lumij613@gmail.com' };
