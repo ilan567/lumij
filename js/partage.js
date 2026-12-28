@@ -21,7 +21,7 @@ async function dessiner(H, ph) {
   x.globalAlpha = 1; x.font = '50px "Suez One", Georgia, serif'; x.fillText('LumiJ', W / 2, H - 48);
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
-const PH = [['chabbat', 'Bougies'], ['jour', 'Synagogue'], ['soir', 'Kotel'], ['pensee', 'Désert']]; let fmt = 1350, ph = 'chabbat';
+const PH = [['chabbat', 'Bougies'], ['jour', 'Synagogue'], ['soir', 'Kotel'], ['fond', 'Désert']]; let fmt = 1350, ph = 'chabbat';
 async function maj() {
   const d = $('dialog'); if (!d) return; d.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === fmt)); d.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === ph));
   try { blob = await dessiner(fmt, ph); URL.revokeObjectURL(url); url = URL.createObjectURL(blob); const o = $('#pimg'); if (o) { o.src = url; o.hidden = false; } } catch (e) { $('#pimg')?.remove(); }

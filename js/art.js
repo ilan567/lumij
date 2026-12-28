@@ -2,11 +2,11 @@
 import { photo, PHOTOS } from './photos.js';
 
 /* Pages qui partagent une photo. */
-const PAREIL = { temps: 'chabbat', alphabet: 'torah' };
+const PAREIL = { temps: 'chabbat', alphabet: 'torah', histoire: 'jour', priere: 'soir', pensee: 'accueil' };
 /* Couverture d’un parcours, d’un programme ou d’une page : la photo du même nom. */
 export const scene = (id, cls = '', eager = false) => photo(PHOTOS[id] ? id : PAREIL[id] || 'fond', cls, eager);
 /* La photo d’accueil suit l’heure du lieu, puis le vendredi (les ‘hallot) et Chabbat (les bougies). */
-export const vueDuMoment = (phase, chabbat, vendredi) => photo(chabbat ? 'chabbat' : vendredi ? 'vivre' : phase === 'nuit' ? 'soir' : phase, '', true);
+export const vueDuMoment = (phase, chabbat, vendredi) => photo(chabbat ? 'chabbat' : vendredi ? 'vivre' : phase === 'soir' || phase === 'nuit' ? 'soir' : PHOTOS[phase] ? phase : 'jour', '', true);
 
 /* Le signe de LumiJ : un lamed, la plus haute des lettres, celle qui veut dire apprendre. */
 export const signe = () => '<span class="signe" aria-hidden="true">ל</span>';
