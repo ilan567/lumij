@@ -1,10 +1,12 @@
 /* Images et dessins de LumiJ. Les photos sont dans js/photos.js ; ici, le signe, la ménorah et les flammes. */
 import { photo, PHOTOS } from './photos.js';
 
+/* Pages qui partagent une photo. */
+const PAREIL = { temps: 'chabbat', alphabet: 'torah' };
 /* Couverture d’un parcours, d’un programme ou d’une page : la photo du même nom. */
-export const scene = (id, cls = '', eager = false) => photo(PHOTOS[id] ? id : 'fond', cls, eager);
-/* La photo d’accueil suit l’heure du lieu : aube, jour, soir, nuit, et Chabbat. */
-export const vueDuMoment = (phase, chabbat) => photo(chabbat ? 'chabbat' : phase, '', true);
+export const scene = (id, cls = '', eager = false) => photo(PHOTOS[id] ? id : PAREIL[id] || 'fond', cls, eager);
+/* La photo d’accueil suit l’heure du lieu, puis le vendredi (les ‘hallot) et Chabbat (les bougies). */
+export const vueDuMoment = (phase, chabbat, vendredi) => photo(chabbat ? 'chabbat' : vendredi ? 'vivre' : phase === 'nuit' ? 'soir' : phase, '', true);
 
 /* Le signe de LumiJ : un lamed, la plus haute des lettres, celle qui veut dire apprendre. */
 export const signe = () => '<span class="signe" aria-hidden="true">ל</span>';
@@ -19,5 +21,6 @@ export function menorah(branches, { pick = true } = {}) {
     ${branches.map((b, i) => { const x = cx + (i - 3) * pas, f = b.p > 0 ? .62 + b.p * .38 : 0; return `<g class="br"${pick ? ` tabindex="0" role="button" data-a="branche" data-id="${b.id}"` : ''} aria-label="${b.t} : ${Math.round(b.p * 100)} %"><rect x="${x - 29}" y="0" width="58" height="150" fill="transparent"/><path class="cup" d="M${x - 17} ${top - 10}H${x + 17}" stroke="#fff" stroke-width="7"/>${f ? `<g transform="translate(${x} ${top - 18}) scale(${f})"><path class="flame" d="M0-74C10-52 21-42 21-22A21 22 0 0 1-21-22C-21-40-6-50 0-74Z" fill="#ffc940"/></g>` : `<path d="M${x} ${top - 14}V${top - 28}" stroke="#aab4ff" stroke-width="3"/>`}</g>`; }).join('')}</svg>`;
 }
 
+export const lettre = he => [...he].find(c => /[א-ת]/.test(c)) || 'ל';
 /* Vignette d’une fête : sa photo, ou la première lettre de son nom. */
-export const embleme = (id, he = '', cls = 'petit') => PHOTOS['f-' + id] ? photo('f-' + id, 'emb ' + cls) : `<span class="emb lettre" aria-hidden="true">${[...he].find(c => /[א-ת]/.test(c)) || 'ל'}</span>`;
+export const embleme = (id, he = '', cls = 'petit') => PHOTOS['f-' + id] ? photo('f-' + id, 'emb ' + cls) : `<span class="emb lettre" aria-hidden="true">${lettre(he)}</span>`;

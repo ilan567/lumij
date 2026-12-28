@@ -1,6 +1,6 @@
 /* Une citation transformée en image, prête pour une publication ou une story. */
-import { $, esc, moment } from './lib.js';
-import { LECON, ville } from './store.js';
+import { $, esc } from './lib.js';
+import { LECON } from './store.js';
 import { open, closeBtn, ic, toast, inFrame } from './ui.js';
 import { PHOTOS } from './photos.js';
 import { lumiere } from './vues/accueil.js';
@@ -21,13 +21,13 @@ async function dessiner(H, ph) {
   x.globalAlpha = 1; x.font = '50px "Suez One", Georgia, serif'; x.fillText('LumiJ', W / 2, H - 48);
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
-const PH = [['aube', 'Aube'], ['jour', 'Jour'], ['soir', 'Soir'], ['nuit', 'Nuit']]; let fmt = 1350, ph = 'soir';
+const PH = [['chabbat', 'Bougies'], ['jour', 'Synagogue'], ['soir', 'Kotel'], ['pensee', 'Désert']]; let fmt = 1350, ph = 'chabbat';
 async function maj() {
   const d = $('dialog'); if (!d) return; d.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === fmt)); d.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === ph));
   try { blob = await dessiner(fmt, ph); URL.revokeObjectURL(url); url = URL.createObjectURL(blob); const o = $('#pimg'); if (o) { o.src = url; o.hidden = false; } } catch (e) { $('#pimg')?.remove(); }
 }
 export function partager(el) {
-  const l = LECON[el.dataset.id]; cur = l ? [l.src.txt, l.src.ref] : lumiere(); ph = moment(ville()); 
+  const l = LECON[el.dataset.id]; cur = l ? [l.src.txt, l.src.ref] : lumiere(); 
   const f = () => new File([blob], 'lumij.png', { type: 'image/png' }), peut = !inFrame && navigator.canShare?.({ files: [new File([''], 'a.png', { type: 'image/png' })] });
   const d = open(`<div class="in">${closeBtn}<h2>Partager</h2><img id="pimg" hidden alt="${esc(cur[0])}" style="display:block;max-height:min(420px,46dvh);max-width:100%;margin:0 auto 18px;border-radius:3px">
     <div class="chips" style="justify-content:center;margin-bottom:10px">${[[1350, 'Publication'], [1920, 'Story']].map(([v, n]) => `<button class="chip" data-f="${v}">${n}</button>`).join('')}</div><div class="chips" style="justify-content:center;margin-bottom:20px">${PH.map(([v, n]) => `<button class="chip" data-p="${v}">${n}</button>`).join('')}</div>

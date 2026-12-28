@@ -15,9 +15,10 @@ import * as questions from './vues/questions.js';
 import * as moi from './vues/moi.js';
 import * as programmes from './vues/programmes.js';
 import * as cpt from './vues/compte.js';
+import * as credits from './vues/credits.js';
 import * as pas from './vues/premier-pas.js';
 
-const MODULES = [accueil, apprendre, alphabet, vivre, questions, moi, programmes, cpt];
+const MODULES = [accueil, apprendre, alphabet, vivre, questions, moi, programmes, cpt, credits];
 const VUES = Object.assign({}, ...MODULES.map(m => m.vues));
 const ACTIONS = Object.assign({ rechercher: recherche, partager }, actionsUi, pas.actions, ...MODULES.map(m => m.actions));
 /* Anciennes adresses, gardées pour les liens déjà partagés. */
@@ -46,7 +47,7 @@ function coque() {
     <nav class="main" aria-label="Navigation principale">${NAV.map(([r, t]) => `<a href="#${r}" data-s="${r}">${t}</a>`).join('')}</nav>
     <button class="round" data-a="rechercher" aria-label="Rechercher" title="Rechercher (Ctrl K)">${ic('search')}</button><button class="round" data-a="confort" aria-label="Confort de lecture" title="Confort de lecture" style="font-family:var(--serif);font-size:1.15rem;font-weight:600">Aa</button>${inFrame ? '<claude-share></claude-share>' : ''}${visite ? '<a class="btn fort sm" href="#accueil">Commencer</a>' : ''}</div></header>
     <nav class="sub" id="sub" aria-label="Dans cette section"></nav><main id="contenu" tabindex="-1" style="outline:none"></main>${visite ? `<section class="band" style="background:var(--voile)"><div class="wrap narrow" style="text-align:center"><h2>LumiJ peut t’accompagner pas à pas</h2><p class="big">Réponds à quelques questions : tu recevras un chemin adapté à ton histoire, à ton niveau et à ta façon d’apprendre.</p><a class="btn" href="#accueil">Créer mon chemin ${ic('arrow')}</a></div></section>` : ''}
-    <footer class="foot"><div class="wrap"><span>LumiJ, un chemin personnel dans le judaïsme</span><span>Pour une question de halakha personnelle, parle à un rav de confiance.</span><a href="#confidentialite">Confidentialité</a></div></footer>
+    <footer class="foot"><div class="wrap"><span>LumiJ, un chemin personnel dans le judaïsme</span><span>Pour une question de halakha personnelle, parle à un rav de confiance.</span><a href="#credits">Crédits des images</a><a href="#confidentialite">Confidentialité</a></div></footer>
     <nav class="tabs" aria-label="Navigation">${NAV.map(([r, t, i]) => `<a href="#${r}" data-s="${r}"><span>${ic(i)}</span>${t}</a>`).join('')}</nav>`;
 }
 /* Redessine la page en gardant le texte en cours de saisie, le focus et les volets ouverts. */

@@ -12,14 +12,12 @@
   color-scheme:light dark;
   /* La laine du talit, le bleu tekhelet, le rouge de la grenade */
   --bg:#fdfdfb;--paper:#ffffff;--soft:#efefec;--ink:#12173a;--muted:#545975;--line:#d3d4da;--segon:#ffffff;--accent:#2a3aa0;--trait:#2a3aa0;--voile:#e6e9fb;--ok:#1f6b45;--no:#a8152b;--shade:rgba(18,23,58,.12);
-  --tekhelet:#1d2a80;--tekhelet2:#141d5c;--grenade:#b0182f;--laine:#fdfdfb;
+  --tekhelet:#1d2a80;--tekhelet2:#141d5c;--grenade:#b0182f;--fil:light-dark(#1d2a80,#8b9bff);--laine:#fdfdfb;
   --titre:'Suez One','Rockwell',Georgia,serif;
   --serif:'David Libre',Georgia,'Times New Roman',serif;
   --sans:Assistant,system-ui,-apple-system,'Segoe UI',sans-serif;
   --he:'David Libre','Times New Roman',serif;
   --r:3px;--zoom:1;
-  /* Les raies du talit : même dessin partout, sous les photos et entre les chapitres */
-  --raies:linear-gradient(var(--c1,var(--tekhelet)) 0 10px,transparent 10px 14px,var(--c1,var(--tekhelet)) 14px 16px,transparent 16px 20px,var(--c1,var(--tekhelet)) 20px 26px,transparent 26px 30px,var(--c1,var(--tekhelet)) 30px 32px,transparent 32px);
 }
 @supports (color:light-dark(#000,#fff)){:root{
   --bg:light-dark(#fdfdfb,#0d1231);--paper:light-dark(#ffffff,#161c45);--soft:light-dark(#efefec,#1c2352);--ink:light-dark(#12173a,#f1f1ea);--muted:light-dark(#545975,#b3b8d4);--line:light-dark(#d3d4da,#363e70);--segon:light-dark(#ffffff,#39438a);--accent:light-dark(#2a3aa0,#a9b6ff);--trait:light-dark(#2a3aa0,#8b9bff);--voile:light-dark(#e6e9fb,#242d69);--ok:light-dark(#1f6b45,#7fd3a4);--no:light-dark(#a8152b,#ff9aa4);--shade:light-dark(rgba(18,23,58,.12),rgba(0,0,0,.4))

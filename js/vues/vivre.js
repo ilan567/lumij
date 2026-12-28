@@ -2,7 +2,7 @@ import { GESTES, BENEDICTIONS, OUVERTURE, MITSVA, FETES, VILLES } from '../../co
 import { $, esc, fmtDay, fmtFull, fmtTime, dans, chabbat, hebrewNow, hebrewDate, nextBirthday, omer, prochaines, parseKey, addDays, keyOf, today, sunTime } from '../lib.js';
 import { S, save, touch, GESTE, LECON, mesGestes, visible, fait, genre, cleGeste, ville } from '../store.js';
 import { ic, freq, tickRow, favBtn, hebreu, optHebreu, clsHebreu, toast, titres, inFrame } from '../ui.js';
-import { embleme, scene } from '../art.js';
+import { embleme, lettre, scene } from '../art.js';
 import { PHOTOS } from '../photos.js';
 import { carteChabbat } from './accueil.js';
 
@@ -63,7 +63,7 @@ function fete(id) {
   const f = FETES.find(x => x.id === id); if (!f) return calendrier();
   const ds = prochaines(ville(), FETES).filter(x => x.id === id).slice(0, 3), n = ds[0];
   const quand = n ? n.encours ? 'En ce moment' : f.aube ? `${fmtDay(n.dt)}, dès l’aube` : `À partir du ${fmtDay(addDays(n.dt, -1))} au soir` : '';
-  return `<div class="top-art">${scene(PHOTOS['f-' + id] ? 'f-' + id : 'temps', '', true)}<div class="wrap"><p class="he grand" lang="he">${esc(f.he)}</p><h1>${esc(f.n)}</h1><p class="big">${quand}</p></div></div><div class="raies"></div>
+  return `<div class="top-art${PHOTOS['f-' + id] ? '' : ' nue'}">${PHOTOS['f-' + id] ? scene('f-' + id, '', true) : `<span class="geante" aria-hidden="true">${lettre(f.he)}</span>`}<div class="wrap"><p class="he grand" lang="he">${esc(f.he)}</p><h1>${esc(f.n)}</h1><p class="big">${quand}</p></div></div><div class="raies"></div>
     <section class="band"><div class="wrap"><article class="read"><a class="link" href="#calendrier">${ic('back')}Calendrier</a><p class="key" style="margin:10px 0 18px;color:var(--ink)">${esc(f.k)}</p><p class="muted">${esc(f.quand[0].toUpperCase() + f.quand.slice(1))}, ${esc(f.duree)}</p><p style="margin-bottom:30px">${favBtn('f-' + id)}</p>
       <div class="prose">${f.s.map(x => `<p>${x}</p>`).join('')}</div>
       <div class="sect"><h2>Ce que l’on fait</h2><ol class="how prose" style="font-size:1.08rem;line-height:1.6">${f.g.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ol></div>
