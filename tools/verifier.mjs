@@ -9,6 +9,7 @@ C.LECONS.forEach(l => {
   if (!P.has(l.p)) ko(`leçon ${l.id} : parcours inconnu « ${l.p} »`);
   ['t', 'd', 'k', 'e', 'a', 'loin', 'src', 'defi', 'q', 'quiz'].forEach(c => { if (!l[c]) ko(`leçon ${l.id} : champ « ${c} » manquant`); });
   ['r', 'c', 'p'].forEach(a => { if (!l.a?.[a]) ko(`leçon ${l.id} : angle « ${a} » manquant`); });
+  if (l.v && !(l.v.sc?.length && l.v.pq?.length && l.v.ess && l.v.m)) ko(`leçon ${l.id} : forme vécue incomplète`);
   if (l.h && !(l.h.t && l.h.x && l.h.s)) ko(`leçon ${l.id} : le récit doit avoir un titre, un texte et une source`);
   if (!l.quiz?.o?.[l.quiz.r]) ko(`leçon ${l.id} : bonne réponse du quiz introuvable`);
 });

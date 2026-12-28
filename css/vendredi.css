@@ -31,3 +31,6 @@
 .etape{padding-top:30px;scroll-margin-top:90px}.paroles{margin:18px 0}.paroles .hebrew{margin-bottom:14px}
 .garde ul:last-child{margin:0}
 .paroles .row{margin-bottom:12px}
+/* Leçon vécue */
+.scene-vecue{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,1.65rem);line-height:1.5;margin-bottom:34px}.scene-vecue p{margin:0 0 .9em}.coeur .prose+.garde{margin-top:34px}
+details.more .prose h3{margin-top:1.6em}

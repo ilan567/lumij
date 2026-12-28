@@ -1,5 +1,6 @@
 /* Les leçons. id à ne jamais renommer · p parcours · t titre · d minutes · k idée clé · e texte · a trois angles (r Comprendre, c Ressentir, p Pratiquer), un ou plusieurs paragraphes
-   h récit { t titre, x texte, s source } · loin pour aller plus loin · src citation · defi · q question à méditer · quiz { q, o réponses, r bonne réponse (à partir de 0), x explication } */
+   h récit { t titre, x texte, s source } · loin pour aller plus loin · src citation · defi · q question à méditer · quiz { q, o réponses, r bonne réponse (à partir de 0), x explication }
+   v la forme vécue, qui passe devant tout le reste { sc la scène, pq le pourquoi, ess ce qu’on essaie, go [page, libellé] facultatif, m la phrase à garder } */
 export const LECONS = [
 /* ───────── FONDATIONS ───────── */
 { id: 'cest-quoi', p: 'fond', t: 'Le judaïsme, c’est quoi au juste ?', d: 7,
@@ -62,7 +63,7 @@ export const LECONS = [
   q: 'Quelle image avais-tu de la Torah avant cette leçon ? Qu’est-ce qui a changé ?',
   quiz: { q: 'Qui a mis par écrit la Michna, vers l’an 200 ?', o: ['Maïmonide', 'Rabbi Yehouda HaNassi', 'Rachi'], r: 1,
     x: 'Rabbi Yehouda HaNassi a compilé la Michna pour que la Torah orale ne se perde pas pendant l’exil.' } },
-{ id: 'chema', p: 'fond', t: 'Un D.ieu un : le Chema', d: 6,
+{ id: 'chema', p: 'fond', t: 'Une main sur les yeux : le Chema', d: 4,
   k: '« Écoute, Israël » : le cœur de la foi juive tient en six mots.',
   e: [
     `<span class="he">שְׁמַע יִשְׂרָאֵל ה' אֱלֹהֵינוּ ה' אֶחָד</span> — « Écoute, Israël : l’Éternel est notre D.ieu, l’Éternel est Un » (Devarim 6:4). C’est le premier verset qu’on apprend aux enfants, et le dernier qu’on dit dans sa vie.`,
@@ -87,6 +88,18 @@ export const LECONS = [
   h: { t: `La réponse des fils de Jacob`, s: `Talmud, Pessa’him 56a`,
     x: `Au soir de sa vie, Jacob rassemble ses fils et s’inquiète : l’un d’eux se serait-il éloigné ? Ils lui répondent d’une seule voix : « Écoute, Israël (c’est aussi le nom de leur père), l’Éternel est notre D.ieu, l’Éternel est Un. De même qu’il n’y a qu’Un dans ton cœur, il n’y a qu’Un dans le nôtre. » Apaisé, Jacob murmure : « Béni soit le nom de la gloire de Son règne pour toujours. » C’est pourquoi, selon le Talmud, on dit cette phrase à voix basse après le premier verset.` },
   loin: `Le Chema complet comprend trois passages : Devarim 6:4-9, Devarim 11:13-21 et Bamidbar 15:37-41. Ils parlent de l’amour de D.ieu, de la responsabilité de nos actes, et du souvenir (les tsitsit). Ces mêmes passages sont écrits dans les téfilines et la mezouza.`,
+    v: {
+      sc: [
+        'C’est l’heure du coucher. La lumière du couloir, un dernier verre d’eau, une dernière question. Quelqu’un, quand tu étais enfant, posait peut-être une main sur tes yeux et disait des mots que tu ne comprenais pas. Peut-être que personne ne l’a fait.',
+        'Ce soir, la main, c’est la tienne. Tu la poses sur ses yeux, ou sur les tiens, et tu dis : « Chéma Israël. » Écoute, Israël.'
+      ],
+      pq: [
+        'Remarque le premier mot. Il ne dit pas « crois », ni « obéis ». Il dit « écoute ». Tu peux avoir mille doutes et savoir écouter.',
+        'Ensuite viennent quatre mots en hébreu : l’Éternel est notre D.ieu, l’Éternel est Un. Un seul, dans les bons jours et dans les autres. Un seul pour toi, pour ta grand-mère, et pour l’enfant qui s’endort à côté de toi.',
+        'Pourquoi couvrir ses yeux ? Pour ne rien regarder d’autre pendant que l’on dit ce verset. La Torah demande de le répéter « quand tu te couches et quand tu te lèves » (Devarim 6:7). Une journée commence avec ces mots, et se referme avec eux.'
+      ],
+      ess: 'Ce soir, dis le premier verset, une main sur les yeux. Une seule fois, lentement. S’il y a un enfant près de toi, dis-le avec lui.', go: ['g-chema-soir', 'Le texte, en hébreu et en phonétique'],
+      m: 'Le judaïsme commence par un mot : écoute.' },
   src: { ref: 'Devarim (Deutéronome) 6:5', txt: 'Tu aimeras l’Éternel ton D.ieu de tout ton cœur, de toute ton âme et de tout ton pouvoir.' },
   defi: 'Dis le premier verset du Chema ce soir avant de dormir. Tu trouveras le texte dans l’espace Vivre.',
   q: 'Qu’est-ce que « écouter » change par rapport à « croire » ?',
@@ -214,7 +227,7 @@ export const LECONS = [
   quiz: { q: 'Dans quelle ville vivait Rachi ?', o: ['Troyes', 'Cordoue', 'Vilnius'], r: 0,
     x: 'À Troyes, en Champagne, au XIᵉ siècle.' } },
 /* ───────── LE TEMPS JUIF ───────── */
-{ id: 'chabbat', p: 'temps', t: 'Chabbat, un palais dans le temps', d: 6,
+{ id: 'chabbat', p: 'temps', t: 'Chabbat, quand rien n’est prêt', d: 4,
   k: 'Un jour par semaine, on cesse de transformer le monde pour simplement y être.',
   e: [
     `Chabbat commence le vendredi soir, un peu avant le coucher du soleil, et se termine le samedi soir à la tombée de la nuit. Pendant 25 heures environ, on s’arrête.`,
@@ -239,6 +252,18 @@ export const LECONS = [
   h: { t: `L’épice secrète`, s: `Talmud, Chabbat 119a`,
     x: `Un empereur romain demande à Rabbi Yehochoua ben ‘Hanania : « Pourquoi vos plats de Chabbat sentent-ils si bon ? » Il répond : « Nous avons une épice, elle s’appelle Chabbat. Nous l’y mettons, et le parfum se répand. — Donne-m’en ! — Elle agit pour celui qui garde le Chabbat. Pour celui qui ne le garde pas, elle n’a aucun effet. » On peut recopier la recette, le menu, la vaisselle. Le goût, lui, vient du jour.` },
   loin: `Les 39 melakhot sont énumérées dans la Michna (Chabbat 7:2). On ajoute des règles rabbiniques (comme le mouktsé) pour protéger l’esprit du jour. La sauvegarde de la vie passe avant tout : pour sauver une vie, on transgresse le Chabbat (Yoma 85b).`,
+    v: {
+      sc: [
+        'Vendredi, fin de journée. Tu as encore le manteau sur le dos, un message resté sans réponse, et la vaisselle du matin dans l’évier. Rien n’est prêt. Tu regardes l’heure et tu te dis : pas cette semaine.',
+        'Puis tu craques une allumette. Deux flammes, une main devant les yeux, quelques mots. La vaisselle est toujours là. Pourtant la pièce n’est plus la même, et ton enfant, qui courait partout, s’est arrêté pour regarder.'
+      ],
+      pq: [
+        'La Torah donne une raison très simple à ce moment : « Souviens-toi que tu as été esclave en Égypte » (Devarim 5:15). Un esclave se reconnaît à une chose : ce n’est pas lui qui décide quand il s’arrête.',
+        'Voilà pourquoi Chabbat arrive à l’heure, que tu aies fini ou non. Si l’on attendait d’avoir tout terminé, on ne s’arrêterait jamais. Le vendredi soir, on fait comme si tout était fait. Et pendant un jour, c’est vrai.',
+        'De là viennent aussi les interdits. Allumer, écrire, cuisiner : tout ce qui transforme le monde attend demain soir. La halakha demande le jour entier, avec ses détails, et cela s’apprend peu à peu. Mais on y entre toujours par la même porte : un vendredi, une table, des gens que l’on aime.'
+      ],
+      ess: 'Vendredi, allume avant l’heure indiquée, et range ton téléphone dans une autre pièce le temps du repas. Regarde ce qui se passe quand personne ne le cherche plus.', go: ['vendredi', 'Préparer ma table'],
+      m: 'Chabbat n’attend pas que tout soit prêt. Il arrive, et c’est prêt.' },
   src: { ref: 'Ahad Haam', txt: 'Plus que le peuple juif n’a gardé le Chabbat, c’est le Chabbat qui a gardé le peuple juif.' },
   defi: 'Ce vendredi, allume les bougies (ou assiste à l’allumage) et fais un repas sans écran.',
   q: 'De quoi aurais-tu besoin de t’arrêter une fois par semaine ?',
@@ -426,7 +451,7 @@ export const LECONS = [
   q: 'Quelle mitsva te semble la plus facile à commencer ? Et la plus difficile ?',
   quiz: { q: 'Combien de mitsvot compte la Torah selon le Talmud ?', o: ['10', '248', '613'], r: 2,
     x: '613 : 248 positives et 365 négatives (Makot 23b).' } },
-{ id: 'cacherout', p: 'vivre', t: 'La cacherout, une table consciente', d: 6,
+{ id: 'cacherout', p: 'vivre', t: '« Tu ne prends pas le burger ? »', d: 4,
   k: 'Manger casher, c’est faire de chaque repas un acte choisi.',
   e: [
     `La Torah autorise les mammifères qui <b>ruminent et ont le sabot fendu</b> (bœuf, mouton, chèvre…), les poissons qui ont <b>des nageoires et des écailles</b>, et certains oiseaux (poulet, dinde, canard…). Le porc, les fruits de mer et le lapin ne sont pas casher.`,
@@ -451,6 +476,18 @@ export const LECONS = [
   h: { t: `Dix jours de légumes`, s: `Daniel, chapitre 1`,
     x: `Jeune exilé à la cour de Babylone, Daniel se voit offrir les mets et le vin du roi. Il décide de ne pas y toucher. Sans provoquer personne, il propose un essai à son gardien : « Mets tes serviteurs à l’épreuve pendant dix jours. Qu’on nous donne des légumes à manger et de l’eau à boire. » Au bout de dix jours, ses compagnons et lui ont meilleure mine que tous les autres. Loin de chez lui, à une table qui n’était pas la sienne, il avait trouvé une façon calme de rester lui-même.` },
   loin: `Après avoir mangé de la viande, on attend avant de consommer du lait : six heures selon l’usage le plus répandu (séfarades et la plupart des ashkénazes), trois heures ou une heure selon d’autres coutumes. Les ustensiles sont séparés (bassari / ‘halavi).`,
+    v: {
+      sc: [
+        'Un déjeuner avec des collègues. La carte passe de main en main, et la tienne reste un peu trop longtemps ouverte. Quelqu’un demande : « Tu ne prends pas le burger ? Tu es au régime ? » Tu pourrais dire oui. Ce serait plus simple.',
+        'Chez tes parents, il y avait peut-être des règles sans explication. Pas de porc à la maison, mais au restaurant, on ne disait rien. « C’est comme ça. »'
+      ],
+      pq: [
+        'La Torah, elle, donne une raison, et ce n’est pas la santé. Au bout de la longue liste des animaux permis et interdits, elle dit : « Vous serez saints » (Vayikra 11:44-45). En hébreu, <i>kadoch</i>, saint, porte l’idée d’être mis à part. Comme on met de côté la belle assiette.',
+        'Un Sage, Rabbi Elazar ben Azaria, allait plus loin. Ne dis pas « je n’aime pas le porc », enseignait-il. Dis plutôt : « J’en aurais envie, mais que puis-je faire, mon Père du ciel me l’a demandé » (rapporté par Rachi sur Vayikra 20:26). Il ne te demande pas d’être dégoûté. Il te demande de choisir.',
+        'Trois fois par jour, tu as donc l’occasion de te rappeler qui tu es, avec une fourchette. La halakha entre ensuite dans le détail : les animaux, l’abattage, la viande et le lait, la cuisine. Personne n’apprend cela en une semaine. On commence par une chose, et on la tient.'
+      ],
+      ess: 'Choisis un seul changement pour cette semaine. Par exemple, pas de viande et de fromage dans le même repas. Et si l’on te pose la question à table, essaie la réponse courte : « Je mange casher, enfin, je commence. »',
+      m: 'Ne dis pas « je n’aime pas ». Dis « je choisis ».' },
   src: { ref: 'Chemot (Exode) 23:19', txt: 'Tu ne cuiras pas le chevreau dans le lait de sa mère.' },
   defi: 'Cette semaine, essaie de ne pas mélanger viande et produits laitiers dans un même repas.',
   q: 'Qu’est-ce qui te paraît le plus simple ou le plus difficile dans la cacherout ?',
@@ -608,7 +645,7 @@ export const LECONS = [
   q: 'Y a-t-il quelque chose dans ta vie que tu n’as compris qu’après l’avoir vécu ?',
   quiz: { q: 'Comment appelle-t-on les mitsvot dont la raison n’est pas donnée ?', o: ['Michpatim', '‘Houkim', 'Minhaguim'], r: 1,
     x: 'Les ‘houkim, comme la cacherout.' } },
-{ id: 'techouva', p: 'pensee', t: 'Techouva : on peut toujours revenir', d: 6,
+{ id: 'techouva', p: 'pensee', t: 'Revenir, après des années', d: 4,
   k: 'Il n’est jamais trop tard. La techouva est un retour, pas une punition.',
   e: [
     `<b>Techouva</b> signifie « retour ». On la traduit souvent par « repentir », mais le mot hébreu dit autre chose : revenir à soi, à sa source, à D.ieu.`,
@@ -633,6 +670,19 @@ export const LECONS = [
   h: { t: `Je ferai le reste du chemin`, s: `Pessikta Rabbati 44, sur Malakhi 3:7`,
     x: `Un prince s’était éloigné de son père, à cent jours de marche. Ses amis lui disaient : « Retourne chez ton père. — Je ne peux pas. » Le roi lui fit alors porter ce message : « Avance autant que tu le peux, selon tes forces. Le reste du chemin, c’est moi qui viendrai jusqu’à toi. » Ainsi, conclut le Midrach, D.ieu dit à Israël : « Revenez vers Moi, et Je reviendrai vers vous. »` },
   loin: `Les quarante jours entre Roch ‘Hodech Eloul et Yom Kippour sont consacrés à la techouva ; on sonne le chofar chaque matin d’Eloul. Mais la techouva est possible à tout moment de l’année.`,
+    v: {
+      sc: [
+        'Tu es à la synagogue, pour la première fois depuis longtemps. Tout le monde se lève, tu te lèves avec un temps de retard. Tout le monde tourne la page, tu cherches encore la bonne. Tu te dis que cela se voit.',
+        'Et une petite voix ajoute : de quel droit reviens-tu, après toutes ces années sans rien faire ?'
+      ],
+      pq: [
+        'Il y a deux mille ans, les Sages avaient déjà entendu cette voix. Ils ont interdit de lui prêter la leur : on n’a pas le droit de dire à quelqu’un qui revient « souviens-toi de ce que tu faisais avant » (Michna, Baba Metsia 4:10). La règle protège celui qui revient. Elle vaut donc aussi quand c’est toi qui te le répètes.',
+        'Le mot hébreu est <b>techouva</b>. On le traduit par « repentir », mais il veut dire « retour ». On ne retourne que dans un endroit qui était déjà à soi.',
+        'Et Maïmonide va plus loin : celui qui revient ne doit pas s’imaginer loin des justes à cause de son passé. Il est aimé « comme s’il n’avait jamais fauté », et son mérite est grand, justement parce que cela lui a coûté (Lois de la techouva 7:4).',
+        'Revenir a aussi un prix : reconnaître ce qui n’allait pas, réparer si l’on a blessé quelqu’un, agir autrement la fois suivante. Pas tout, pas ce soir. Une chose.'
+      ],
+      ess: 'Choisis une seule chose vers laquelle tu veux revenir. Un geste, une personne, un vendredi soir. Écris-la, avec le jour où tu la feras.', go: ['journal', 'Ouvrir mon journal'],
+      m: 'On ne retourne que dans un endroit qui était déjà à soi.' },
   src: { ref: 'Berakhot 34b', txt: 'Là où se tiennent ceux qui reviennent, même les justes parfaits ne peuvent se tenir.' },
   defi: 'Écris une chose que tu veux changer et le premier petit pas pour cette semaine.',
   q: 'Vers quoi as-tu envie de revenir ?',

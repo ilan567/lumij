@@ -36,8 +36,9 @@ LumiJ est une application web installable. Elle fonctionne sans connexion une fo
 | `h` | un récit : titre (`t`), texte (`x`), source (`s`). Facultatif |
 | `loin` | pour aller plus loin |
 | `src` | citation et référence |
+| `v` | la forme vécue, affichée en premier : scène (`sc`), pourquoi (`pq`), à essayer (`ess`), lien (`go`, facultatif), phrase à garder (`m`). `e`, `a` et `loin` passent alors dans un volet |
 | `defi`, `q` | défi concret, question à méditer |
-| `quiz` | question, choix (`o`), numéro de la bonne réponse en partant de 0 (`r`), explication (`x`) |
+| `quiz` | posé dans Réviser, une fois la leçon lue : question, choix (`o`), numéro de la bonne réponse en partant de 0 (`r`), explication (`x`) |
 
 **Une lumière du jour** : une ligne `['Citation', 'Source']` dans `content/lumieres.js`.
 
