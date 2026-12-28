@@ -49,6 +49,7 @@ const FICHIERS = [
   'images/vivre-p.webp',
   'images/histoire-p.webp',
   'images/pensee-p.webp',
+  'images/priere-p.webp',
   'content/alphabet.js',
   'content/benedictions.js',
   'content/calendrier.js',
