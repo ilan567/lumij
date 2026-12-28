@@ -14,19 +14,21 @@ import * as vivre from './vues/vivre.js';
 import * as questions from './vues/questions.js';
 import * as moi from './vues/moi.js';
 import * as programmes from './vues/programmes.js';
+import * as vendredi from './vues/vendredi.js';
+import * as sema from './vues/semaine.js';
 import * as cpt from './vues/compte.js';
 import * as pas from './vues/premier-pas.js';
 
-const MODULES = [accueil, apprendre, alphabet, vivre, questions, moi, programmes, cpt];
+const MODULES = [accueil, apprendre, alphabet, vivre, questions, moi, programmes, vendredi, sema, cpt];
 const VUES = Object.assign({}, ...MODULES.map(m => m.vues));
 const ACTIONS = Object.assign({ rechercher: recherche, partager }, actionsUi, pas.actions, ...MODULES.map(m => m.actions));
 /* Anciennes adresses, gardées pour les liens déjà partagés. */
 const ALIAS = { parcours: 'apprendre', pratique: 'vivre', plus: 'moi', profil: 'moi', guides: 'guide' };
 const NAV = [['accueil', 'Accueil', 'home'], ['apprendre', 'Apprendre', 'book'], ['vivre', 'Vivre', 'vivre'], ['guide', 'Questions', 'chat'], ['moi', 'Moi', 'user']];
-const SOUS = { apprendre: ['apprendre', 'paracha', 'alphabet', 'reviser', 'lexique'], vivre: ['vivre', 'benedictions', 'calendrier'], guide: ['guide', 'faq'], moi: ['moi', 'journal', 'favoris', 'reglages'] };
+const SOUS = { apprendre: ['apprendre', 'paracha', 'alphabet', 'reviser', 'lexique'], vivre: ['vivre', 'vendredi', 'benedictions', 'calendrier'], guide: ['guide', 'faq'], moi: ['moi', 'journal', 'carnet', 'favoris', 'reglages'] };
 /* Sans profil ni compte, on peut lire ce qu’on a reçu par lien. Ces pages et ces actions, elles, sont personnelles. */
-const PERSO = new Set(['accueil', 'moi', 'journal', 'favoris', 'reglages', 'reviser', 'bilan']);
-const PERSO_ACTES = new Set(['fini', 'defi-pris', 'defi', 'noter', 'fav', 'adopter', 'tick', 'quitter-geste', 'pg-go', 'pg-fait', 'ecrire']);
+const PERSO = new Set(['accueil', 'moi', 'journal', 'carnet', 'favoris', 'reglages', 'reviser', 'bilan']);
+const PERSO_ACTES = new Set(['fini', 'defi-pris', 'defi', 'noter', 'fav', 'adopter', 'tick', 'quitter-geste', 'pg-go', 'pg-fait', 'ecrire', 'sem-fait', 'course', 'souvenir', 'garder-sam']);
 const perso = r => PERSO.has(r) || (r === 'guide' && !questions.guideAbsent());
 const NOMS = { apprendre: 'Parcours', vivre: 'Gestes' };
 
@@ -45,7 +47,7 @@ function coque() {
   racine.innerHTML = `<a class="sr" href="#contenu" data-a="contenu">Aller au contenu</a><header class="top"><div class="wrap"><a class="logo" href="#accueil" aria-label="LumiJ, accueil">${signe()}<span>LumiJ</span></a>
     <nav class="main" aria-label="Navigation principale">${NAV.map(([r, t]) => `<a href="#${r}" data-s="${r}">${t}</a>`).join('')}</nav>
     <button class="round" data-a="rechercher" aria-label="Rechercher" title="Rechercher (Ctrl K)">${ic('search')}</button><button class="round" data-a="confort" aria-label="Confort de lecture" title="Confort de lecture" style="font-family:var(--serif);font-size:1.15rem;font-weight:600">Aa</button>${inFrame ? '<claude-share></claude-share>' : ''}${visite ? '<a class="btn fort sm" href="#accueil">Commencer</a>' : ''}</div></header>
-    <nav class="sub" id="sub" aria-label="Dans cette section"></nav><main id="contenu" tabindex="-1" style="outline:none"></main>${visite ? `<section class="band" style="background:var(--voile)"><div class="wrap narrow" style="text-align:center"><h2>LumiJ peut t’accompagner pas à pas</h2><p class="big">Réponds à quelques questions : tu recevras un chemin adapté à ton histoire, à ton niveau et à ta façon d’apprendre.</p><a class="btn" href="#accueil">Créer mon chemin ${ic('arrow')}</a></div></section>` : ''}
+    <nav class="sub" id="sub" aria-label="Dans cette section"></nav><main id="contenu" tabindex="-1" style="outline:none"></main>${visite ? `<section class="band" style="background:var(--voile)"><div class="wrap narrow" style="text-align:center"><h2>LumiJ peut t’accompagner pas à pas</h2><p class="big">Deux questions et un premier geste : tu recevras une semaine qui mène à ton vendredi soir, selon les usages de ta famille.</p><a class="btn" href="#accueil">Créer mon chemin ${ic('arrow')}</a></div></section>` : ''}
     <footer class="foot"><div class="wrap"><span>LumiJ, un chemin personnel dans le judaïsme</span><span>Pour une question de halakha personnelle, parle à un rav de confiance.</span><a href="#confidentialite">Confidentialité</a></div></footer>
     <nav class="tabs" aria-label="Navigation">${NAV.map(([r, t, i]) => `<a href="#${r}" data-s="${r}"><span>${ic(i)}</span>${t}</a>`).join('')}</nav>`;
 }

@@ -5,11 +5,11 @@ import { fusion, pareil } from './fusion.js';
 import { today, keyOf, addDays, weekKey } from './lib.js';
 
 const KEY = 'lumij.v1';
-const blank = () => ({ v: 1, profile: null, done: {}, quiz: {}, prac: {}, journal: [], chat: [], city: 'paris', days: {}, created: today(), fav: {}, defis: {}, alpha: {}, ui: {}, prog: {}, bilans: [] });
+const blank = () => ({ v: 1, profile: null, done: {}, quiz: {}, prac: {}, journal: [], chat: [], city: 'paris', days: {}, created: today(), fav: {}, defis: {}, alpha: {}, ui: {}, prog: {}, sem: {}, bilans: [] });
 export let S = blank();
 export let canStore = true;
 let vu = null; /* dernière version commune avec les autres onglets ouverts */
-const fill = d => { const b = blank(), o = Object.assign(b, d); for (const k of ['done', 'quiz', 'prac', 'days', 'fav', 'defis', 'alpha', 'ui', 'prog']) if (!o[k] || typeof o[k] !== 'object') o[k] = {}; for (const k of ['journal', 'chat', 'bilans']) if (!Array.isArray(o[k])) o[k] = []; if (!o.profile && o._redo) o.profile = o._redo; delete o._redo; return o; };
+const fill = d => { const b = blank(), o = Object.assign(b, d); for (const k of ['done', 'quiz', 'prac', 'days', 'fav', 'defis', 'alpha', 'ui', 'prog', 'sem']) if (!o[k] || typeof o[k] !== 'object') o[k] = {}; for (const k of ['journal', 'chat', 'bilans']) if (!Array.isArray(o[k])) o[k] = []; if (!o.profile && o._redo) o.profile = o._redo; delete o._redo; return o; };
 export function load(seed) {
   let raw = null;
   try { raw = localStorage.getItem(KEY); } catch (e) { canStore = false; }

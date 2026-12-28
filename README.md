@@ -11,6 +11,7 @@ LumiJ est une application web installable. Elle fonctionne sans connexion une fo
 | Dossier | Contenu |
 | --- | --- |
 | `content/` | **Tous les textes.** C'est ici qu'on ajoute ou corrige du contenu |
+| `content/semaine.js`, `content/table.js` | La chose du jour (pourquoi, phrases, souvenirs), la table du vendredi soir et les usages de chaque tradition |
 | `css/base.css` | Couleurs, polices, tailles. Une valeur changée ici change partout |
 | `css/app.css` | Mise en page des écrans |
 | `js/art.js` | Illustrations : couvertures, ciel d'accueil, ménorah, emblèmes des fêtes |
@@ -40,6 +41,8 @@ LumiJ est une application web installable. Elle fonctionne sans connexion une fo
 **Une lumière du jour** : une ligne `['Citation', 'Source']` dans `content/lumieres.js`.
 
 **Un mot du lexique** : une ligne `['Mot', 'Définition']` dans `content/lexique.js`. Il sera expliqué d'un toucher dans les leçons.
+
+**Un pourquoi, une phrase ou un souvenir de la semaine** : ajouter un bloc à la fin de la liste dans `content/semaine.js`. Ils tournent d’une semaine à l’autre.
 
 **Une question fréquente, un geste, une bénédiction, une ville** : même principe dans le fichier du même nom.
 

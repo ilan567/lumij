@@ -5,7 +5,7 @@ import { ic, favBtn, open, close, toast, titres, barre } from '../ui.js';
 import { scene, menorah } from '../art.js';
 import { guideAbsent } from './questions.js';
 import { lieuJournal } from '../compte.js';
-import { couverture, bandeParacha } from './accueil.js';
+import { couverture, bandeParacha, voie, bandeLumiere } from './accueil.js';
 import { rangeeProgs } from './programmes.js';
 
 titres(r => r.startsWith('l-') && LECON[r.slice(2)] && [LECON[r.slice(2)].t, 'Leçon']);
@@ -20,7 +20,7 @@ function apprendre() {
     ${n ? `<a class="feat" href="#l-${n.id}" style="text-decoration:none;color:inherit;margin:26px 0 34px">${scene(n.p)}<div class="b"><p class="kick">${esc(PARC[n.p].t)}, ${n.d} min</p><h2>${esc(n.t)}</h2><p class="muted">${esc(n.k)}</p><span class="btn fort">${Object.keys(S.done).length ? 'Continuer' : 'Commencer'} ${ic('arrow')}</span></div></a>` : ''}
     <div class="shelf" style="margin-bottom:34px">${etag.map(([r, i, t, s]) => `<a href="#${r}"><span class="ico">${i}</span><span><b>${t}</b><small>${esc(s)}</small></span></a>`).join('')}</div>
     ${rangeeProgs()}<h2>Les parcours</h2><div class="covers">${ids.map(couverture).join('')}</div>
-  </div></section>`;
+  </div></section>${voie()}${bandeLumiere()}`;
 }
 function parcours(id) {
   const p = PARC[id]; if (!p) return apprendre();
