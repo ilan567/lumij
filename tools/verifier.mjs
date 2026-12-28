@@ -1,6 +1,7 @@
 /* Contrôle du contenu avant mise en ligne : node tools/verifier.mjs */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import * as C from '../content/index.js';
+import { PHOTOS } from '../js/photos.js';
 import { COMPTES, RESPONSABLE } from '../js/config.js';
 const err = []; const ko = m => err.push(m);
 const uniq = (arr, nom) => { const s = new Set(); arr.forEach(x => { if (s.has(x.id)) ko(`${nom} : identifiant en double « ${x.id} »`); s.add(x.id); if (!/^[a-z0-9-]+$/.test(x.id)) ko(`${nom} : identifiant invalide « ${x.id} »`); }); return s; };
@@ -18,7 +19,7 @@ P.forEach(p => { if (!C.LECONS.some(l => l.p === p)) ko(`parcours ${p} : aucune 
 C.BENEDICTIONS.forEach(b => { if (b.geste ? !G.has(b.geste) : !(b.he && b.ph && b.fr)) ko(`bénédiction ${b.id} incomplète`); });
 uniq(C.PROGRAMMES, 'programmes');
 const pages = new Set(['paracha', 'benedictions', 'vivre', 'bilan']);
-C.PROGRAMMES.forEach(p => { if (!P.has(p.art)) ko(`programme ${p.id} : illustration inconnue « ${p.art} »`); p.e.forEach(([t, x, f, o], i) => { if (!t || !x || !f || !o) ko(`programme ${p.id}, étape ${i + 1} incomplète`); else { if (o.l && !L.has(o.l)) ko(`programme ${p.id}, étape ${i + 1} : leçon inconnue « ${o.l} »`); if (o.g && !G.has(o.g)) ko(`programme ${p.id}, étape ${i + 1} : geste inconnu « ${o.g} »`); if (o.r && !pages.has(o.r)) ko(`programme ${p.id}, étape ${i + 1} : page inconnue « ${o.r} »`); } }); });
+C.PROGRAMMES.forEach(p => { if (!P.has(p.art) && !PHOTOS[p.art]) ko(`programme ${p.id} : illustration inconnue « ${p.art} »`); p.e.forEach(([t, x, f, o], i) => { if (!t || !x || !f || !o) ko(`programme ${p.id}, étape ${i + 1} incomplète`); else { if (o.l && !L.has(o.l)) ko(`programme ${p.id}, étape ${i + 1} : leçon inconnue « ${o.l} »`); if (o.g && !G.has(o.g)) ko(`programme ${p.id}, étape ${i + 1} : geste inconnu « ${o.g} »`); if (o.r && !pages.has(o.r)) ko(`programme ${p.id}, étape ${i + 1} : page inconnue « ${o.r} »`); } }); });
 const B = new Set(C.BENEDICTIONS.map(b => b.id)), deux = (x, n) => { if (!x || (typeof x === 'object' && !(x.s && x.a))) ko(`table : texte « ${n} » incomplet`); };
 [...C.SOIREE.flatMap(e => e.tx), ...C.HAVDALA.flatMap(h => h[2])].forEach(k => { if (k.startsWith('b:') ? !B.has(k.slice(2)) : !C.TEXTES[k]) ko(`table : texte inconnu « ${k} »`); });
 Object.entries(C.TEXTES).forEach(([k, t]) => ['t', 'he', 'ph', 'fr'].forEach(c => deux(t[c], `${k}.${c}`)));
@@ -37,6 +38,7 @@ if (C.LETTRES.length !== 22) ko('il faut 22 lettres');
 C.DATES_FETES.forEach(([id]) => { if (!F.has(id)) ko(`date sans fiche de fête : ${id}`); });
 const base = new URL('../', import.meta.url), sw = readFileSync(new URL('sw.js', base), 'utf8');
 for (const d of ['css', 'fonts', 'js', 'js/vues', 'content']) for (const f of readdirSync(new URL(d + '/', base))) if (/\.(js|css|woff2)$/.test(f) && !sw.includes(`'${d}/${f}'`)) ko(`sw.js : ajouter '${d}/${f}' à FICHIERS (sinon absent hors ligne)`);
+for (const [id, p] of Object.entries(PHOTOS)) { for (const f of [`images/${id}.webp`, `images/${id}-p.webp`]) if (!existsSync(new URL(f, base))) ko(`photo ${id} : fichier ${f} absent`); if (!sw.includes(`'images/${id}-p.webp'`)) ko(`sw.js : ajouter 'images/${id}-p.webp' à FICHIERS`); if (!(p.alt && p.auteur && p.licence && p.source)) ko(`photo ${id} : alt, auteur, licence et source sont obligatoires`); }
 const reste = Math.round((new Date(C.FIN) - Date.now()) / 864e5 / 365);
 console.log(`${C.LECONS.length} leçons · ${C.PARACHIOT.length} parachiot · ${C.FETES.length} fêtes · ${C.GESTES.length} gestes · ${C.BENEDICTIONS.length} bénédictions · ${C.LEXIQUE.length} mots · ${C.FAQ.length} questions · ${C.PROGRAMMES.length} programmes · calendrier jusqu’au ${C.FIN} (${reste} ans)`);
 if (err.length) { console.error('\n' + err.map(e => '✗ ' + e).join('\n')); process.exit(1); }

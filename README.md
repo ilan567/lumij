@@ -15,7 +15,8 @@ LumiJ est une application web installable. Elle fonctionne sans connexion une fo
 | `content/semaine.js`, `content/table.js` | La chose du jour (pourquoi, phrases, souvenirs), la table du vendredi soir et les usages de chaque tradition |
 | `css/base.css` | Couleurs, polices, tailles. Une valeur changée ici change partout |
 | `css/app.css` | Mise en page des écrans |
-| `js/art.js` | Illustrations : couvertures, ciel d'accueil, ménorah, emblèmes des fêtes |
+| `js/photos.js`, `images/` | Photographies, avec auteur, licence et source (affichés sur la page Crédits). Préparation : `tools/photos.py` |
+| `js/art.js` | Le signe, la ménorah, les flammes et le choix des photos |
 | `js/vues/` | Un fichier par espace : accueil, apprendre, programmes, alphabet, vivre, questions, moi, compte |
 | `js/store.js` | Ce qui est enregistré sur l'appareil |
 | `js/config.js` | Réglages des comptes (Firebase, compte obligatoire ou non, contact) |
@@ -52,7 +53,7 @@ LumiJ est une application web installable. Elle fonctionne sans connexion une fo
 
 **Un programme** (une étape par jour) : un bloc dans `content/programmes.js`. Chaque étape : titre, texte, action, puis `l` (leçon liée), `g` (geste lié), `r` (page) ou `j: 1` (écrire dans le journal). Ajouter des étapes à la fin, sans changer l'ordre des anciennes.
 
-**Un parcours** : une ligne dans `content/parcours.js`, au moins une leçon, et une illustration du même nom dans `SCENES` (`js/art.js`). Sans illustration, une image par défaut est utilisée.
+**Un parcours** : une ligne dans `content/parcours.js`, au moins une leçon, et une photo du même nom dans `js/photos.js`. Sans photo, une image par défaut est utilisée.
 
 **Une page** : un fichier dans `js/vues/` qui exporte `vues` et `actions`, ajouté à `MODULES` dans `js/main.js`.
 

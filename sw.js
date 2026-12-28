@@ -1,6 +1,6 @@
 /* LumiJ hors ligne. Réseau d’abord, copie locale si la connexion manque : les mises à jour arrivent sans rien changer ici.
    Si tu ajoutes un fichier, ajoute-le à FICHIERS (tools/verifier.mjs le rappelle). */
-const CACHE = 'lumij-v7';
+const CACHE = 'lumij-v8';
 const FICHIERS = [
   './',
   'manifest.webmanifest',
@@ -35,6 +35,7 @@ const FICHIERS = [
   'js/vues/apprendre.js',
   'js/vues/compte.js',
   'js/vues/famille.js',
+  'js/vues/credits.js',
   'js/vues/moi.js',
   'js/vues/premier-pas.js',
   'js/vues/programmes.js',
@@ -42,6 +43,14 @@ const FICHIERS = [
   'js/vues/semaine.js',
   'js/vues/vendredi.js',
   'js/vues/vivre.js',
+  'images/accueil-p.webp',
+  'images/chabbat-p.webp',
+  'images/table-p.webp',
+  'images/jour-p.webp',
+  'images/soir-p.webp',
+  'images/fond-p.webp',
+  'images/torah-p.webp',
+  'images/vivre-p.webp',
   'content/alphabet.js',
   'content/benedictions.js',
   'content/calendrier.js',
