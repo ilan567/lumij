@@ -34,7 +34,7 @@ const MESSAGES = {
 export const message = e => MESSAGES[e?.code] ?? (!navigator.onLine || /network|unavailable|import|fetch/i.test(`${e?.code} ${e?.message}`) ? 'Connexion impossible pour l’instant. Vérifie ton réseau, puis réessaie.' : 'Quelque chose n’a pas fonctionné. Réessaie dans un instant.');
 
 /* ── Synchronisation ── */
-const LOCAL = ['chat', 'ui', 'instLater', 'sansCompte'];
+const LOCAL = ['chat', 'ui', 'instLater', 'sansCompte', 'origine'];
 /* Ce qui part vers le compte. Le journal reste à la maison si la personne l’a demandé (S.jl). */
 const envoi = (s, jl = s.jl) => { const o = JSON.parse(JSON.stringify(s)); LOCAL.forEach(k => delete o[k]); if (jl) delete o.journal; return o; };
 const garder = r => { const o = { ...r }; for (const k of LOCAL) if (k in S) o[k] = S[k]; if (r.jl || !('journal' in r)) o.journal = S.journal; return o; };

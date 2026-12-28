@@ -11,6 +11,8 @@ LumiJ est une application web installable. Elle fonctionne sans connexion une fo
 | Dossier | Contenu |
 | --- | --- |
 | `content/` | **Tous les textes.** C'est ici qu'on ajoute ou corrige du contenu |
+| `content/enfants.js`, `content/moments.js` | « Ton enfant te demande » et les moments de la vie (deuil, naissance, bar et bat mitsva, mariage), avec le Kaddich |
+| `content/semaine.js`, `content/table.js` | La chose du jour (pourquoi, phrases, souvenirs), la table du vendredi soir et les usages de chaque tradition |
 | `css/base.css` | Couleurs, polices, tailles. Une valeur changée ici change partout |
 | `css/app.css` | Mise en page des écrans |
 | `js/photos.js`, `images/` | Photographies, avec auteur, licence et source (affichés sur la page Crédits). Préparation : `tools/photos.py` |
@@ -35,14 +37,19 @@ LumiJ est une application web installable. Elle fonctionne sans connexion une fo
 | `h` | un récit : titre (`t`), texte (`x`), source (`s`). Facultatif |
 | `loin` | pour aller plus loin |
 | `src` | citation et référence |
-| `defi`, `q` | défi concret, question à méditer |
-| `quiz` | question, choix (`o`), numéro de la bonne réponse en partant de 0 (`r`), explication (`x`) |
+| `v` | la forme vécue, affichée en premier et obligatoire : scène (`sc`), pourquoi (`pq`), à essayer (`ess`), lien (`go`, facultatif), phrase à garder (`m`). `e`, `a` et `loin` sont dans un volet |
+| `defi`, `q` | défi concret (n'est plus affiché, remplacé par `v.ess`), question à méditer |
+| `quiz` | posé dans Réviser, une fois la leçon lue : question, choix (`o`), numéro de la bonne réponse en partant de 0 (`r`), explication (`x`) |
 
 **Une lumière du jour** : une ligne `['Citation', 'Source']` dans `content/lumieres.js`.
 
 **Un mot du lexique** : une ligne `['Mot', 'Définition']` dans `content/lexique.js`. Il sera expliqué d'un toucher dans les leçons.
 
+**Un pourquoi, une phrase ou un souvenir de la semaine** : ajouter un bloc à la fin de la liste dans `content/semaine.js`. Ils tournent d’une semaine à l’autre.
+
 **Une question fréquente, un geste, une bénédiction, une ville** : même principe dans le fichier du même nom.
+
+**Une question d’enfant** : un bloc dans `content/enfants.js` : la réponse en trois phrases (`r`), ce qui aide le parent (`toi`), la source (`s`, vide s’il n’y en a pas).
 
 **Un programme** (une étape par jour) : un bloc dans `content/programmes.js`. Chaque étape : titre, texte, action, puis `l` (leçon liée), `g` (geste lié), `r` (page) ou `j: 1` (écrire dans le journal). Ajouter des étapes à la fin, sans changer l'ordre des anciennes.
 

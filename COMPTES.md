@@ -33,6 +33,7 @@ Tant que ce n'est pas fait, LumiJ continue de fonctionner sans compte, comme ava
 
 - **E-mails** : la formule gratuite envoie au plus 1000 e-mails de confirmation et 150 e-mails de mot de passe oublié par jour.
 - **Compte obligatoire ou proposé** : `obligatoire` dans `js/config.js`. Dans les deux cas, une leçon reçue par lien reste lisible sans compte.
+- **À l’arrivée** : deux questions, un premier geste, le prénom, puis le compte, demandé pour garder. Avant cela, tout reste sur l’appareil. L’origine de la famille n’est jamais envoyée au compte.
 - **Coût** : formule gratuite « Spark ». Elle limite le nombre de lectures et d'écritures par jour. Si LumiJ grandit beaucoup, la console l'indique ; au-delà de la limite, les changements restent sur l'appareil et partent plus tard.
 - **Ce qui est stocké** : une fiche par personne dans `utilisateurs`. Elle dit quelque chose des convictions religieuses, donc c'est une donnée sensible au sens du RGPD. Ne jamais la copier, l'exporter ni la partager. Protéger le compte Google administrateur par la validation en deux étapes.
 - **Demande d'effacement par e-mail** : supprimer la personne dans Authentication et sa fiche, du même identifiant, dans Firestore.

@@ -12,3 +12,7 @@ export { OUVERTURE, MITSVA, BENEDICTIONS } from './benedictions.js';
 export { LETTRES, VOYELLES, MOTS } from './alphabet.js';
 export { DATES_FETES, PARACHA_DATES, PARACHA_ISRAEL, FIN } from './calendrier.js';
 export { PROGRAMMES, REPERES } from './programmes.js';
+export { ORIGINES, BOUGIES, COURSES, SOIREE, TEXTES, HAVDALA } from './table.js';
+export { ENFANTS } from './enfants.js';
+export { MOMENTS, PAROLES } from './moments.js';
+export { JOURS_SEMAINE, POURQUOI, PHRASES, SOUVENIRS, AINES, RAISONS } from './semaine.js';
