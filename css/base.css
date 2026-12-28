@@ -11,9 +11,8 @@
 :root{
   color-scheme:light dark;
   /* Palette. champ : grands aplats, action : bouton principal, pierre : bande douce. « sur- » : la couleur du texte posé dessus. */
-  --bg:#fcfbf8;--paper:#ffffff;--soft:#efeee4;--ink:#23251c;--muted:#5c5f50;--line:#d9d8ca;--segon:#ffffff;--accent:#4d5a2b;--trait:#63733a;--voile:#e8ecd8;--champ:#3f4a27;--champ2:#4d5a31;--sur-champ:#ffffff;--doux-champ:#e6ead4;--raie-champ:#ffffff;--action:#4d5a2b;--sur-action:#ffffff;--action-champ:#f4e4b8;--sur-action-champ:#2a2f18;--pierre:#eae2d0;--sur-pierre:#2a2a1d;--sur-rgb:255,255,255;--ombre:#1a1c12;--voile-photo:20,22,13;--flamme:#ffc94d;--fil:#4d5a2b;--signe:#3f4a27;
-  --laine:var(--bg);--shade:rgba(40,38,25,.13);--ok:#1f6b45;--no:#a8152b;
-  --tekhelet:#1d2a80;
+  --bg:#fffefb;--paper:#ffffff;--soft:#f4eee5;--ink:#27241f;--muted:#625a50;--line:#ddd3c5;--segon:#ffffff;--accent:#27479a;--trait:#3559b5;--voile:#e6ecfa;--champ:#efe5d8;--champ2:#e4d5c1;--sur-champ:#27241f;--doux-champ:#574f45;--raie-champ:#27479a;--action:#27479a;--sur-action:#ffffff;--action-champ:#27479a;--sur-action-champ:#ffffff;--pierre:#e4d5c1;--sur-pierre:#27241f;--sur-rgb:39,36,31;--ombre:#1f1c19;--voile-photo:24,21,18;--flamme:#e79a1c;--fil:#27479a;--signe:#27479a;
+  --laine:var(--bg);--shade:rgba(60,45,25,.13);--ok:#1f6b45;--no:#a8152b;
   --titre:'Suez One','Rockwell',Georgia,serif;
   --serif:'David Libre',Georgia,'Times New Roman',serif;
   --sans:Assistant,system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -21,7 +20,7 @@
   --r:3px;--zoom:1;
 }
 @supports (color:light-dark(#000,#fff)){:root{
-  --bg:light-dark(#fcfbf8,#15170f);--paper:light-dark(#ffffff,#20231a);--soft:light-dark(#efeee4,#2a2e21);--ink:light-dark(#23251c,#f1efe4);--muted:light-dark(#5c5f50,#b9bca8);--line:light-dark(#d9d8ca,#40452f);--segon:light-dark(#ffffff,#4b5533);--accent:light-dark(#4d5a2b,#c6d29a);--trait:light-dark(#63733a,#a3b56a);--voile:light-dark(#e8ecd8,#333a22);--champ:light-dark(#3f4a27,#36401f);--champ2:light-dark(#4d5a31,#445026);--sur-champ:light-dark(#ffffff,#ffffff);--doux-champ:light-dark(#e6ead4,#dfe5c8);--raie-champ:light-dark(#ffffff,#ffffff);--action:light-dark(#4d5a2b,#c6d29a);--sur-action:light-dark(#ffffff,#1c2010);--action-champ:light-dark(#f4e4b8,#f4e4b8);--sur-action-champ:light-dark(#2a2f18,#2a2f18);--pierre:light-dark(#eae2d0,#383a2a);--sur-pierre:light-dark(#2a2a1d,#f1efe4);--sur-rgb:255,255,255;--ombre:#1a1c12;--voile-photo:20,22,13;--flamme:#ffc94d;--fil:light-dark(#4d5a2b,#c6d29a);--signe:#3f4a27;--shade:light-dark(rgba(40,38,25,.13),rgba(0,0,0,.4));--ok:light-dark(#1f6b45,#7fd3a4);--no:light-dark(#a8152b,#ff9aa4);
+  --bg:light-dark(#fffefb,#171614);--paper:light-dark(#ffffff,#22201d);--soft:light-dark(#f4eee5,#2e2b27);--ink:light-dark(#27241f,#f3ede4);--muted:light-dark(#625a50,#c0b7ab);--line:light-dark(#ddd3c5,#47423b);--segon:light-dark(#ffffff,#3f4a68);--accent:light-dark(#27479a,#abc0ff);--trait:light-dark(#3559b5,#8ea9f5);--voile:light-dark(#e6ecfa,#2b3450);--champ:light-dark(#efe5d8,#2b2824);--champ2:light-dark(#e4d5c1,#38342e);--sur-champ:light-dark(#27241f,#f3ede4);--doux-champ:light-dark(#574f45,#d2c8bb);--raie-champ:light-dark(#27479a,#abc0ff);--action:light-dark(#27479a,#abc0ff);--sur-action:light-dark(#ffffff,#131a2e);--action-champ:light-dark(#27479a,#abc0ff);--sur-action-champ:light-dark(#ffffff,#131a2e);--pierre:light-dark(#e4d5c1,#3a342c);--sur-pierre:light-dark(#27241f,#f3ede4);--sur-rgb:39,36,31;--ombre:#1f1c19;--voile-photo:24,21,18;--flamme:#e79a1c;--fil:light-dark(#27479a,#abc0ff);--signe:#27479a;--shade:light-dark(rgba(60,45,25,.13),rgba(0,0,0,.4));--ok:light-dark(#1f6b45,#7fd3a4);--no:light-dark(#a8152b,#ff9aa4);
 }}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-mode=clair]{color-scheme:light}:root[data-mode=nuit]{color-scheme:dark}
